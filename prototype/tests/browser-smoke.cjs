@@ -11,7 +11,7 @@ const MIME={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=u
   '.css':'text/css; charset=utf-8','.json':'application/json; charset=utf-8'};
 let override=null;
 const server=http.createServer((req,res)=>{
-  if(req.url.startsWith('/data/latest.json')&&override!==null){
+  if(req.url.startsWith('/data/snapshot.v1.json')&&override!==null){
     const status=override.status||200;
     res.writeHead(status,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store'});
     res.end(override.body);return;
@@ -35,8 +35,11 @@ const sample=(now)=>{
   const row=(offsetMin,level)=>({station_code:'56850000',observed_at_utc:iso(now-offsetMin*60000),
      fetched_at_utc:iso(now-(offsetMin-1)*60000),level_cm:level,quality:'validated',
      source:'FIXTURE SINTÉTICA, TESTE LOCAL'});
-  return {schema:'monitor-rio-doce.snapshot.v1',generated_at:iso(now),mode:'operational',
-    publication_allowed:true,health:{stale:false,collector:'TEST_FIXTURE',last_success_at:iso(now-10000)},
+  return {schema:'monitor-rio-doce.snapshot.v1',contract:'P-A01.G1.v2',
+    generated_at:iso(now),mode:'operational',stale:false,
+    source:{name:'FIXTURE',official_url:'https://sace.sgb.gov.br/doce/'},
+    station:{code:'56850000',name:'GV',river:'Rio Doce'},
+    publication_allowed:true,health:{stale:false,collector:'TEST_FIXTURE',last_success_at_utc:iso(now-10000)},
     current:row(10,273),history:[row(40,270),row(10,273)],
     historical_reference:null,thresholds:{verified:false},forecast:{status:'not_validated'}};
 };

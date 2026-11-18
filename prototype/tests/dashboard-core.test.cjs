@@ -9,9 +9,13 @@ const reading=(hoursAgo,level=270,props={})=>({
   level_cm:level,source:'ANA - fixture de ensaio',quality:'validated',...props
 });
 const data=(props={})=>({
- schema:C.SCHEMA,generated_at:iso(0),mode:'operational',publication_allowed:true,
+ schema:C.SCHEMA,contract:C.CONTRACT,generated_at:iso(0),
+ source:{name:'FIXTURE',official_url:'https://sace.sgb.gov.br/doce/'},
+ station:{code:'56850000',name:'GV',river:'Rio Doce'},
+ mode:'operational',stale:false,publication_allowed:true,
  current:reading(0.25,275),history:[reading(2,270),reading(1,272),reading(.25,275)],
- health:{collector:'ok',stale:false,last_success_at:iso(.1)},
+ historical_reference:null,
+ health:{collector:'ok',stale:false,last_success_at_utc:iso(.1)},
  thresholds:{verified:false},forecast:{status:'not_validated'},...props
 });
 test('schema.v1 estrito',()=>{

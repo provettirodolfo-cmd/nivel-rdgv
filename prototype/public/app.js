@@ -1,5 +1,5 @@
 'use strict';
-/* Exibe somente o snapshot.v1 estático publicado em data/latest.json. */
+/* Ensaio: lê somente cópia fiel versionada do snapshot P-B02, jamais ANA/SACE. */
 (() => {
   const C = window.RDGVCore;
   const el = id => document.getElementById(id);
@@ -26,7 +26,7 @@
     el('historic-time').textContent = 'Referência indisponível';
     el('historic-origin').textContent = 'Não representa nível atual';
     el('trend-value').textContent = 'Indisponível';
-    el('forecast-value').textContent = 'Em validação';
+    el('forecast-value').textContent = 'Indisponível';
     el('threshold-note').textContent = 'Limiar SGB indisponível: vigência ainda não homologada.';
     el('thresholds').replaceChildren(Object.assign(document.createElement('p'),
       {className:'threshold-unverified',textContent:'Atenção, alerta e inundação: não exibidos até homologação documental.'}));
@@ -119,8 +119,9 @@
     const nowMs=Date.now();
     el('generated-time').textContent='Snapshot gerado: '+formatTime(data.generated_at);
     const state=C.currentState(data,nowMs);
-    el('data-status').textContent = state.valid
-      ? 'Medição operacional válida no arquivo. A publicação continua em demonstração.'
+    el('data-status').textContent = data.publication_allowed === false
+      ? 'ENSAIO P-B02: publicação em HOLD. Sem leitura atual, histórico operacional ou previsão disponível.'
+      : state.valid ? 'Medição validada no arquivo de ensaio, sem liberação pública.'
       : 'Sem nível atual certificado: '+state.reason;
     if (state.valid) {
       el('current-level').textContent=formatMeters(state.reading.level_cm);
@@ -130,12 +131,15 @@
       el('status-footer').textContent='Snapshot operacional válido, visualização demonstrativa';
     }
     const ref = data.historical_reference;
-    if (ref && C.validISO(ref.observed_at_utc) && typeof ref.level_cm === 'number' &&
+    if (data.publication_allowed === true && data.stale === false && ref && C.validISO(ref.observed_at_utc) && typeof ref.level_cm === 'number' &&
         Number.isFinite(ref.level_cm) && ref.level_cm >= 0 && ref.level_cm <= 10000) {
       el('historic-level').textContent=formatMeters(ref.level_cm);
       el('historic-time').textContent='Registro histórico: '+formatTime(ref.observed_at_utc);
       el('historic-origin').textContent = (typeof ref.source === 'string' ? ref.source : 'Origem não informada')+
         ' • NÃO É NÍVEL ATUAL';
+    }
+    if (data.forecast?.status === 'experimental') {
+      el('forecast-value').textContent = 'Experimental, não operacional';
     }
     renderThresholds(data,nowMs);
     drawHistory(data,nowMs);
@@ -146,7 +150,7 @@
     if(snapshot) drawHistory(snapshot,Date.now());
   }));
   clearDynamic();
-  fetch('data/latest.json',{cache:'no-store',headers:{'Accept':'application/json'}})
+  fetch('data/snapshot.v1.json',{cache:'no-store',headers:{'Accept':'application/json'}})
     .then(resp=>{if(!resp.ok)throw new Error('HTTP '+resp.status);return resp.json();})
     .then(render)
     .catch(err=>{
