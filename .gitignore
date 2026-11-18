@@ -11,3 +11,4 @@ config/private/
 *.db
 .venv/
 privado/
+prototype/meteorology/raw/

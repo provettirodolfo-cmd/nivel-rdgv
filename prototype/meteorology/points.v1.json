@@ -1,0 +1,143 @@
+{
+  "schema": "rain_points.v1",
+  "as_of": "2026-11-18",
+  "coordinate_caveat": "SGB coordinates are historical and may have non-WGS84 datums. Municipality geocodes are approximate centres, not certified positions inside watershed polygons. Open-Meteo requires WGS84; these are provisional samples only.",
+  "groups": {
+    "piranga_carmo": {
+      "upstream": true,
+      "meaning": "Piranga + Carmo, distinct drainage branches; sample mean not areal mean"
+    },
+    "piracicaba": {
+      "upstream": true,
+      "meaning": "Piracicaba tributary"
+    },
+    "santo_antonio": {
+      "upstream": true,
+      "meaning": "Santo Antonio tributary; flow regulated by hydropower"
+    },
+    "corrente_grande": {
+      "upstream": true,
+      "meaning": "Corrente Grande meets Doce near Periquito / GV boundary, upstream gauge position needs geometric check"
+    },
+    "doce_calha": {
+      "upstream": true,
+      "meaning": "Rio Doce principal course, contains nested hydrographic basins; do not add to independent tributary totals"
+    },
+    "gv_local": {
+      "upstream": false,
+      "meaning": "Local municipality diagnostic only, not upstream forecast proxy"
+    }
+  },
+  "points": [
+    {
+      "id": "piranga_head",
+      "label": "Piranga, centro municipal",
+      "group": "piranga_carmo",
+      "latitude": -20.68472,
+      "longitude": -43.30028,
+      "location_source": "OPEN_METEO_GEOCODING:3453597",
+      "geometry_verified": false,
+      "weight_note": "equal weight within the sampled group; no watershed areal weighting"
+    },
+    {
+      "id": "piranga_ponte_nova",
+      "label": "Ponte Nova Jusante, ANA 56110005",
+      "group": "piranga_carmo",
+      "latitude": -20.383889,
+      "longitude": -42.902778,
+      "location_source": "SGB_2022_TABLE3:56110005",
+      "geometry_verified": false,
+      "weight_note": "equal weight within the sampled group; no watershed areal weighting"
+    },
+    {
+      "id": "carmo_mariana",
+      "label": "Mariana, centro municipal",
+      "group": "piranga_carmo",
+      "latitude": -20.37778,
+      "longitude": -43.41611,
+      "location_source": "OPEN_METEO_GEOCODING:3457736",
+      "geometry_verified": false,
+      "weight_note": "equal weight within the sampled group; no watershed areal weighting"
+    },
+    {
+      "id": "piracicaba_nova_era",
+      "label": "Nova Era Telemétrica, ANA 56661000",
+      "group": "piracicaba",
+      "latitude": -19.766667,
+      "longitude": -43.026111,
+      "location_source": "SGB_2022_TABLE3:56661000",
+      "geometry_verified": false,
+      "weight_note": "equal weight within the sampled group; no watershed areal weighting"
+    },
+    {
+      "id": "piracicaba_mario",
+      "label": "Mário de Carvalho, ANA 56696000",
+      "group": "piracicaba",
+      "latitude": -19.524167,
+      "longitude": -42.640833,
+      "location_source": "SGB_2022_TABLE3:56696000",
+      "geometry_verified": false,
+      "weight_note": "equal weight within the sampled group; no watershed areal weighting"
+    },
+    {
+      "id": "santo_antonio_cab",
+      "label": "Conceição do Mato Dentro, centro municipal",
+      "group": "santo_antonio",
+      "latitude": -19.03722,
+      "longitude": -43.425,
+      "location_source": "OPEN_METEO_GEOCODING:3465745",
+      "geometry_verified": false,
+      "weight_note": "equal weight within the sampled group; no watershed areal weighting"
+    },
+    {
+      "id": "santo_antonio_naque",
+      "label": "Naque Velho, ANA 56825000",
+      "group": "santo_antonio",
+      "latitude": -19.188333,
+      "longitude": -42.4225,
+      "location_source": "SGB_2022_TABLE3:56825000",
+      "geometry_verified": false,
+      "weight_note": "equal weight within the sampled group; no watershed areal weighting"
+    },
+    {
+      "id": "corrente_grande_cab",
+      "label": "Sabinópolis, centro municipal",
+      "group": "corrente_grande",
+      "latitude": -18.66611,
+      "longitude": -43.08389,
+      "location_source": "OPEN_METEO_GEOCODING:3450806",
+      "geometry_verified": false,
+      "weight_note": "equal weight within the sampled group; no watershed areal weighting"
+    },
+    {
+      "id": "doce_cachoeira",
+      "label": "Cachoeira dos Óculos, ANA 56539000",
+      "group": "doce_calha",
+      "latitude": -19.776944,
+      "longitude": -42.476389,
+      "location_source": "SGB_2022_TABLE3:56539000",
+      "geometry_verified": false,
+      "weight_note": "equal weight within the sampled group; no watershed areal weighting"
+    },
+    {
+      "id": "doce_belo",
+      "label": "Belo Oriente, ANA 56719998",
+      "group": "doce_calha",
+      "latitude": -19.327778,
+      "longitude": -42.3975,
+      "location_source": "SGB_2022_TABLE3:56719998",
+      "geometry_verified": false,
+      "weight_note": "equal weight within the sampled group; no watershed areal weighting"
+    },
+    {
+      "id": "gv_local",
+      "label": "Governador Valadares, ANA 56850000",
+      "group": "gv_local",
+      "latitude": -18.882222,
+      "longitude": -41.950833,
+      "location_source": "SGB_2022_TABLE3:56850000",
+      "geometry_verified": false,
+      "weight_note": "equal weight within the sampled group; no watershed areal weighting"
+    }
+  ]
+}

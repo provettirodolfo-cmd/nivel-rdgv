@@ -1,0 +1,3738 @@
+{
+  "schema": "rain_features.v1",
+  "status": "RESEARCH_ONLY_NO_FLOOD_FORECAST",
+  "fetched_at_utc": "2026-11-18T19:48:21.653180+00:00",
+  "reference_hour_utc": "2026-11-18T19:00:00+00:00",
+  "model_run_utc": null,
+  "historical_semantics": "Open-Meteo forecast endpoint past_hours: MODEL historical estimate, not rain gauge observation",
+  "forecast_semantics": "Hourly precipitation is accumulated over preceding hour",
+  "coordinate_geometry_verified": false,
+  "source": "https://api.open-meteo.com/v1/forecast",
+  "attribution": "Weather data by Open-Meteo.com (CC BY 4.0); non-commercial API conditions apply",
+  "models": {
+    "best_match": {
+      "sha256_raw_response": "b4c55de495dfb465757e70c2892a327aa756b1770cbcaeea199796db05a13c4b",
+      "points": {
+        "piranga_head": {
+          "label": "Piranga, centro municipal",
+          "group": "piranga_carmo",
+          "requested_coord": [
+            -20.68472,
+            -43.30028
+          ],
+          "returned_grid_coord": [
+            -20.702988,
+            -43.272705
+          ],
+          "windows": {
+            "past_24h": {
+              "sum_mm": 3.1,
+              "partial_sum_mm": 3.1,
+              "valid_hours": 24,
+              "expected_hours": 24,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-18T19:00:00+00:00"
+            },
+            "past_72h": {
+              "sum_mm": 29.1,
+              "partial_sum_mm": 29.1,
+              "valid_hours": 72,
+              "expected_hours": 72,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-18T19:00:00+00:00"
+            },
+            "past_168h": {
+              "sum_mm": 38.5,
+              "partial_sum_mm": 38.5,
+              "valid_hours": 168,
+              "expected_hours": 168,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-18T19:00:00+00:00"
+            },
+            "forecast_6h": {
+              "sum_mm": 0.9,
+              "partial_sum_mm": 0.9,
+              "valid_hours": 6,
+              "expected_hours": 6,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-19T01:00:00+00:00"
+            },
+            "forecast_12h": {
+              "sum_mm": 5.4,
+              "partial_sum_mm": 5.4,
+              "valid_hours": 12,
+              "expected_hours": 12,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-19T07:00:00+00:00"
+            },
+            "forecast_24h": {
+              "sum_mm": 9.3,
+              "partial_sum_mm": 9.3,
+              "valid_hours": 24,
+              "expected_hours": 24,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-19T19:00:00+00:00"
+            },
+            "forecast_48h": {
+              "sum_mm": 31.8,
+              "partial_sum_mm": 31.8,
+              "valid_hours": 48,
+              "expected_hours": 48,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-20T19:00:00+00:00"
+            },
+            "forecast_72h": {
+              "sum_mm": 36.8,
+              "partial_sum_mm": 36.8,
+              "valid_hours": 72,
+              "expected_hours": 72,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-21T19:00:00+00:00"
+            }
+          }
+        },
+        "piranga_ponte_nova": {
+          "label": "Ponte Nova Jusante, ANA 56110005",
+          "group": "piranga_carmo",
+          "requested_coord": [
+            -20.383889,
+            -42.902778
+          ],
+          "returned_grid_coord": [
+            -20.351494,
+            -42.87436
+          ],
+          "windows": {
+            "past_24h": {
+              "sum_mm": 4.2,
+              "partial_sum_mm": 4.2,
+              "valid_hours": 24,
+              "expected_hours": 24,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-18T19:00:00+00:00"
+            },
+            "past_72h": {
+              "sum_mm": 32.5,
+              "partial_sum_mm": 32.5,
+              "valid_hours": 72,
+              "expected_hours": 72,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-18T19:00:00+00:00"
+            },
+            "past_168h": {
+              "sum_mm": 49.3,
+              "partial_sum_mm": 49.3,
+              "valid_hours": 168,
+              "expected_hours": 168,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-18T19:00:00+00:00"
+            },
+            "forecast_6h": {
+              "sum_mm": 1.2,
+              "partial_sum_mm": 1.2,
+              "valid_hours": 6,
+              "expected_hours": 6,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-19T01:00:00+00:00"
+            },
+            "forecast_12h": {
+              "sum_mm": 10.0,
+              "partial_sum_mm": 10.0,
+              "valid_hours": 12,
+              "expected_hours": 12,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-19T07:00:00+00:00"
+            },
+            "forecast_24h": {
+              "sum_mm": 12.7,
+              "partial_sum_mm": 12.7,
+              "valid_hours": 24,
+              "expected_hours": 24,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-19T19:00:00+00:00"
+            },
+            "forecast_48h": {
+              "sum_mm": 26.2,
+              "partial_sum_mm": 26.2,
+              "valid_hours": 48,
+              "expected_hours": 48,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-20T19:00:00+00:00"
+            },
+            "forecast_72h": {
+              "sum_mm": 27.6,
+              "partial_sum_mm": 27.6,
+              "valid_hours": 72,
+              "expected_hours": 72,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-21T19:00:00+00:00"
+            }
+          }
+        },
+        "carmo_mariana": {
+          "label": "Mariana, centro municipal",
+          "group": "piranga_carmo",
+          "requested_coord": [
+            -20.37778,
+            -43.41611
+          ],
+          "returned_grid_coord": [
+            -20.351494,
+            -43.417084
+          ],
+          "windows": {
+            "past_24h": {
+              "sum_mm": 11.0,
+              "partial_sum_mm": 11.0,
+              "valid_hours": 24,
+              "expected_hours": 24,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-18T19:00:00+00:00"
+            },
+            "past_72h": {
+              "sum_mm": 40.6,
+              "partial_sum_mm": 40.6,
+              "valid_hours": 72,
+              "expected_hours": 72,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-18T19:00:00+00:00"
+            },
+            "past_168h": {
+              "sum_mm": 66.1,
+              "partial_sum_mm": 66.1,
+              "valid_hours": 168,
+              "expected_hours": 168,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-18T19:00:00+00:00"
+            },
+            "forecast_6h": {
+              "sum_mm": 0.2,
+              "partial_sum_mm": 0.2,
+              "valid_hours": 6,
+              "expected_hours": 6,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-19T01:00:00+00:00"
+            },
+            "forecast_12h": {
+              "sum_mm": 7.4,
+              "partial_sum_mm": 7.4,
+              "valid_hours": 12,
+              "expected_hours": 12,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-19T07:00:00+00:00"
+            },
+            "forecast_24h": {
+              "sum_mm": 11.3,
+              "partial_sum_mm": 11.3,
+              "valid_hours": 24,
+              "expected_hours": 24,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-19T19:00:00+00:00"
+            },
+            "forecast_48h": {
+              "sum_mm": 24.2,
+              "partial_sum_mm": 24.2,
+              "valid_hours": 48,
+              "expected_hours": 48,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-20T19:00:00+00:00"
+            },
+            "forecast_72h": {
+              "sum_mm": 27.4,
+              "partial_sum_mm": 27.4,
+              "valid_hours": 72,
+              "expected_hours": 72,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-21T19:00:00+00:00"
+            }
+          }
+        },
+        "piracicaba_nova_era": {
+          "label": "Nova Era Telemétrica, ANA 56661000",
+          "group": "piracicaba",
+          "requested_coord": [
+            -19.766667,
+            -43.026111
+          ],
+          "returned_grid_coord": [
+            -19.718805,
+            -43.027893
+          ],
+          "windows": {
+            "past_24h": {
+              "sum_mm": 16.7,
+              "partial_sum_mm": 16.7,
+              "valid_hours": 24,
+              "expected_hours": 24,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-18T19:00:00+00:00"
+            },
+            "past_72h": {
+              "sum_mm": 42.6,
+              "partial_sum_mm": 42.6,
+              "valid_hours": 72,
+              "expected_hours": 72,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-18T19:00:00+00:00"
+            },
+            "past_168h": {
+              "sum_mm": 57.5,
+              "partial_sum_mm": 57.5,
+              "valid_hours": 168,
+              "expected_hours": 168,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-18T19:00:00+00:00"
+            },
+            "forecast_6h": {
+              "sum_mm": 0.4,
+              "partial_sum_mm": 0.4,
+              "valid_hours": 6,
+              "expected_hours": 6,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-19T01:00:00+00:00"
+            },
+            "forecast_12h": {
+              "sum_mm": 3.0,
+              "partial_sum_mm": 3.0,
+              "valid_hours": 12,
+              "expected_hours": 12,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-19T07:00:00+00:00"
+            },
+            "forecast_24h": {
+              "sum_mm": 3.3,
+              "partial_sum_mm": 3.3,
+              "valid_hours": 24,
+              "expected_hours": 24,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-19T19:00:00+00:00"
+            },
+            "forecast_48h": {
+              "sum_mm": 15.0,
+              "partial_sum_mm": 15.0,
+              "valid_hours": 48,
+              "expected_hours": 48,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-20T19:00:00+00:00"
+            },
+            "forecast_72h": {
+              "sum_mm": 29.7,
+              "partial_sum_mm": 29.7,
+              "valid_hours": 72,
+              "expected_hours": 72,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-21T19:00:00+00:00"
+            }
+          }
+        },
+        "piracicaba_mario": {
+          "label": "Mário de Carvalho, ANA 56696000",
+          "group": "piracicaba",
+          "requested_coord": [
+            -19.524167,
+            -42.640833
+          ],
+          "returned_grid_coord": [
+            -19.50791,
+            -42.63159
+          ],
+          "windows": {
+            "past_24h": {
+              "sum_mm": 8.7,
+              "partial_sum_mm": 8.7,
+              "valid_hours": 24,
+              "expected_hours": 24,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-18T19:00:00+00:00"
+            },
+            "past_72h": {
+              "sum_mm": 21.8,
+              "partial_sum_mm": 21.8,
+              "valid_hours": 72,
+              "expected_hours": 72,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-18T19:00:00+00:00"
+            },
+            "past_168h": {
+              "sum_mm": 33.6,
+              "partial_sum_mm": 33.6,
+              "valid_hours": 168,
+              "expected_hours": 168,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-18T19:00:00+00:00"
+            },
+            "forecast_6h": {
+              "sum_mm": 4.1,
+              "partial_sum_mm": 4.1,
+              "valid_hours": 6,
+              "expected_hours": 6,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-19T01:00:00+00:00"
+            },
+            "forecast_12h": {
+              "sum_mm": 7.2,
+              "partial_sum_mm": 7.2,
+              "valid_hours": 12,
+              "expected_hours": 12,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-19T07:00:00+00:00"
+            },
+            "forecast_24h": {
+              "sum_mm": 10.3,
+              "partial_sum_mm": 10.3,
+              "valid_hours": 24,
+              "expected_hours": 24,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-19T19:00:00+00:00"
+            },
+            "forecast_48h": {
+              "sum_mm": 32.8,
+              "partial_sum_mm": 32.8,
+              "valid_hours": 48,
+              "expected_hours": 48,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-20T19:00:00+00:00"
+            },
+            "forecast_72h": {
+              "sum_mm": 46.8,
+              "partial_sum_mm": 46.8,
+              "valid_hours": 72,
+              "expected_hours": 72,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-21T19:00:00+00:00"
+            }
+          }
+        },
+        "santo_antonio_cab": {
+          "label": "Conceição do Mato Dentro, centro municipal",
+          "group": "santo_antonio",
+          "requested_coord": [
+            -19.03722,
+            -43.425
+          ],
+          "returned_grid_coord": [
+            -19.015818,
+            -43.402374
+          ],
+          "windows": {
+            "past_24h": {
+              "sum_mm": 9.5,
+              "partial_sum_mm": 9.5,
+              "valid_hours": 24,
+              "expected_hours": 24,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-18T19:00:00+00:00"
+            },
+            "past_72h": {
+              "sum_mm": 24.4,
+              "partial_sum_mm": 24.4,
+              "valid_hours": 72,
+              "expected_hours": 72,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-18T19:00:00+00:00"
+            },
+            "past_168h": {
+              "sum_mm": 47.5,
+              "partial_sum_mm": 47.5,
+              "valid_hours": 168,
+              "expected_hours": 168,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-18T19:00:00+00:00"
+            },
+            "forecast_6h": {
+              "sum_mm": 1.5,
+              "partial_sum_mm": 1.5,
+              "valid_hours": 6,
+              "expected_hours": 6,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-19T01:00:00+00:00"
+            },
+            "forecast_12h": {
+              "sum_mm": 13.9,
+              "partial_sum_mm": 13.9,
+              "valid_hours": 12,
+              "expected_hours": 12,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-19T07:00:00+00:00"
+            },
+            "forecast_24h": {
+              "sum_mm": 14.8,
+              "partial_sum_mm": 14.8,
+              "valid_hours": 24,
+              "expected_hours": 24,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-19T19:00:00+00:00"
+            },
+            "forecast_48h": {
+              "sum_mm": 30.9,
+              "partial_sum_mm": 30.9,
+              "valid_hours": 48,
+              "expected_hours": 48,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-20T19:00:00+00:00"
+            },
+            "forecast_72h": {
+              "sum_mm": 37.5,
+              "partial_sum_mm": 37.5,
+              "valid_hours": 72,
+              "expected_hours": 72,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-21T19:00:00+00:00"
+            }
+          }
+        },
+        "santo_antonio_naque": {
+          "label": "Naque Velho, ANA 56825000",
+          "group": "santo_antonio",
+          "requested_coord": [
+            -19.188333,
+            -42.4225
+          ],
+          "returned_grid_coord": [
+            -19.226713,
+            -42.37387
+          ],
+          "windows": {
+            "past_24h": {
+              "sum_mm": 3.8,
+              "partial_sum_mm": 3.8,
+              "valid_hours": 24,
+              "expected_hours": 24,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-18T19:00:00+00:00"
+            },
+            "past_72h": {
+              "sum_mm": 18.5,
+              "partial_sum_mm": 18.5,
+              "valid_hours": 72,
+              "expected_hours": 72,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-18T19:00:00+00:00"
+            },
+            "past_168h": {
+              "sum_mm": 24.9,
+              "partial_sum_mm": 24.9,
+              "valid_hours": 168,
+              "expected_hours": 168,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-18T19:00:00+00:00"
+            },
+            "forecast_6h": {
+              "sum_mm": 4.9,
+              "partial_sum_mm": 4.9,
+              "valid_hours": 6,
+              "expected_hours": 6,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-19T01:00:00+00:00"
+            },
+            "forecast_12h": {
+              "sum_mm": 7.9,
+              "partial_sum_mm": 7.9,
+              "valid_hours": 12,
+              "expected_hours": 12,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-19T07:00:00+00:00"
+            },
+            "forecast_24h": {
+              "sum_mm": 9.3,
+              "partial_sum_mm": 9.3,
+              "valid_hours": 24,
+              "expected_hours": 24,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-19T19:00:00+00:00"
+            },
+            "forecast_48h": {
+              "sum_mm": 26.7,
+              "partial_sum_mm": 26.7,
+              "valid_hours": 48,
+              "expected_hours": 48,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-20T19:00:00+00:00"
+            },
+            "forecast_72h": {
+              "sum_mm": 45.8,
+              "partial_sum_mm": 45.8,
+              "valid_hours": 72,
+              "expected_hours": 72,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-21T19:00:00+00:00"
+            }
+          }
+        },
+        "corrente_grande_cab": {
+          "label": "Sabinópolis, centro municipal",
+          "group": "corrente_grande",
+          "requested_coord": [
+            -18.66611,
+            -43.08389
+          ],
+          "returned_grid_coord": [
+            -18.664324,
+            -43.101074
+          ],
+          "windows": {
+            "past_24h": {
+              "sum_mm": 5.9,
+              "partial_sum_mm": 5.9,
+              "valid_hours": 24,
+              "expected_hours": 24,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-18T19:00:00+00:00"
+            },
+            "past_72h": {
+              "sum_mm": 29.8,
+              "partial_sum_mm": 29.8,
+              "valid_hours": 72,
+              "expected_hours": 72,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-18T19:00:00+00:00"
+            },
+            "past_168h": {
+              "sum_mm": 46.4,
+              "partial_sum_mm": 46.4,
+              "valid_hours": 168,
+              "expected_hours": 168,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-18T19:00:00+00:00"
+            },
+            "forecast_6h": {
+              "sum_mm": 1.2,
+              "partial_sum_mm": 1.2,
+              "valid_hours": 6,
+              "expected_hours": 6,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-19T01:00:00+00:00"
+            },
+            "forecast_12h": {
+              "sum_mm": 2.5,
+              "partial_sum_mm": 2.5,
+              "valid_hours": 12,
+              "expected_hours": 12,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-19T07:00:00+00:00"
+            },
+            "forecast_24h": {
+              "sum_mm": 6.6,
+              "partial_sum_mm": 6.6,
+              "valid_hours": 24,
+              "expected_hours": 24,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-19T19:00:00+00:00"
+            },
+            "forecast_48h": {
+              "sum_mm": 25.3,
+              "partial_sum_mm": 25.3,
+              "valid_hours": 48,
+              "expected_hours": 48,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-20T19:00:00+00:00"
+            },
+            "forecast_72h": {
+              "sum_mm": 44.7,
+              "partial_sum_mm": 44.7,
+              "valid_hours": 72,
+              "expected_hours": 72,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-21T19:00:00+00:00"
+            }
+          }
+        },
+        "doce_cachoeira": {
+          "label": "Cachoeira dos Óculos, ANA 56539000",
+          "group": "doce_calha",
+          "requested_coord": [
+            -19.776944,
+            -42.476389
+          ],
+          "returned_grid_coord": [
+            -19.789104,
+            -42.53241
+          ],
+          "windows": {
+            "past_24h": {
+              "sum_mm": 2.7,
+              "partial_sum_mm": 2.7,
+              "valid_hours": 24,
+              "expected_hours": 24,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-18T19:00:00+00:00"
+            },
+            "past_72h": {
+              "sum_mm": 22.7,
+              "partial_sum_mm": 22.7,
+              "valid_hours": 72,
+              "expected_hours": 72,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-18T19:00:00+00:00"
+            },
+            "past_168h": {
+              "sum_mm": 27.0,
+              "partial_sum_mm": 27.0,
+              "valid_hours": 168,
+              "expected_hours": 168,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-18T19:00:00+00:00"
+            },
+            "forecast_6h": {
+              "sum_mm": 2.6,
+              "partial_sum_mm": 2.6,
+              "valid_hours": 6,
+              "expected_hours": 6,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-19T01:00:00+00:00"
+            },
+            "forecast_12h": {
+              "sum_mm": 6.1,
+              "partial_sum_mm": 6.1,
+              "valid_hours": 12,
+              "expected_hours": 12,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-19T07:00:00+00:00"
+            },
+            "forecast_24h": {
+              "sum_mm": 6.6,
+              "partial_sum_mm": 6.6,
+              "valid_hours": 24,
+              "expected_hours": 24,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-19T19:00:00+00:00"
+            },
+            "forecast_48h": {
+              "sum_mm": 25.4,
+              "partial_sum_mm": 25.4,
+              "valid_hours": 48,
+              "expected_hours": 48,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-20T19:00:00+00:00"
+            },
+            "forecast_72h": {
+              "sum_mm": 32.6,
+              "partial_sum_mm": 32.6,
+              "valid_hours": 72,
+              "expected_hours": 72,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-21T19:00:00+00:00"
+            }
+          }
+        },
+        "doce_belo": {
+          "label": "Belo Oriente, ANA 56719998",
+          "group": "doce_calha",
+          "requested_coord": [
+            -19.327778,
+            -42.3975
+          ],
+          "returned_grid_coord": [
+            -19.297012,
+            -42.415833
+          ],
+          "windows": {
+            "past_24h": {
+              "sum_mm": 3.5,
+              "partial_sum_mm": 3.5,
+              "valid_hours": 24,
+              "expected_hours": 24,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-18T19:00:00+00:00"
+            },
+            "past_72h": {
+              "sum_mm": 15.1,
+              "partial_sum_mm": 15.1,
+              "valid_hours": 72,
+              "expected_hours": 72,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-18T19:00:00+00:00"
+            },
+            "past_168h": {
+              "sum_mm": 23.9,
+              "partial_sum_mm": 23.9,
+              "valid_hours": 168,
+              "expected_hours": 168,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-18T19:00:00+00:00"
+            },
+            "forecast_6h": {
+              "sum_mm": 4.5,
+              "partial_sum_mm": 4.5,
+              "valid_hours": 6,
+              "expected_hours": 6,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-19T01:00:00+00:00"
+            },
+            "forecast_12h": {
+              "sum_mm": 6.2,
+              "partial_sum_mm": 6.2,
+              "valid_hours": 12,
+              "expected_hours": 12,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-19T07:00:00+00:00"
+            },
+            "forecast_24h": {
+              "sum_mm": 7.8,
+              "partial_sum_mm": 7.8,
+              "valid_hours": 24,
+              "expected_hours": 24,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-19T19:00:00+00:00"
+            },
+            "forecast_48h": {
+              "sum_mm": 28.9,
+              "partial_sum_mm": 28.9,
+              "valid_hours": 48,
+              "expected_hours": 48,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-20T19:00:00+00:00"
+            },
+            "forecast_72h": {
+              "sum_mm": 50.9,
+              "partial_sum_mm": 50.9,
+              "valid_hours": 72,
+              "expected_hours": 72,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-21T19:00:00+00:00"
+            }
+          }
+        },
+        "gv_local": {
+          "label": "Governador Valadares, ANA 56850000",
+          "group": "gv_local",
+          "requested_coord": [
+            -18.882222,
+            -41.950833
+          ],
+          "returned_grid_coord": [
+            -18.87522,
+            -41.98819
+          ],
+          "windows": {
+            "past_24h": {
+              "sum_mm": 6.4,
+              "partial_sum_mm": 6.4,
+              "valid_hours": 24,
+              "expected_hours": 24,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-18T19:00:00+00:00"
+            },
+            "past_72h": {
+              "sum_mm": 16.7,
+              "partial_sum_mm": 16.7,
+              "valid_hours": 72,
+              "expected_hours": 72,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-18T19:00:00+00:00"
+            },
+            "past_168h": {
+              "sum_mm": 24.2,
+              "partial_sum_mm": 24.2,
+              "valid_hours": 168,
+              "expected_hours": 168,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-18T19:00:00+00:00"
+            },
+            "forecast_6h": {
+              "sum_mm": 4.5,
+              "partial_sum_mm": 4.5,
+              "valid_hours": 6,
+              "expected_hours": 6,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-19T01:00:00+00:00"
+            },
+            "forecast_12h": {
+              "sum_mm": 9.4,
+              "partial_sum_mm": 9.4,
+              "valid_hours": 12,
+              "expected_hours": 12,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-19T07:00:00+00:00"
+            },
+            "forecast_24h": {
+              "sum_mm": 15.4,
+              "partial_sum_mm": 15.4,
+              "valid_hours": 24,
+              "expected_hours": 24,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-19T19:00:00+00:00"
+            },
+            "forecast_48h": {
+              "sum_mm": 81.6,
+              "partial_sum_mm": 81.6,
+              "valid_hours": 48,
+              "expected_hours": 48,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-20T19:00:00+00:00"
+            },
+            "forecast_72h": {
+              "sum_mm": 92.8,
+              "partial_sum_mm": 92.8,
+              "valid_hours": 72,
+              "expected_hours": 72,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-21T19:00:00+00:00"
+            }
+          }
+        }
+      },
+      "groups": {
+        "piranga_carmo": {
+          "upstream": true,
+          "point_ids": [
+            "piranga_head",
+            "piranga_ponte_nova",
+            "carmo_mariana"
+          ],
+          "aggregation": "equal_weight_point_sample_mean_NOT_areal_rainfall",
+          "geometry_verified": false,
+          "windows": {
+            "past_24h": {
+              "sample_mean_mm": 6.1,
+              "valid_points": 3,
+              "expected_points": 3,
+              "quality": "SAMPLE_MEAN_NOT_AREAL"
+            },
+            "past_72h": {
+              "sample_mean_mm": 34.067,
+              "valid_points": 3,
+              "expected_points": 3,
+              "quality": "SAMPLE_MEAN_NOT_AREAL"
+            },
+            "past_168h": {
+              "sample_mean_mm": 51.3,
+              "valid_points": 3,
+              "expected_points": 3,
+              "quality": "SAMPLE_MEAN_NOT_AREAL"
+            },
+            "forecast_6h": {
+              "sample_mean_mm": 0.767,
+              "valid_points": 3,
+              "expected_points": 3,
+              "quality": "SAMPLE_MEAN_NOT_AREAL"
+            },
+            "forecast_12h": {
+              "sample_mean_mm": 7.6,
+              "valid_points": 3,
+              "expected_points": 3,
+              "quality": "SAMPLE_MEAN_NOT_AREAL"
+            },
+            "forecast_24h": {
+              "sample_mean_mm": 11.1,
+              "valid_points": 3,
+              "expected_points": 3,
+              "quality": "SAMPLE_MEAN_NOT_AREAL"
+            },
+            "forecast_48h": {
+              "sample_mean_mm": 27.4,
+              "valid_points": 3,
+              "expected_points": 3,
+              "quality": "SAMPLE_MEAN_NOT_AREAL"
+            },
+            "forecast_72h": {
+              "sample_mean_mm": 30.6,
+              "valid_points": 3,
+              "expected_points": 3,
+              "quality": "SAMPLE_MEAN_NOT_AREAL"
+            }
+          }
+        },
+        "piracicaba": {
+          "upstream": true,
+          "point_ids": [
+            "piracicaba_nova_era",
+            "piracicaba_mario"
+          ],
+          "aggregation": "equal_weight_point_sample_mean_NOT_areal_rainfall",
+          "geometry_verified": false,
+          "windows": {
+            "past_24h": {
+              "sample_mean_mm": 12.7,
+              "valid_points": 2,
+              "expected_points": 2,
+              "quality": "SAMPLE_MEAN_NOT_AREAL"
+            },
+            "past_72h": {
+              "sample_mean_mm": 32.2,
+              "valid_points": 2,
+              "expected_points": 2,
+              "quality": "SAMPLE_MEAN_NOT_AREAL"
+            },
+            "past_168h": {
+              "sample_mean_mm": 45.55,
+              "valid_points": 2,
+              "expected_points": 2,
+              "quality": "SAMPLE_MEAN_NOT_AREAL"
+            },
+            "forecast_6h": {
+              "sample_mean_mm": 2.25,
+              "valid_points": 2,
+              "expected_points": 2,
+              "quality": "SAMPLE_MEAN_NOT_AREAL"
+            },
+            "forecast_12h": {
+              "sample_mean_mm": 5.1,
+              "valid_points": 2,
+              "expected_points": 2,
+              "quality": "SAMPLE_MEAN_NOT_AREAL"
+            },
+            "forecast_24h": {
+              "sample_mean_mm": 6.8,
+              "valid_points": 2,
+              "expected_points": 2,
+              "quality": "SAMPLE_MEAN_NOT_AREAL"
+            },
+            "forecast_48h": {
+              "sample_mean_mm": 23.9,
+              "valid_points": 2,
+              "expected_points": 2,
+              "quality": "SAMPLE_MEAN_NOT_AREAL"
+            },
+            "forecast_72h": {
+              "sample_mean_mm": 38.25,
+              "valid_points": 2,
+              "expected_points": 2,
+              "quality": "SAMPLE_MEAN_NOT_AREAL"
+            }
+          }
+        },
+        "santo_antonio": {
+          "upstream": true,
+          "point_ids": [
+            "santo_antonio_cab",
+            "santo_antonio_naque"
+          ],
+          "aggregation": "equal_weight_point_sample_mean_NOT_areal_rainfall",
+          "geometry_verified": false,
+          "windows": {
+            "past_24h": {
+              "sample_mean_mm": 6.65,
+              "valid_points": 2,
+              "expected_points": 2,
+              "quality": "SAMPLE_MEAN_NOT_AREAL"
+            },
+            "past_72h": {
+              "sample_mean_mm": 21.45,
+              "valid_points": 2,
+              "expected_points": 2,
+              "quality": "SAMPLE_MEAN_NOT_AREAL"
+            },
+            "past_168h": {
+              "sample_mean_mm": 36.2,
+              "valid_points": 2,
+              "expected_points": 2,
+              "quality": "SAMPLE_MEAN_NOT_AREAL"
+            },
+            "forecast_6h": {
+              "sample_mean_mm": 3.2,
+              "valid_points": 2,
+              "expected_points": 2,
+              "quality": "SAMPLE_MEAN_NOT_AREAL"
+            },
+            "forecast_12h": {
+              "sample_mean_mm": 10.9,
+              "valid_points": 2,
+              "expected_points": 2,
+              "quality": "SAMPLE_MEAN_NOT_AREAL"
+            },
+            "forecast_24h": {
+              "sample_mean_mm": 12.05,
+              "valid_points": 2,
+              "expected_points": 2,
+              "quality": "SAMPLE_MEAN_NOT_AREAL"
+            },
+            "forecast_48h": {
+              "sample_mean_mm": 28.8,
+              "valid_points": 2,
+              "expected_points": 2,
+              "quality": "SAMPLE_MEAN_NOT_AREAL"
+            },
+            "forecast_72h": {
+              "sample_mean_mm": 41.65,
+              "valid_points": 2,
+              "expected_points": 2,
+              "quality": "SAMPLE_MEAN_NOT_AREAL"
+            }
+          }
+        },
+        "corrente_grande": {
+          "upstream": true,
+          "point_ids": [
+            "corrente_grande_cab"
+          ],
+          "aggregation": "equal_weight_point_sample_mean_NOT_areal_rainfall",
+          "geometry_verified": false,
+          "windows": {
+            "past_24h": {
+              "sample_mean_mm": 5.9,
+              "valid_points": 1,
+              "expected_points": 1,
+              "quality": "SAMPLE_MEAN_NOT_AREAL"
+            },
+            "past_72h": {
+              "sample_mean_mm": 29.8,
+              "valid_points": 1,
+              "expected_points": 1,
+              "quality": "SAMPLE_MEAN_NOT_AREAL"
+            },
+            "past_168h": {
+              "sample_mean_mm": 46.4,
+              "valid_points": 1,
+              "expected_points": 1,
+              "quality": "SAMPLE_MEAN_NOT_AREAL"
+            },
+            "forecast_6h": {
+              "sample_mean_mm": 1.2,
+              "valid_points": 1,
+              "expected_points": 1,
+              "quality": "SAMPLE_MEAN_NOT_AREAL"
+            },
+            "forecast_12h": {
+              "sample_mean_mm": 2.5,
+              "valid_points": 1,
+              "expected_points": 1,
+              "quality": "SAMPLE_MEAN_NOT_AREAL"
+            },
+            "forecast_24h": {
+              "sample_mean_mm": 6.6,
+              "valid_points": 1,
+              "expected_points": 1,
+              "quality": "SAMPLE_MEAN_NOT_AREAL"
+            },
+            "forecast_48h": {
+              "sample_mean_mm": 25.3,
+              "valid_points": 1,
+              "expected_points": 1,
+              "quality": "SAMPLE_MEAN_NOT_AREAL"
+            },
+            "forecast_72h": {
+              "sample_mean_mm": 44.7,
+              "valid_points": 1,
+              "expected_points": 1,
+              "quality": "SAMPLE_MEAN_NOT_AREAL"
+            }
+          }
+        },
+        "doce_calha": {
+          "upstream": true,
+          "point_ids": [
+            "doce_cachoeira",
+            "doce_belo"
+          ],
+          "aggregation": "equal_weight_point_sample_mean_NOT_areal_rainfall",
+          "geometry_verified": false,
+          "windows": {
+            "past_24h": {
+              "sample_mean_mm": 3.1,
+              "valid_points": 2,
+              "expected_points": 2,
+              "quality": "SAMPLE_MEAN_NOT_AREAL"
+            },
+            "past_72h": {
+              "sample_mean_mm": 18.9,
+              "valid_points": 2,
+              "expected_points": 2,
+              "quality": "SAMPLE_MEAN_NOT_AREAL"
+            },
+            "past_168h": {
+              "sample_mean_mm": 25.45,
+              "valid_points": 2,
+              "expected_points": 2,
+              "quality": "SAMPLE_MEAN_NOT_AREAL"
+            },
+            "forecast_6h": {
+              "sample_mean_mm": 3.55,
+              "valid_points": 2,
+              "expected_points": 2,
+              "quality": "SAMPLE_MEAN_NOT_AREAL"
+            },
+            "forecast_12h": {
+              "sample_mean_mm": 6.15,
+              "valid_points": 2,
+              "expected_points": 2,
+              "quality": "SAMPLE_MEAN_NOT_AREAL"
+            },
+            "forecast_24h": {
+              "sample_mean_mm": 7.2,
+              "valid_points": 2,
+              "expected_points": 2,
+              "quality": "SAMPLE_MEAN_NOT_AREAL"
+            },
+            "forecast_48h": {
+              "sample_mean_mm": 27.15,
+              "valid_points": 2,
+              "expected_points": 2,
+              "quality": "SAMPLE_MEAN_NOT_AREAL"
+            },
+            "forecast_72h": {
+              "sample_mean_mm": 41.75,
+              "valid_points": 2,
+              "expected_points": 2,
+              "quality": "SAMPLE_MEAN_NOT_AREAL"
+            }
+          }
+        },
+        "gv_local": {
+          "upstream": false,
+          "point_ids": [
+            "gv_local"
+          ],
+          "aggregation": "equal_weight_point_sample_mean_NOT_areal_rainfall",
+          "geometry_verified": false,
+          "windows": {
+            "past_24h": {
+              "sample_mean_mm": 6.4,
+              "valid_points": 1,
+              "expected_points": 1,
+              "quality": "SAMPLE_MEAN_NOT_AREAL"
+            },
+            "past_72h": {
+              "sample_mean_mm": 16.7,
+              "valid_points": 1,
+              "expected_points": 1,
+              "quality": "SAMPLE_MEAN_NOT_AREAL"
+            },
+            "past_168h": {
+              "sample_mean_mm": 24.2,
+              "valid_points": 1,
+              "expected_points": 1,
+              "quality": "SAMPLE_MEAN_NOT_AREAL"
+            },
+            "forecast_6h": {
+              "sample_mean_mm": 4.5,
+              "valid_points": 1,
+              "expected_points": 1,
+              "quality": "SAMPLE_MEAN_NOT_AREAL"
+            },
+            "forecast_12h": {
+              "sample_mean_mm": 9.4,
+              "valid_points": 1,
+              "expected_points": 1,
+              "quality": "SAMPLE_MEAN_NOT_AREAL"
+            },
+            "forecast_24h": {
+              "sample_mean_mm": 15.4,
+              "valid_points": 1,
+              "expected_points": 1,
+              "quality": "SAMPLE_MEAN_NOT_AREAL"
+            },
+            "forecast_48h": {
+              "sample_mean_mm": 81.6,
+              "valid_points": 1,
+              "expected_points": 1,
+              "quality": "SAMPLE_MEAN_NOT_AREAL"
+            },
+            "forecast_72h": {
+              "sample_mean_mm": 92.8,
+              "valid_points": 1,
+              "expected_points": 1,
+              "quality": "SAMPLE_MEAN_NOT_AREAL"
+            }
+          }
+        }
+      }
+    },
+    "gfs_seamless": {
+      "sha256_raw_response": "88c18af58b9ce3c95d71f27780fd8e8caa3eeb78d4ac59380d0c372670054dfd",
+      "points": {
+        "piranga_head": {
+          "label": "Piranga, centro municipal",
+          "group": "piranga_carmo",
+          "requested_coord": [
+            -20.68472,
+            -43.30028
+          ],
+          "returned_grid_coord": [
+            -20.676857,
+            -43.242188
+          ],
+          "windows": {
+            "past_24h": {
+              "sum_mm": 15.3,
+              "partial_sum_mm": 15.3,
+              "valid_hours": 24,
+              "expected_hours": 24,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-18T19:00:00+00:00"
+            },
+            "past_72h": {
+              "sum_mm": 42.7,
+              "partial_sum_mm": 42.7,
+              "valid_hours": 72,
+              "expected_hours": 72,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-18T19:00:00+00:00"
+            },
+            "past_168h": {
+              "sum_mm": 65.1,
+              "partial_sum_mm": 65.1,
+              "valid_hours": 168,
+              "expected_hours": 168,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-18T19:00:00+00:00"
+            },
+            "forecast_6h": {
+              "sum_mm": 4.8,
+              "partial_sum_mm": 4.8,
+              "valid_hours": 6,
+              "expected_hours": 6,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-19T01:00:00+00:00"
+            },
+            "forecast_12h": {
+              "sum_mm": 7.2,
+              "partial_sum_mm": 7.2,
+              "valid_hours": 12,
+              "expected_hours": 12,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-19T07:00:00+00:00"
+            },
+            "forecast_24h": {
+              "sum_mm": 10.6,
+              "partial_sum_mm": 10.6,
+              "valid_hours": 24,
+              "expected_hours": 24,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-19T19:00:00+00:00"
+            },
+            "forecast_48h": {
+              "sum_mm": 15.8,
+              "partial_sum_mm": 15.8,
+              "valid_hours": 48,
+              "expected_hours": 48,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-20T19:00:00+00:00"
+            },
+            "forecast_72h": {
+              "sum_mm": 23.0,
+              "partial_sum_mm": 23.0,
+              "valid_hours": 72,
+              "expected_hours": 72,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-21T19:00:00+00:00"
+            }
+          }
+        },
+        "piranga_ponte_nova": {
+          "label": "Ponte Nova Jusante, ANA 56110005",
+          "group": "piranga_carmo",
+          "requested_coord": [
+            -20.383889,
+            -42.902778
+          ],
+          "returned_grid_coord": [
+            -20.325409,
+            -42.890625
+          ],
+          "windows": {
+            "past_24h": {
+              "sum_mm": 13.1,
+              "partial_sum_mm": 13.1,
+              "valid_hours": 24,
+              "expected_hours": 24,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-18T19:00:00+00:00"
+            },
+            "past_72h": {
+              "sum_mm": 42.0,
+              "partial_sum_mm": 42.0,
+              "valid_hours": 72,
+              "expected_hours": 72,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-18T19:00:00+00:00"
+            },
+            "past_168h": {
+              "sum_mm": 79.0,
+              "partial_sum_mm": 79.0,
+              "valid_hours": 168,
+              "expected_hours": 168,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-18T19:00:00+00:00"
+            },
+            "forecast_6h": {
+              "sum_mm": 5.6,
+              "partial_sum_mm": 5.6,
+              "valid_hours": 6,
+              "expected_hours": 6,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-19T01:00:00+00:00"
+            },
+            "forecast_12h": {
+              "sum_mm": 10.8,
+              "partial_sum_mm": 10.8,
+              "valid_hours": 12,
+              "expected_hours": 12,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-19T07:00:00+00:00"
+            },
+            "forecast_24h": {
+              "sum_mm": 11.3,
+              "partial_sum_mm": 11.3,
+              "valid_hours": 24,
+              "expected_hours": 24,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-19T19:00:00+00:00"
+            },
+            "forecast_48h": {
+              "sum_mm": 12.9,
+              "partial_sum_mm": 12.9,
+              "valid_hours": 48,
+              "expected_hours": 48,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-20T19:00:00+00:00"
+            },
+            "forecast_72h": {
+              "sum_mm": 15.5,
+              "partial_sum_mm": 15.5,
+              "valid_hours": 72,
+              "expected_hours": 72,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-21T19:00:00+00:00"
+            }
+          }
+        },
+        "carmo_mariana": {
+          "label": "Mariana, centro municipal",
+          "group": "piranga_carmo",
+          "requested_coord": [
+            -20.37778,
+            -43.41611
+          ],
+          "returned_grid_coord": [
+            -20.325409,
+            -43.359375
+          ],
+          "windows": {
+            "past_24h": {
+              "sum_mm": 6.4,
+              "partial_sum_mm": 6.4,
+              "valid_hours": 24,
+              "expected_hours": 24,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-18T19:00:00+00:00"
+            },
+            "past_72h": {
+              "sum_mm": 37.6,
+              "partial_sum_mm": 37.6,
+              "valid_hours": 72,
+              "expected_hours": 72,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-18T19:00:00+00:00"
+            },
+            "past_168h": {
+              "sum_mm": 57.8,
+              "partial_sum_mm": 57.8,
+              "valid_hours": 168,
+              "expected_hours": 168,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-18T19:00:00+00:00"
+            },
+            "forecast_6h": {
+              "sum_mm": 9.4,
+              "partial_sum_mm": 9.4,
+              "valid_hours": 6,
+              "expected_hours": 6,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-19T01:00:00+00:00"
+            },
+            "forecast_12h": {
+              "sum_mm": 13.9,
+              "partial_sum_mm": 13.9,
+              "valid_hours": 12,
+              "expected_hours": 12,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-19T07:00:00+00:00"
+            },
+            "forecast_24h": {
+              "sum_mm": 15.3,
+              "partial_sum_mm": 15.3,
+              "valid_hours": 24,
+              "expected_hours": 24,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-19T19:00:00+00:00"
+            },
+            "forecast_48h": {
+              "sum_mm": 25.6,
+              "partial_sum_mm": 25.6,
+              "valid_hours": 48,
+              "expected_hours": 48,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-20T19:00:00+00:00"
+            },
+            "forecast_72h": {
+              "sum_mm": 43.9,
+              "partial_sum_mm": 43.9,
+              "valid_hours": 72,
+              "expected_hours": 72,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-21T19:00:00+00:00"
+            }
+          }
+        },
+        "piracicaba_nova_era": {
+          "label": "Nova Era Telemétrica, ANA 56661000",
+          "group": "piracicaba",
+          "requested_coord": [
+            -19.766667,
+            -43.026111
+          ],
+          "returned_grid_coord": [
+            -19.739662,
+            -43.007812
+          ],
+          "windows": {
+            "past_24h": {
+              "sum_mm": 3.3,
+              "partial_sum_mm": 3.3,
+              "valid_hours": 24,
+              "expected_hours": 24,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-18T19:00:00+00:00"
+            },
+            "past_72h": {
+              "sum_mm": 30.9,
+              "partial_sum_mm": 30.9,
+              "valid_hours": 72,
+              "expected_hours": 72,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-18T19:00:00+00:00"
+            },
+            "past_168h": {
+              "sum_mm": 43.7,
+              "partial_sum_mm": 43.7,
+              "valid_hours": 168,
+              "expected_hours": 168,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-18T19:00:00+00:00"
+            },
+            "forecast_6h": {
+              "sum_mm": 12.4,
+              "partial_sum_mm": 12.4,
+              "valid_hours": 6,
+              "expected_hours": 6,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-19T01:00:00+00:00"
+            },
+            "forecast_12h": {
+              "sum_mm": 16.3,
+              "partial_sum_mm": 16.3,
+              "valid_hours": 12,
+              "expected_hours": 12,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-19T07:00:00+00:00"
+            },
+            "forecast_24h": {
+              "sum_mm": 21.2,
+              "partial_sum_mm": 21.2,
+              "valid_hours": 24,
+              "expected_hours": 24,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-19T19:00:00+00:00"
+            },
+            "forecast_48h": {
+              "sum_mm": 35.2,
+              "partial_sum_mm": 35.2,
+              "valid_hours": 48,
+              "expected_hours": 48,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-20T19:00:00+00:00"
+            },
+            "forecast_72h": {
+              "sum_mm": 41.9,
+              "partial_sum_mm": 41.9,
+              "valid_hours": 72,
+              "expected_hours": 72,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-21T19:00:00+00:00"
+            }
+          }
+        },
+        "piracicaba_mario": {
+          "label": "Mário de Carvalho, ANA 56696000",
+          "group": "piracicaba",
+          "requested_coord": [
+            -19.524167,
+            -42.640833
+          ],
+          "returned_grid_coord": [
+            -19.505363,
+            -42.65625
+          ],
+          "windows": {
+            "past_24h": {
+              "sum_mm": 10.5,
+              "partial_sum_mm": 10.5,
+              "valid_hours": 24,
+              "expected_hours": 24,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-18T19:00:00+00:00"
+            },
+            "past_72h": {
+              "sum_mm": 36.1,
+              "partial_sum_mm": 36.1,
+              "valid_hours": 72,
+              "expected_hours": 72,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-18T19:00:00+00:00"
+            },
+            "past_168h": {
+              "sum_mm": 50.9,
+              "partial_sum_mm": 50.9,
+              "valid_hours": 168,
+              "expected_hours": 168,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-18T19:00:00+00:00"
+            },
+            "forecast_6h": {
+              "sum_mm": 11.0,
+              "partial_sum_mm": 11.0,
+              "valid_hours": 6,
+              "expected_hours": 6,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-19T01:00:00+00:00"
+            },
+            "forecast_12h": {
+              "sum_mm": 14.9,
+              "partial_sum_mm": 14.9,
+              "valid_hours": 12,
+              "expected_hours": 12,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-19T07:00:00+00:00"
+            },
+            "forecast_24h": {
+              "sum_mm": 16.5,
+              "partial_sum_mm": 16.5,
+              "valid_hours": 24,
+              "expected_hours": 24,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-19T19:00:00+00:00"
+            },
+            "forecast_48h": {
+              "sum_mm": 23.1,
+              "partial_sum_mm": 23.1,
+              "valid_hours": 48,
+              "expected_hours": 48,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-20T19:00:00+00:00"
+            },
+            "forecast_72h": {
+              "sum_mm": 37.9,
+              "partial_sum_mm": 37.9,
+              "valid_hours": 72,
+              "expected_hours": 72,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-21T19:00:00+00:00"
+            }
+          }
+        },
+        "santo_antonio_cab": {
+          "label": "Conceição do Mato Dentro, centro municipal",
+          "group": "santo_antonio",
+          "requested_coord": [
+            -19.03722,
+            -43.425
+          ],
+          "returned_grid_coord": [
+            -19.036766,
+            -43.476562
+          ],
+          "windows": {
+            "past_24h": {
+              "sum_mm": 2.4,
+              "partial_sum_mm": 2.4,
+              "valid_hours": 24,
+              "expected_hours": 24,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-18T19:00:00+00:00"
+            },
+            "past_72h": {
+              "sum_mm": 23.4,
+              "partial_sum_mm": 23.4,
+              "valid_hours": 72,
+              "expected_hours": 72,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-18T19:00:00+00:00"
+            },
+            "past_168h": {
+              "sum_mm": 32.4,
+              "partial_sum_mm": 32.4,
+              "valid_hours": 168,
+              "expected_hours": 168,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-18T19:00:00+00:00"
+            },
+            "forecast_6h": {
+              "sum_mm": 6.1,
+              "partial_sum_mm": 6.1,
+              "valid_hours": 6,
+              "expected_hours": 6,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-19T01:00:00+00:00"
+            },
+            "forecast_12h": {
+              "sum_mm": 8.4,
+              "partial_sum_mm": 8.4,
+              "valid_hours": 12,
+              "expected_hours": 12,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-19T07:00:00+00:00"
+            },
+            "forecast_24h": {
+              "sum_mm": 15.6,
+              "partial_sum_mm": 15.6,
+              "valid_hours": 24,
+              "expected_hours": 24,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-19T19:00:00+00:00"
+            },
+            "forecast_48h": {
+              "sum_mm": 30.5,
+              "partial_sum_mm": 30.5,
+              "valid_hours": 48,
+              "expected_hours": 48,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-20T19:00:00+00:00"
+            },
+            "forecast_72h": {
+              "sum_mm": 37.4,
+              "partial_sum_mm": 37.4,
+              "valid_hours": 72,
+              "expected_hours": 72,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-21T19:00:00+00:00"
+            }
+          }
+        },
+        "santo_antonio_naque": {
+          "label": "Naque Velho, ANA 56825000",
+          "group": "santo_antonio",
+          "requested_coord": [
+            -19.188333,
+            -42.4225
+          ],
+          "returned_grid_coord": [
+            -19.153915,
+            -42.421875
+          ],
+          "windows": {
+            "past_24h": {
+              "sum_mm": 12.6,
+              "partial_sum_mm": 12.6,
+              "valid_hours": 24,
+              "expected_hours": 24,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-18T19:00:00+00:00"
+            },
+            "past_72h": {
+              "sum_mm": 26.9,
+              "partial_sum_mm": 26.9,
+              "valid_hours": 72,
+              "expected_hours": 72,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-18T19:00:00+00:00"
+            },
+            "past_168h": {
+              "sum_mm": 41.4,
+              "partial_sum_mm": 41.4,
+              "valid_hours": 168,
+              "expected_hours": 168,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-18T19:00:00+00:00"
+            },
+            "forecast_6h": {
+              "sum_mm": 15.3,
+              "partial_sum_mm": 15.3,
+              "valid_hours": 6,
+              "expected_hours": 6,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-19T01:00:00+00:00"
+            },
+            "forecast_12h": {
+              "sum_mm": 17.3,
+              "partial_sum_mm": 17.3,
+              "valid_hours": 12,
+              "expected_hours": 12,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-19T07:00:00+00:00"
+            },
+            "forecast_24h": {
+              "sum_mm": 19.0,
+              "partial_sum_mm": 19.0,
+              "valid_hours": 24,
+              "expected_hours": 24,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-19T19:00:00+00:00"
+            },
+            "forecast_48h": {
+              "sum_mm": 24.2,
+              "partial_sum_mm": 24.2,
+              "valid_hours": 48,
+              "expected_hours": 48,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-20T19:00:00+00:00"
+            },
+            "forecast_72h": {
+              "sum_mm": 55.1,
+              "partial_sum_mm": 55.1,
+              "valid_hours": 72,
+              "expected_hours": 72,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-21T19:00:00+00:00"
+            }
+          }
+        },
+        "corrente_grande_cab": {
+          "label": "Sabinópolis, centro municipal",
+          "group": "corrente_grande",
+          "requested_coord": [
+            -18.66611,
+            -43.08389
+          ],
+          "returned_grid_coord": [
+            -18.685318,
+            -43.125
+          ],
+          "windows": {
+            "past_24h": {
+              "sum_mm": 2.3,
+              "partial_sum_mm": 2.3,
+              "valid_hours": 24,
+              "expected_hours": 24,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-18T19:00:00+00:00"
+            },
+            "past_72h": {
+              "sum_mm": 19.5,
+              "partial_sum_mm": 19.5,
+              "valid_hours": 72,
+              "expected_hours": 72,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-18T19:00:00+00:00"
+            },
+            "past_168h": {
+              "sum_mm": 34.1,
+              "partial_sum_mm": 34.1,
+              "valid_hours": 168,
+              "expected_hours": 168,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-18T19:00:00+00:00"
+            },
+            "forecast_6h": {
+              "sum_mm": 7.6,
+              "partial_sum_mm": 7.6,
+              "valid_hours": 6,
+              "expected_hours": 6,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-19T01:00:00+00:00"
+            },
+            "forecast_12h": {
+              "sum_mm": 10.7,
+              "partial_sum_mm": 10.7,
+              "valid_hours": 12,
+              "expected_hours": 12,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-19T07:00:00+00:00"
+            },
+            "forecast_24h": {
+              "sum_mm": 11.9,
+              "partial_sum_mm": 11.9,
+              "valid_hours": 24,
+              "expected_hours": 24,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-19T19:00:00+00:00"
+            },
+            "forecast_48h": {
+              "sum_mm": 14.9,
+              "partial_sum_mm": 14.9,
+              "valid_hours": 48,
+              "expected_hours": 48,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-20T19:00:00+00:00"
+            },
+            "forecast_72h": {
+              "sum_mm": 31.8,
+              "partial_sum_mm": 31.8,
+              "valid_hours": 72,
+              "expected_hours": 72,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-21T19:00:00+00:00"
+            }
+          }
+        },
+        "doce_cachoeira": {
+          "label": "Cachoeira dos Óculos, ANA 56539000",
+          "group": "doce_calha",
+          "requested_coord": [
+            -19.776944,
+            -42.476389
+          ],
+          "returned_grid_coord": [
+            -19.739662,
+            -42.421875
+          ],
+          "windows": {
+            "past_24h": {
+              "sum_mm": 7.1,
+              "partial_sum_mm": 7.1,
+              "valid_hours": 24,
+              "expected_hours": 24,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-18T19:00:00+00:00"
+            },
+            "past_72h": {
+              "sum_mm": 28.2,
+              "partial_sum_mm": 28.2,
+              "valid_hours": 72,
+              "expected_hours": 72,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-18T19:00:00+00:00"
+            },
+            "past_168h": {
+              "sum_mm": 47.1,
+              "partial_sum_mm": 47.1,
+              "valid_hours": 168,
+              "expected_hours": 168,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-18T19:00:00+00:00"
+            },
+            "forecast_6h": {
+              "sum_mm": 3.2,
+              "partial_sum_mm": 3.2,
+              "valid_hours": 6,
+              "expected_hours": 6,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-19T01:00:00+00:00"
+            },
+            "forecast_12h": {
+              "sum_mm": 5.5,
+              "partial_sum_mm": 5.5,
+              "valid_hours": 12,
+              "expected_hours": 12,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-19T07:00:00+00:00"
+            },
+            "forecast_24h": {
+              "sum_mm": 7.1,
+              "partial_sum_mm": 7.1,
+              "valid_hours": 24,
+              "expected_hours": 24,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-19T19:00:00+00:00"
+            },
+            "forecast_48h": {
+              "sum_mm": 9.0,
+              "partial_sum_mm": 9.0,
+              "valid_hours": 48,
+              "expected_hours": 48,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-20T19:00:00+00:00"
+            },
+            "forecast_72h": {
+              "sum_mm": 17.0,
+              "partial_sum_mm": 17.0,
+              "valid_hours": 72,
+              "expected_hours": 72,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-21T19:00:00+00:00"
+            }
+          }
+        },
+        "doce_belo": {
+          "label": "Belo Oriente, ANA 56719998",
+          "group": "doce_calha",
+          "requested_coord": [
+            -19.327778,
+            -42.3975
+          ],
+          "returned_grid_coord": [
+            -19.271065,
+            -42.421875
+          ],
+          "windows": {
+            "past_24h": {
+              "sum_mm": 13.9,
+              "partial_sum_mm": 13.9,
+              "valid_hours": 24,
+              "expected_hours": 24,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-18T19:00:00+00:00"
+            },
+            "past_72h": {
+              "sum_mm": 53.7,
+              "partial_sum_mm": 53.7,
+              "valid_hours": 72,
+              "expected_hours": 72,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-18T19:00:00+00:00"
+            },
+            "past_168h": {
+              "sum_mm": 71.6,
+              "partial_sum_mm": 71.6,
+              "valid_hours": 168,
+              "expected_hours": 168,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-18T19:00:00+00:00"
+            },
+            "forecast_6h": {
+              "sum_mm": 15.7,
+              "partial_sum_mm": 15.7,
+              "valid_hours": 6,
+              "expected_hours": 6,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-19T01:00:00+00:00"
+            },
+            "forecast_12h": {
+              "sum_mm": 16.8,
+              "partial_sum_mm": 16.8,
+              "valid_hours": 12,
+              "expected_hours": 12,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-19T07:00:00+00:00"
+            },
+            "forecast_24h": {
+              "sum_mm": 17.4,
+              "partial_sum_mm": 17.4,
+              "valid_hours": 24,
+              "expected_hours": 24,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-19T19:00:00+00:00"
+            },
+            "forecast_48h": {
+              "sum_mm": 23.9,
+              "partial_sum_mm": 23.9,
+              "valid_hours": 48,
+              "expected_hours": 48,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-20T19:00:00+00:00"
+            },
+            "forecast_72h": {
+              "sum_mm": 42.6,
+              "partial_sum_mm": 42.6,
+              "valid_hours": 72,
+              "expected_hours": 72,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-21T19:00:00+00:00"
+            }
+          }
+        },
+        "gv_local": {
+          "label": "Governador Valadares, ANA 56850000",
+          "group": "gv_local",
+          "requested_coord": [
+            -18.882222,
+            -41.950833
+          ],
+          "returned_grid_coord": [
+            -18.919617,
+            -41.953125
+          ],
+          "windows": {
+            "past_24h": {
+              "sum_mm": 8.6,
+              "partial_sum_mm": 8.6,
+              "valid_hours": 24,
+              "expected_hours": 24,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-18T19:00:00+00:00"
+            },
+            "past_72h": {
+              "sum_mm": 16.0,
+              "partial_sum_mm": 16.0,
+              "valid_hours": 72,
+              "expected_hours": 72,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-18T19:00:00+00:00"
+            },
+            "past_168h": {
+              "sum_mm": 30.6,
+              "partial_sum_mm": 30.6,
+              "valid_hours": 168,
+              "expected_hours": 168,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-18T19:00:00+00:00"
+            },
+            "forecast_6h": {
+              "sum_mm": 6.9,
+              "partial_sum_mm": 6.9,
+              "valid_hours": 6,
+              "expected_hours": 6,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-19T01:00:00+00:00"
+            },
+            "forecast_12h": {
+              "sum_mm": 15.4,
+              "partial_sum_mm": 15.4,
+              "valid_hours": 12,
+              "expected_hours": 12,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-19T07:00:00+00:00"
+            },
+            "forecast_24h": {
+              "sum_mm": 19.1,
+              "partial_sum_mm": 19.1,
+              "valid_hours": 24,
+              "expected_hours": 24,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-19T19:00:00+00:00"
+            },
+            "forecast_48h": {
+              "sum_mm": 26.4,
+              "partial_sum_mm": 26.4,
+              "valid_hours": 48,
+              "expected_hours": 48,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-20T19:00:00+00:00"
+            },
+            "forecast_72h": {
+              "sum_mm": 31.3,
+              "partial_sum_mm": 31.3,
+              "valid_hours": 72,
+              "expected_hours": 72,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-21T19:00:00+00:00"
+            }
+          }
+        }
+      },
+      "groups": {
+        "piranga_carmo": {
+          "upstream": true,
+          "point_ids": [
+            "piranga_head",
+            "piranga_ponte_nova",
+            "carmo_mariana"
+          ],
+          "aggregation": "equal_weight_point_sample_mean_NOT_areal_rainfall",
+          "geometry_verified": false,
+          "windows": {
+            "past_24h": {
+              "sample_mean_mm": 11.6,
+              "valid_points": 3,
+              "expected_points": 3,
+              "quality": "SAMPLE_MEAN_NOT_AREAL"
+            },
+            "past_72h": {
+              "sample_mean_mm": 40.767,
+              "valid_points": 3,
+              "expected_points": 3,
+              "quality": "SAMPLE_MEAN_NOT_AREAL"
+            },
+            "past_168h": {
+              "sample_mean_mm": 67.3,
+              "valid_points": 3,
+              "expected_points": 3,
+              "quality": "SAMPLE_MEAN_NOT_AREAL"
+            },
+            "forecast_6h": {
+              "sample_mean_mm": 6.6,
+              "valid_points": 3,
+              "expected_points": 3,
+              "quality": "SAMPLE_MEAN_NOT_AREAL"
+            },
+            "forecast_12h": {
+              "sample_mean_mm": 10.633,
+              "valid_points": 3,
+              "expected_points": 3,
+              "quality": "SAMPLE_MEAN_NOT_AREAL"
+            },
+            "forecast_24h": {
+              "sample_mean_mm": 12.4,
+              "valid_points": 3,
+              "expected_points": 3,
+              "quality": "SAMPLE_MEAN_NOT_AREAL"
+            },
+            "forecast_48h": {
+              "sample_mean_mm": 18.1,
+              "valid_points": 3,
+              "expected_points": 3,
+              "quality": "SAMPLE_MEAN_NOT_AREAL"
+            },
+            "forecast_72h": {
+              "sample_mean_mm": 27.467,
+              "valid_points": 3,
+              "expected_points": 3,
+              "quality": "SAMPLE_MEAN_NOT_AREAL"
+            }
+          }
+        },
+        "piracicaba": {
+          "upstream": true,
+          "point_ids": [
+            "piracicaba_nova_era",
+            "piracicaba_mario"
+          ],
+          "aggregation": "equal_weight_point_sample_mean_NOT_areal_rainfall",
+          "geometry_verified": false,
+          "windows": {
+            "past_24h": {
+              "sample_mean_mm": 6.9,
+              "valid_points": 2,
+              "expected_points": 2,
+              "quality": "SAMPLE_MEAN_NOT_AREAL"
+            },
+            "past_72h": {
+              "sample_mean_mm": 33.5,
+              "valid_points": 2,
+              "expected_points": 2,
+              "quality": "SAMPLE_MEAN_NOT_AREAL"
+            },
+            "past_168h": {
+              "sample_mean_mm": 47.3,
+              "valid_points": 2,
+              "expected_points": 2,
+              "quality": "SAMPLE_MEAN_NOT_AREAL"
+            },
+            "forecast_6h": {
+              "sample_mean_mm": 11.7,
+              "valid_points": 2,
+              "expected_points": 2,
+              "quality": "SAMPLE_MEAN_NOT_AREAL"
+            },
+            "forecast_12h": {
+              "sample_mean_mm": 15.6,
+              "valid_points": 2,
+              "expected_points": 2,
+              "quality": "SAMPLE_MEAN_NOT_AREAL"
+            },
+            "forecast_24h": {
+              "sample_mean_mm": 18.85,
+              "valid_points": 2,
+              "expected_points": 2,
+              "quality": "SAMPLE_MEAN_NOT_AREAL"
+            },
+            "forecast_48h": {
+              "sample_mean_mm": 29.15,
+              "valid_points": 2,
+              "expected_points": 2,
+              "quality": "SAMPLE_MEAN_NOT_AREAL"
+            },
+            "forecast_72h": {
+              "sample_mean_mm": 39.9,
+              "valid_points": 2,
+              "expected_points": 2,
+              "quality": "SAMPLE_MEAN_NOT_AREAL"
+            }
+          }
+        },
+        "santo_antonio": {
+          "upstream": true,
+          "point_ids": [
+            "santo_antonio_cab",
+            "santo_antonio_naque"
+          ],
+          "aggregation": "equal_weight_point_sample_mean_NOT_areal_rainfall",
+          "geometry_verified": false,
+          "windows": {
+            "past_24h": {
+              "sample_mean_mm": 7.5,
+              "valid_points": 2,
+              "expected_points": 2,
+              "quality": "SAMPLE_MEAN_NOT_AREAL"
+            },
+            "past_72h": {
+              "sample_mean_mm": 25.15,
+              "valid_points": 2,
+              "expected_points": 2,
+              "quality": "SAMPLE_MEAN_NOT_AREAL"
+            },
+            "past_168h": {
+              "sample_mean_mm": 36.9,
+              "valid_points": 2,
+              "expected_points": 2,
+              "quality": "SAMPLE_MEAN_NOT_AREAL"
+            },
+            "forecast_6h": {
+              "sample_mean_mm": 10.7,
+              "valid_points": 2,
+              "expected_points": 2,
+              "quality": "SAMPLE_MEAN_NOT_AREAL"
+            },
+            "forecast_12h": {
+              "sample_mean_mm": 12.85,
+              "valid_points": 2,
+              "expected_points": 2,
+              "quality": "SAMPLE_MEAN_NOT_AREAL"
+            },
+            "forecast_24h": {
+              "sample_mean_mm": 17.3,
+              "valid_points": 2,
+              "expected_points": 2,
+              "quality": "SAMPLE_MEAN_NOT_AREAL"
+            },
+            "forecast_48h": {
+              "sample_mean_mm": 27.35,
+              "valid_points": 2,
+              "expected_points": 2,
+              "quality": "SAMPLE_MEAN_NOT_AREAL"
+            },
+            "forecast_72h": {
+              "sample_mean_mm": 46.25,
+              "valid_points": 2,
+              "expected_points": 2,
+              "quality": "SAMPLE_MEAN_NOT_AREAL"
+            }
+          }
+        },
+        "corrente_grande": {
+          "upstream": true,
+          "point_ids": [
+            "corrente_grande_cab"
+          ],
+          "aggregation": "equal_weight_point_sample_mean_NOT_areal_rainfall",
+          "geometry_verified": false,
+          "windows": {
+            "past_24h": {
+              "sample_mean_mm": 2.3,
+              "valid_points": 1,
+              "expected_points": 1,
+              "quality": "SAMPLE_MEAN_NOT_AREAL"
+            },
+            "past_72h": {
+              "sample_mean_mm": 19.5,
+              "valid_points": 1,
+              "expected_points": 1,
+              "quality": "SAMPLE_MEAN_NOT_AREAL"
+            },
+            "past_168h": {
+              "sample_mean_mm": 34.1,
+              "valid_points": 1,
+              "expected_points": 1,
+              "quality": "SAMPLE_MEAN_NOT_AREAL"
+            },
+            "forecast_6h": {
+              "sample_mean_mm": 7.6,
+              "valid_points": 1,
+              "expected_points": 1,
+              "quality": "SAMPLE_MEAN_NOT_AREAL"
+            },
+            "forecast_12h": {
+              "sample_mean_mm": 10.7,
+              "valid_points": 1,
+              "expected_points": 1,
+              "quality": "SAMPLE_MEAN_NOT_AREAL"
+            },
+            "forecast_24h": {
+              "sample_mean_mm": 11.9,
+              "valid_points": 1,
+              "expected_points": 1,
+              "quality": "SAMPLE_MEAN_NOT_AREAL"
+            },
+            "forecast_48h": {
+              "sample_mean_mm": 14.9,
+              "valid_points": 1,
+              "expected_points": 1,
+              "quality": "SAMPLE_MEAN_NOT_AREAL"
+            },
+            "forecast_72h": {
+              "sample_mean_mm": 31.8,
+              "valid_points": 1,
+              "expected_points": 1,
+              "quality": "SAMPLE_MEAN_NOT_AREAL"
+            }
+          }
+        },
+        "doce_calha": {
+          "upstream": true,
+          "point_ids": [
+            "doce_cachoeira",
+            "doce_belo"
+          ],
+          "aggregation": "equal_weight_point_sample_mean_NOT_areal_rainfall",
+          "geometry_verified": false,
+          "windows": {
+            "past_24h": {
+              "sample_mean_mm": 10.5,
+              "valid_points": 2,
+              "expected_points": 2,
+              "quality": "SAMPLE_MEAN_NOT_AREAL"
+            },
+            "past_72h": {
+              "sample_mean_mm": 40.95,
+              "valid_points": 2,
+              "expected_points": 2,
+              "quality": "SAMPLE_MEAN_NOT_AREAL"
+            },
+            "past_168h": {
+              "sample_mean_mm": 59.35,
+              "valid_points": 2,
+              "expected_points": 2,
+              "quality": "SAMPLE_MEAN_NOT_AREAL"
+            },
+            "forecast_6h": {
+              "sample_mean_mm": 9.45,
+              "valid_points": 2,
+              "expected_points": 2,
+              "quality": "SAMPLE_MEAN_NOT_AREAL"
+            },
+            "forecast_12h": {
+              "sample_mean_mm": 11.15,
+              "valid_points": 2,
+              "expected_points": 2,
+              "quality": "SAMPLE_MEAN_NOT_AREAL"
+            },
+            "forecast_24h": {
+              "sample_mean_mm": 12.25,
+              "valid_points": 2,
+              "expected_points": 2,
+              "quality": "SAMPLE_MEAN_NOT_AREAL"
+            },
+            "forecast_48h": {
+              "sample_mean_mm": 16.45,
+              "valid_points": 2,
+              "expected_points": 2,
+              "quality": "SAMPLE_MEAN_NOT_AREAL"
+            },
+            "forecast_72h": {
+              "sample_mean_mm": 29.8,
+              "valid_points": 2,
+              "expected_points": 2,
+              "quality": "SAMPLE_MEAN_NOT_AREAL"
+            }
+          }
+        },
+        "gv_local": {
+          "upstream": false,
+          "point_ids": [
+            "gv_local"
+          ],
+          "aggregation": "equal_weight_point_sample_mean_NOT_areal_rainfall",
+          "geometry_verified": false,
+          "windows": {
+            "past_24h": {
+              "sample_mean_mm": 8.6,
+              "valid_points": 1,
+              "expected_points": 1,
+              "quality": "SAMPLE_MEAN_NOT_AREAL"
+            },
+            "past_72h": {
+              "sample_mean_mm": 16.0,
+              "valid_points": 1,
+              "expected_points": 1,
+              "quality": "SAMPLE_MEAN_NOT_AREAL"
+            },
+            "past_168h": {
+              "sample_mean_mm": 30.6,
+              "valid_points": 1,
+              "expected_points": 1,
+              "quality": "SAMPLE_MEAN_NOT_AREAL"
+            },
+            "forecast_6h": {
+              "sample_mean_mm": 6.9,
+              "valid_points": 1,
+              "expected_points": 1,
+              "quality": "SAMPLE_MEAN_NOT_AREAL"
+            },
+            "forecast_12h": {
+              "sample_mean_mm": 15.4,
+              "valid_points": 1,
+              "expected_points": 1,
+              "quality": "SAMPLE_MEAN_NOT_AREAL"
+            },
+            "forecast_24h": {
+              "sample_mean_mm": 19.1,
+              "valid_points": 1,
+              "expected_points": 1,
+              "quality": "SAMPLE_MEAN_NOT_AREAL"
+            },
+            "forecast_48h": {
+              "sample_mean_mm": 26.4,
+              "valid_points": 1,
+              "expected_points": 1,
+              "quality": "SAMPLE_MEAN_NOT_AREAL"
+            },
+            "forecast_72h": {
+              "sample_mean_mm": 31.3,
+              "valid_points": 1,
+              "expected_points": 1,
+              "quality": "SAMPLE_MEAN_NOT_AREAL"
+            }
+          }
+        }
+      }
+    },
+    "ecmwf_ifs025": {
+      "sha256_raw_response": "f4aa48d57965c2130402968707ca8dad53298b6c7108029eb60aafdcdb461172",
+      "points": {
+        "piranga_head": {
+          "label": "Piranga, centro municipal",
+          "group": "piranga_carmo",
+          "requested_coord": [
+            -20.68472,
+            -43.30028
+          ],
+          "returned_grid_coord": [
+            -20.75,
+            -43.25
+          ],
+          "windows": {
+            "past_24h": {
+              "sum_mm": 3.3,
+              "partial_sum_mm": 3.3,
+              "valid_hours": 24,
+              "expected_hours": 24,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-18T19:00:00+00:00"
+            },
+            "past_72h": {
+              "sum_mm": 28.9,
+              "partial_sum_mm": 28.9,
+              "valid_hours": 72,
+              "expected_hours": 72,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-18T19:00:00+00:00"
+            },
+            "past_168h": {
+              "sum_mm": 39.9,
+              "partial_sum_mm": 39.9,
+              "valid_hours": 168,
+              "expected_hours": 168,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-18T19:00:00+00:00"
+            },
+            "forecast_6h": {
+              "sum_mm": 2.7,
+              "partial_sum_mm": 2.7,
+              "valid_hours": 6,
+              "expected_hours": 6,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-19T01:00:00+00:00"
+            },
+            "forecast_12h": {
+              "sum_mm": 6.5,
+              "partial_sum_mm": 6.5,
+              "valid_hours": 12,
+              "expected_hours": 12,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-19T07:00:00+00:00"
+            },
+            "forecast_24h": {
+              "sum_mm": 11.7,
+              "partial_sum_mm": 11.7,
+              "valid_hours": 24,
+              "expected_hours": 24,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-19T19:00:00+00:00"
+            },
+            "forecast_48h": {
+              "sum_mm": 28.4,
+              "partial_sum_mm": 28.4,
+              "valid_hours": 48,
+              "expected_hours": 48,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-20T19:00:00+00:00"
+            },
+            "forecast_72h": {
+              "sum_mm": 34.0,
+              "partial_sum_mm": 34.0,
+              "valid_hours": 72,
+              "expected_hours": 72,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-21T19:00:00+00:00"
+            }
+          }
+        },
+        "piranga_ponte_nova": {
+          "label": "Ponte Nova Jusante, ANA 56110005",
+          "group": "piranga_carmo",
+          "requested_coord": [
+            -20.383889,
+            -42.902778
+          ],
+          "returned_grid_coord": [
+            -20.5,
+            -43.0
+          ],
+          "windows": {
+            "past_24h": {
+              "sum_mm": 4.1,
+              "partial_sum_mm": 4.1,
+              "valid_hours": 24,
+              "expected_hours": 24,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-18T19:00:00+00:00"
+            },
+            "past_72h": {
+              "sum_mm": 35.4,
+              "partial_sum_mm": 35.4,
+              "valid_hours": 72,
+              "expected_hours": 72,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-18T19:00:00+00:00"
+            },
+            "past_168h": {
+              "sum_mm": 49.2,
+              "partial_sum_mm": 49.2,
+              "valid_hours": 168,
+              "expected_hours": 168,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-18T19:00:00+00:00"
+            },
+            "forecast_6h": {
+              "sum_mm": 2.2,
+              "partial_sum_mm": 2.2,
+              "valid_hours": 6,
+              "expected_hours": 6,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-19T01:00:00+00:00"
+            },
+            "forecast_12h": {
+              "sum_mm": 8.2,
+              "partial_sum_mm": 8.2,
+              "valid_hours": 12,
+              "expected_hours": 12,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-19T07:00:00+00:00"
+            },
+            "forecast_24h": {
+              "sum_mm": 11.9,
+              "partial_sum_mm": 11.9,
+              "valid_hours": 24,
+              "expected_hours": 24,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-19T19:00:00+00:00"
+            },
+            "forecast_48h": {
+              "sum_mm": 23.6,
+              "partial_sum_mm": 23.6,
+              "valid_hours": 48,
+              "expected_hours": 48,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-20T19:00:00+00:00"
+            },
+            "forecast_72h": {
+              "sum_mm": 28.3,
+              "partial_sum_mm": 28.3,
+              "valid_hours": 72,
+              "expected_hours": 72,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-21T19:00:00+00:00"
+            }
+          }
+        },
+        "carmo_mariana": {
+          "label": "Mariana, centro municipal",
+          "group": "piranga_carmo",
+          "requested_coord": [
+            -20.37778,
+            -43.41611
+          ],
+          "returned_grid_coord": [
+            -20.5,
+            -43.5
+          ],
+          "windows": {
+            "past_24h": {
+              "sum_mm": 5.3,
+              "partial_sum_mm": 5.3,
+              "valid_hours": 24,
+              "expected_hours": 24,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-18T19:00:00+00:00"
+            },
+            "past_72h": {
+              "sum_mm": 28.2,
+              "partial_sum_mm": 28.2,
+              "valid_hours": 72,
+              "expected_hours": 72,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-18T19:00:00+00:00"
+            },
+            "past_168h": {
+              "sum_mm": 53.7,
+              "partial_sum_mm": 53.7,
+              "valid_hours": 168,
+              "expected_hours": 168,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-18T19:00:00+00:00"
+            },
+            "forecast_6h": {
+              "sum_mm": 1.7,
+              "partial_sum_mm": 1.7,
+              "valid_hours": 6,
+              "expected_hours": 6,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-19T01:00:00+00:00"
+            },
+            "forecast_12h": {
+              "sum_mm": 4.8,
+              "partial_sum_mm": 4.8,
+              "valid_hours": 12,
+              "expected_hours": 12,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-19T07:00:00+00:00"
+            },
+            "forecast_24h": {
+              "sum_mm": 9.2,
+              "partial_sum_mm": 9.2,
+              "valid_hours": 24,
+              "expected_hours": 24,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-19T19:00:00+00:00"
+            },
+            "forecast_48h": {
+              "sum_mm": 24.6,
+              "partial_sum_mm": 24.6,
+              "valid_hours": 48,
+              "expected_hours": 48,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-20T19:00:00+00:00"
+            },
+            "forecast_72h": {
+              "sum_mm": 28.1,
+              "partial_sum_mm": 28.1,
+              "valid_hours": 72,
+              "expected_hours": 72,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-21T19:00:00+00:00"
+            }
+          }
+        },
+        "piracicaba_nova_era": {
+          "label": "Nova Era Telemétrica, ANA 56661000",
+          "group": "piracicaba",
+          "requested_coord": [
+            -19.766667,
+            -43.026111
+          ],
+          "returned_grid_coord": [
+            -19.75,
+            -43.0
+          ],
+          "windows": {
+            "past_24h": {
+              "sum_mm": 10.1,
+              "partial_sum_mm": 10.1,
+              "valid_hours": 24,
+              "expected_hours": 24,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-18T19:00:00+00:00"
+            },
+            "past_72h": {
+              "sum_mm": 34.0,
+              "partial_sum_mm": 34.0,
+              "valid_hours": 72,
+              "expected_hours": 72,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-18T19:00:00+00:00"
+            },
+            "past_168h": {
+              "sum_mm": 49.0,
+              "partial_sum_mm": 49.0,
+              "valid_hours": 168,
+              "expected_hours": 168,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-18T19:00:00+00:00"
+            },
+            "forecast_6h": {
+              "sum_mm": 2.2,
+              "partial_sum_mm": 2.2,
+              "valid_hours": 6,
+              "expected_hours": 6,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-19T01:00:00+00:00"
+            },
+            "forecast_12h": {
+              "sum_mm": 4.4,
+              "partial_sum_mm": 4.4,
+              "valid_hours": 12,
+              "expected_hours": 12,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-19T07:00:00+00:00"
+            },
+            "forecast_24h": {
+              "sum_mm": 5.5,
+              "partial_sum_mm": 5.5,
+              "valid_hours": 24,
+              "expected_hours": 24,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-19T19:00:00+00:00"
+            },
+            "forecast_48h": {
+              "sum_mm": 16.0,
+              "partial_sum_mm": 16.0,
+              "valid_hours": 48,
+              "expected_hours": 48,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-20T19:00:00+00:00"
+            },
+            "forecast_72h": {
+              "sum_mm": 29.7,
+              "partial_sum_mm": 29.7,
+              "valid_hours": 72,
+              "expected_hours": 72,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-21T19:00:00+00:00"
+            }
+          }
+        },
+        "piracicaba_mario": {
+          "label": "Mário de Carvalho, ANA 56696000",
+          "group": "piracicaba",
+          "requested_coord": [
+            -19.524167,
+            -42.640833
+          ],
+          "returned_grid_coord": [
+            -19.5,
+            -42.75
+          ],
+          "windows": {
+            "past_24h": {
+              "sum_mm": 7.4,
+              "partial_sum_mm": 7.4,
+              "valid_hours": 24,
+              "expected_hours": 24,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-18T19:00:00+00:00"
+            },
+            "past_72h": {
+              "sum_mm": 19.6,
+              "partial_sum_mm": 19.6,
+              "valid_hours": 72,
+              "expected_hours": 72,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-18T19:00:00+00:00"
+            },
+            "past_168h": {
+              "sum_mm": 34.1,
+              "partial_sum_mm": 34.1,
+              "valid_hours": 168,
+              "expected_hours": 168,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-18T19:00:00+00:00"
+            },
+            "forecast_6h": {
+              "sum_mm": 2.8,
+              "partial_sum_mm": 2.8,
+              "valid_hours": 6,
+              "expected_hours": 6,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-19T01:00:00+00:00"
+            },
+            "forecast_12h": {
+              "sum_mm": 8.6,
+              "partial_sum_mm": 8.6,
+              "valid_hours": 12,
+              "expected_hours": 12,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-19T07:00:00+00:00"
+            },
+            "forecast_24h": {
+              "sum_mm": 14.4,
+              "partial_sum_mm": 14.4,
+              "valid_hours": 24,
+              "expected_hours": 24,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-19T19:00:00+00:00"
+            },
+            "forecast_48h": {
+              "sum_mm": 35.4,
+              "partial_sum_mm": 35.4,
+              "valid_hours": 48,
+              "expected_hours": 48,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-20T19:00:00+00:00"
+            },
+            "forecast_72h": {
+              "sum_mm": 45.8,
+              "partial_sum_mm": 45.8,
+              "valid_hours": 72,
+              "expected_hours": 72,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-21T19:00:00+00:00"
+            }
+          }
+        },
+        "santo_antonio_cab": {
+          "label": "Conceição do Mato Dentro, centro municipal",
+          "group": "santo_antonio",
+          "requested_coord": [
+            -19.03722,
+            -43.425
+          ],
+          "returned_grid_coord": [
+            -19.0,
+            -43.5
+          ],
+          "windows": {
+            "past_24h": {
+              "sum_mm": 13.3,
+              "partial_sum_mm": 13.3,
+              "valid_hours": 24,
+              "expected_hours": 24,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-18T19:00:00+00:00"
+            },
+            "past_72h": {
+              "sum_mm": 35.3,
+              "partial_sum_mm": 35.3,
+              "valid_hours": 72,
+              "expected_hours": 72,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-18T19:00:00+00:00"
+            },
+            "past_168h": {
+              "sum_mm": 69.5,
+              "partial_sum_mm": 69.5,
+              "valid_hours": 168,
+              "expected_hours": 168,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-18T19:00:00+00:00"
+            },
+            "forecast_6h": {
+              "sum_mm": 2.1,
+              "partial_sum_mm": 2.1,
+              "valid_hours": 6,
+              "expected_hours": 6,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-19T01:00:00+00:00"
+            },
+            "forecast_12h": {
+              "sum_mm": 15.6,
+              "partial_sum_mm": 15.6,
+              "valid_hours": 12,
+              "expected_hours": 12,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-19T07:00:00+00:00"
+            },
+            "forecast_24h": {
+              "sum_mm": 17.2,
+              "partial_sum_mm": 17.2,
+              "valid_hours": 24,
+              "expected_hours": 24,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-19T19:00:00+00:00"
+            },
+            "forecast_48h": {
+              "sum_mm": 40.8,
+              "partial_sum_mm": 40.8,
+              "valid_hours": 48,
+              "expected_hours": 48,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-20T19:00:00+00:00"
+            },
+            "forecast_72h": {
+              "sum_mm": 48.9,
+              "partial_sum_mm": 48.9,
+              "valid_hours": 72,
+              "expected_hours": 72,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-21T19:00:00+00:00"
+            }
+          }
+        },
+        "santo_antonio_naque": {
+          "label": "Naque Velho, ANA 56825000",
+          "group": "santo_antonio",
+          "requested_coord": [
+            -19.188333,
+            -42.4225
+          ],
+          "returned_grid_coord": [
+            -19.25,
+            -42.5
+          ],
+          "windows": {
+            "past_24h": {
+              "sum_mm": 3.3,
+              "partial_sum_mm": 3.3,
+              "valid_hours": 24,
+              "expected_hours": 24,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-18T19:00:00+00:00"
+            },
+            "past_72h": {
+              "sum_mm": 18.5,
+              "partial_sum_mm": 18.5,
+              "valid_hours": 72,
+              "expected_hours": 72,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-18T19:00:00+00:00"
+            },
+            "past_168h": {
+              "sum_mm": 30.9,
+              "partial_sum_mm": 30.9,
+              "valid_hours": 168,
+              "expected_hours": 168,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-18T19:00:00+00:00"
+            },
+            "forecast_6h": {
+              "sum_mm": 2.5,
+              "partial_sum_mm": 2.5,
+              "valid_hours": 6,
+              "expected_hours": 6,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-19T01:00:00+00:00"
+            },
+            "forecast_12h": {
+              "sum_mm": 5.8,
+              "partial_sum_mm": 5.8,
+              "valid_hours": 12,
+              "expected_hours": 12,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-19T07:00:00+00:00"
+            },
+            "forecast_24h": {
+              "sum_mm": 7.7,
+              "partial_sum_mm": 7.7,
+              "valid_hours": 24,
+              "expected_hours": 24,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-19T19:00:00+00:00"
+            },
+            "forecast_48h": {
+              "sum_mm": 32.7,
+              "partial_sum_mm": 32.7,
+              "valid_hours": 48,
+              "expected_hours": 48,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-20T19:00:00+00:00"
+            },
+            "forecast_72h": {
+              "sum_mm": 53.2,
+              "partial_sum_mm": 53.2,
+              "valid_hours": 72,
+              "expected_hours": 72,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-21T19:00:00+00:00"
+            }
+          }
+        },
+        "corrente_grande_cab": {
+          "label": "Sabinópolis, centro municipal",
+          "group": "corrente_grande",
+          "requested_coord": [
+            -18.66611,
+            -43.08389
+          ],
+          "returned_grid_coord": [
+            -18.75,
+            -43.0
+          ],
+          "windows": {
+            "past_24h": {
+              "sum_mm": 8.5,
+              "partial_sum_mm": 8.5,
+              "valid_hours": 24,
+              "expected_hours": 24,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-18T19:00:00+00:00"
+            },
+            "past_72h": {
+              "sum_mm": 29.6,
+              "partial_sum_mm": 29.6,
+              "valid_hours": 72,
+              "expected_hours": 72,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-18T19:00:00+00:00"
+            },
+            "past_168h": {
+              "sum_mm": 48.4,
+              "partial_sum_mm": 48.4,
+              "valid_hours": 168,
+              "expected_hours": 168,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-18T19:00:00+00:00"
+            },
+            "forecast_6h": {
+              "sum_mm": 1.5,
+              "partial_sum_mm": 1.5,
+              "valid_hours": 6,
+              "expected_hours": 6,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-19T01:00:00+00:00"
+            },
+            "forecast_12h": {
+              "sum_mm": 4.4,
+              "partial_sum_mm": 4.4,
+              "valid_hours": 12,
+              "expected_hours": 12,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-19T07:00:00+00:00"
+            },
+            "forecast_24h": {
+              "sum_mm": 7.6,
+              "partial_sum_mm": 7.6,
+              "valid_hours": 24,
+              "expected_hours": 24,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-19T19:00:00+00:00"
+            },
+            "forecast_48h": {
+              "sum_mm": 25.9,
+              "partial_sum_mm": 25.9,
+              "valid_hours": 48,
+              "expected_hours": 48,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-20T19:00:00+00:00"
+            },
+            "forecast_72h": {
+              "sum_mm": 42.9,
+              "partial_sum_mm": 42.9,
+              "valid_hours": 72,
+              "expected_hours": 72,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-21T19:00:00+00:00"
+            }
+          }
+        },
+        "doce_cachoeira": {
+          "label": "Cachoeira dos Óculos, ANA 56539000",
+          "group": "doce_calha",
+          "requested_coord": [
+            -19.776944,
+            -42.476389
+          ],
+          "returned_grid_coord": [
+            -19.75,
+            -42.5
+          ],
+          "windows": {
+            "past_24h": {
+              "sum_mm": 3.0,
+              "partial_sum_mm": 3.0,
+              "valid_hours": 24,
+              "expected_hours": 24,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-18T19:00:00+00:00"
+            },
+            "past_72h": {
+              "sum_mm": 18.8,
+              "partial_sum_mm": 18.8,
+              "valid_hours": 72,
+              "expected_hours": 72,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-18T19:00:00+00:00"
+            },
+            "past_168h": {
+              "sum_mm": 23.7,
+              "partial_sum_mm": 23.7,
+              "valid_hours": 168,
+              "expected_hours": 168,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-18T19:00:00+00:00"
+            },
+            "forecast_6h": {
+              "sum_mm": 1.5,
+              "partial_sum_mm": 1.5,
+              "valid_hours": 6,
+              "expected_hours": 6,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-19T01:00:00+00:00"
+            },
+            "forecast_12h": {
+              "sum_mm": 4.3,
+              "partial_sum_mm": 4.3,
+              "valid_hours": 12,
+              "expected_hours": 12,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-19T07:00:00+00:00"
+            },
+            "forecast_24h": {
+              "sum_mm": 4.5,
+              "partial_sum_mm": 4.5,
+              "valid_hours": 24,
+              "expected_hours": 24,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-19T19:00:00+00:00"
+            },
+            "forecast_48h": {
+              "sum_mm": 21.6,
+              "partial_sum_mm": 21.6,
+              "valid_hours": 48,
+              "expected_hours": 48,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-20T19:00:00+00:00"
+            },
+            "forecast_72h": {
+              "sum_mm": 30.2,
+              "partial_sum_mm": 30.2,
+              "valid_hours": 72,
+              "expected_hours": 72,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-21T19:00:00+00:00"
+            }
+          }
+        },
+        "doce_belo": {
+          "label": "Belo Oriente, ANA 56719998",
+          "group": "doce_calha",
+          "requested_coord": [
+            -19.327778,
+            -42.3975
+          ],
+          "returned_grid_coord": [
+            -19.25,
+            -42.5
+          ],
+          "windows": {
+            "past_24h": {
+              "sum_mm": 3.3,
+              "partial_sum_mm": 3.3,
+              "valid_hours": 24,
+              "expected_hours": 24,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-18T19:00:00+00:00"
+            },
+            "past_72h": {
+              "sum_mm": 18.5,
+              "partial_sum_mm": 18.5,
+              "valid_hours": 72,
+              "expected_hours": 72,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-18T19:00:00+00:00"
+            },
+            "past_168h": {
+              "sum_mm": 30.9,
+              "partial_sum_mm": 30.9,
+              "valid_hours": 168,
+              "expected_hours": 168,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-18T19:00:00+00:00"
+            },
+            "forecast_6h": {
+              "sum_mm": 2.5,
+              "partial_sum_mm": 2.5,
+              "valid_hours": 6,
+              "expected_hours": 6,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-19T01:00:00+00:00"
+            },
+            "forecast_12h": {
+              "sum_mm": 5.8,
+              "partial_sum_mm": 5.8,
+              "valid_hours": 12,
+              "expected_hours": 12,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-19T07:00:00+00:00"
+            },
+            "forecast_24h": {
+              "sum_mm": 7.7,
+              "partial_sum_mm": 7.7,
+              "valid_hours": 24,
+              "expected_hours": 24,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-19T19:00:00+00:00"
+            },
+            "forecast_48h": {
+              "sum_mm": 32.7,
+              "partial_sum_mm": 32.7,
+              "valid_hours": 48,
+              "expected_hours": 48,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-20T19:00:00+00:00"
+            },
+            "forecast_72h": {
+              "sum_mm": 53.2,
+              "partial_sum_mm": 53.2,
+              "valid_hours": 72,
+              "expected_hours": 72,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-21T19:00:00+00:00"
+            }
+          }
+        },
+        "gv_local": {
+          "label": "Governador Valadares, ANA 56850000",
+          "group": "gv_local",
+          "requested_coord": [
+            -18.882222,
+            -41.950833
+          ],
+          "returned_grid_coord": [
+            -19.0,
+            -42.0
+          ],
+          "windows": {
+            "past_24h": {
+              "sum_mm": 2.5,
+              "partial_sum_mm": 2.5,
+              "valid_hours": 24,
+              "expected_hours": 24,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-18T19:00:00+00:00"
+            },
+            "past_72h": {
+              "sum_mm": 11.6,
+              "partial_sum_mm": 11.6,
+              "valid_hours": 72,
+              "expected_hours": 72,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-18T19:00:00+00:00"
+            },
+            "past_168h": {
+              "sum_mm": 20.2,
+              "partial_sum_mm": 20.2,
+              "valid_hours": 168,
+              "expected_hours": 168,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-18T19:00:00+00:00"
+            },
+            "forecast_6h": {
+              "sum_mm": 4.2,
+              "partial_sum_mm": 4.2,
+              "valid_hours": 6,
+              "expected_hours": 6,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-19T01:00:00+00:00"
+            },
+            "forecast_12h": {
+              "sum_mm": 7.1,
+              "partial_sum_mm": 7.1,
+              "valid_hours": 12,
+              "expected_hours": 12,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-19T07:00:00+00:00"
+            },
+            "forecast_24h": {
+              "sum_mm": 12.0,
+              "partial_sum_mm": 12.0,
+              "valid_hours": 24,
+              "expected_hours": 24,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-19T19:00:00+00:00"
+            },
+            "forecast_48h": {
+              "sum_mm": 52.2,
+              "partial_sum_mm": 52.2,
+              "valid_hours": 48,
+              "expected_hours": 48,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-20T19:00:00+00:00"
+            },
+            "forecast_72h": {
+              "sum_mm": 70.0,
+              "partial_sum_mm": 70.0,
+              "valid_hours": 72,
+              "expected_hours": 72,
+              "quality": "MODEL_COMPLETE",
+              "time_end_utc": "2026-11-21T19:00:00+00:00"
+            }
+          }
+        }
+      },
+      "groups": {
+        "piranga_carmo": {
+          "upstream": true,
+          "point_ids": [
+            "piranga_head",
+            "piranga_ponte_nova",
+            "carmo_mariana"
+          ],
+          "aggregation": "equal_weight_point_sample_mean_NOT_areal_rainfall",
+          "geometry_verified": false,
+          "windows": {
+            "past_24h": {
+              "sample_mean_mm": 4.233,
+              "valid_points": 3,
+              "expected_points": 3,
+              "quality": "SAMPLE_MEAN_NOT_AREAL"
+            },
+            "past_72h": {
+              "sample_mean_mm": 30.833,
+              "valid_points": 3,
+              "expected_points": 3,
+              "quality": "SAMPLE_MEAN_NOT_AREAL"
+            },
+            "past_168h": {
+              "sample_mean_mm": 47.6,
+              "valid_points": 3,
+              "expected_points": 3,
+              "quality": "SAMPLE_MEAN_NOT_AREAL"
+            },
+            "forecast_6h": {
+              "sample_mean_mm": 2.2,
+              "valid_points": 3,
+              "expected_points": 3,
+              "quality": "SAMPLE_MEAN_NOT_AREAL"
+            },
+            "forecast_12h": {
+              "sample_mean_mm": 6.5,
+              "valid_points": 3,
+              "expected_points": 3,
+              "quality": "SAMPLE_MEAN_NOT_AREAL"
+            },
+            "forecast_24h": {
+              "sample_mean_mm": 10.933,
+              "valid_points": 3,
+              "expected_points": 3,
+              "quality": "SAMPLE_MEAN_NOT_AREAL"
+            },
+            "forecast_48h": {
+              "sample_mean_mm": 25.533,
+              "valid_points": 3,
+              "expected_points": 3,
+              "quality": "SAMPLE_MEAN_NOT_AREAL"
+            },
+            "forecast_72h": {
+              "sample_mean_mm": 30.133,
+              "valid_points": 3,
+              "expected_points": 3,
+              "quality": "SAMPLE_MEAN_NOT_AREAL"
+            }
+          }
+        },
+        "piracicaba": {
+          "upstream": true,
+          "point_ids": [
+            "piracicaba_nova_era",
+            "piracicaba_mario"
+          ],
+          "aggregation": "equal_weight_point_sample_mean_NOT_areal_rainfall",
+          "geometry_verified": false,
+          "windows": {
+            "past_24h": {
+              "sample_mean_mm": 8.75,
+              "valid_points": 2,
+              "expected_points": 2,
+              "quality": "SAMPLE_MEAN_NOT_AREAL"
+            },
+            "past_72h": {
+              "sample_mean_mm": 26.8,
+              "valid_points": 2,
+              "expected_points": 2,
+              "quality": "SAMPLE_MEAN_NOT_AREAL"
+            },
+            "past_168h": {
+              "sample_mean_mm": 41.55,
+              "valid_points": 2,
+              "expected_points": 2,
+              "quality": "SAMPLE_MEAN_NOT_AREAL"
+            },
+            "forecast_6h": {
+              "sample_mean_mm": 2.5,
+              "valid_points": 2,
+              "expected_points": 2,
+              "quality": "SAMPLE_MEAN_NOT_AREAL"
+            },
+            "forecast_12h": {
+              "sample_mean_mm": 6.5,
+              "valid_points": 2,
+              "expected_points": 2,
+              "quality": "SAMPLE_MEAN_NOT_AREAL"
+            },
+            "forecast_24h": {
+              "sample_mean_mm": 9.95,
+              "valid_points": 2,
+              "expected_points": 2,
+              "quality": "SAMPLE_MEAN_NOT_AREAL"
+            },
+            "forecast_48h": {
+              "sample_mean_mm": 25.7,
+              "valid_points": 2,
+              "expected_points": 2,
+              "quality": "SAMPLE_MEAN_NOT_AREAL"
+            },
+            "forecast_72h": {
+              "sample_mean_mm": 37.75,
+              "valid_points": 2,
+              "expected_points": 2,
+              "quality": "SAMPLE_MEAN_NOT_AREAL"
+            }
+          }
+        },
+        "santo_antonio": {
+          "upstream": true,
+          "point_ids": [
+            "santo_antonio_cab",
+            "santo_antonio_naque"
+          ],
+          "aggregation": "equal_weight_point_sample_mean_NOT_areal_rainfall",
+          "geometry_verified": false,
+          "windows": {
+            "past_24h": {
+              "sample_mean_mm": 8.3,
+              "valid_points": 2,
+              "expected_points": 2,
+              "quality": "SAMPLE_MEAN_NOT_AREAL"
+            },
+            "past_72h": {
+              "sample_mean_mm": 26.9,
+              "valid_points": 2,
+              "expected_points": 2,
+              "quality": "SAMPLE_MEAN_NOT_AREAL"
+            },
+            "past_168h": {
+              "sample_mean_mm": 50.2,
+              "valid_points": 2,
+              "expected_points": 2,
+              "quality": "SAMPLE_MEAN_NOT_AREAL"
+            },
+            "forecast_6h": {
+              "sample_mean_mm": 2.3,
+              "valid_points": 2,
+              "expected_points": 2,
+              "quality": "SAMPLE_MEAN_NOT_AREAL"
+            },
+            "forecast_12h": {
+              "sample_mean_mm": 10.7,
+              "valid_points": 2,
+              "expected_points": 2,
+              "quality": "SAMPLE_MEAN_NOT_AREAL"
+            },
+            "forecast_24h": {
+              "sample_mean_mm": 12.45,
+              "valid_points": 2,
+              "expected_points": 2,
+              "quality": "SAMPLE_MEAN_NOT_AREAL"
+            },
+            "forecast_48h": {
+              "sample_mean_mm": 36.75,
+              "valid_points": 2,
+              "expected_points": 2,
+              "quality": "SAMPLE_MEAN_NOT_AREAL"
+            },
+            "forecast_72h": {
+              "sample_mean_mm": 51.05,
+              "valid_points": 2,
+              "expected_points": 2,
+              "quality": "SAMPLE_MEAN_NOT_AREAL"
+            }
+          }
+        },
+        "corrente_grande": {
+          "upstream": true,
+          "point_ids": [
+            "corrente_grande_cab"
+          ],
+          "aggregation": "equal_weight_point_sample_mean_NOT_areal_rainfall",
+          "geometry_verified": false,
+          "windows": {
+            "past_24h": {
+              "sample_mean_mm": 8.5,
+              "valid_points": 1,
+              "expected_points": 1,
+              "quality": "SAMPLE_MEAN_NOT_AREAL"
+            },
+            "past_72h": {
+              "sample_mean_mm": 29.6,
+              "valid_points": 1,
+              "expected_points": 1,
+              "quality": "SAMPLE_MEAN_NOT_AREAL"
+            },
+            "past_168h": {
+              "sample_mean_mm": 48.4,
+              "valid_points": 1,
+              "expected_points": 1,
+              "quality": "SAMPLE_MEAN_NOT_AREAL"
+            },
+            "forecast_6h": {
+              "sample_mean_mm": 1.5,
+              "valid_points": 1,
+              "expected_points": 1,
+              "quality": "SAMPLE_MEAN_NOT_AREAL"
+            },
+            "forecast_12h": {
+              "sample_mean_mm": 4.4,
+              "valid_points": 1,
+              "expected_points": 1,
+              "quality": "SAMPLE_MEAN_NOT_AREAL"
+            },
+            "forecast_24h": {
+              "sample_mean_mm": 7.6,
+              "valid_points": 1,
+              "expected_points": 1,
+              "quality": "SAMPLE_MEAN_NOT_AREAL"
+            },
+            "forecast_48h": {
+              "sample_mean_mm": 25.9,
+              "valid_points": 1,
+              "expected_points": 1,
+              "quality": "SAMPLE_MEAN_NOT_AREAL"
+            },
+            "forecast_72h": {
+              "sample_mean_mm": 42.9,
+              "valid_points": 1,
+              "expected_points": 1,
+              "quality": "SAMPLE_MEAN_NOT_AREAL"
+            }
+          }
+        },
+        "doce_calha": {
+          "upstream": true,
+          "point_ids": [
+            "doce_cachoeira",
+            "doce_belo"
+          ],
+          "aggregation": "equal_weight_point_sample_mean_NOT_areal_rainfall",
+          "geometry_verified": false,
+          "windows": {
+            "past_24h": {
+              "sample_mean_mm": 3.15,
+              "valid_points": 2,
+              "expected_points": 2,
+              "quality": "SAMPLE_MEAN_NOT_AREAL"
+            },
+            "past_72h": {
+              "sample_mean_mm": 18.65,
+              "valid_points": 2,
+              "expected_points": 2,
+              "quality": "SAMPLE_MEAN_NOT_AREAL"
+            },
+            "past_168h": {
+              "sample_mean_mm": 27.3,
+              "valid_points": 2,
+              "expected_points": 2,
+              "quality": "SAMPLE_MEAN_NOT_AREAL"
+            },
+            "forecast_6h": {
+              "sample_mean_mm": 2.0,
+              "valid_points": 2,
+              "expected_points": 2,
+              "quality": "SAMPLE_MEAN_NOT_AREAL"
+            },
+            "forecast_12h": {
+              "sample_mean_mm": 5.05,
+              "valid_points": 2,
+              "expected_points": 2,
+              "quality": "SAMPLE_MEAN_NOT_AREAL"
+            },
+            "forecast_24h": {
+              "sample_mean_mm": 6.1,
+              "valid_points": 2,
+              "expected_points": 2,
+              "quality": "SAMPLE_MEAN_NOT_AREAL"
+            },
+            "forecast_48h": {
+              "sample_mean_mm": 27.15,
+              "valid_points": 2,
+              "expected_points": 2,
+              "quality": "SAMPLE_MEAN_NOT_AREAL"
+            },
+            "forecast_72h": {
+              "sample_mean_mm": 41.7,
+              "valid_points": 2,
+              "expected_points": 2,
+              "quality": "SAMPLE_MEAN_NOT_AREAL"
+            }
+          }
+        },
+        "gv_local": {
+          "upstream": false,
+          "point_ids": [
+            "gv_local"
+          ],
+          "aggregation": "equal_weight_point_sample_mean_NOT_areal_rainfall",
+          "geometry_verified": false,
+          "windows": {
+            "past_24h": {
+              "sample_mean_mm": 2.5,
+              "valid_points": 1,
+              "expected_points": 1,
+              "quality": "SAMPLE_MEAN_NOT_AREAL"
+            },
+            "past_72h": {
+              "sample_mean_mm": 11.6,
+              "valid_points": 1,
+              "expected_points": 1,
+              "quality": "SAMPLE_MEAN_NOT_AREAL"
+            },
+            "past_168h": {
+              "sample_mean_mm": 20.2,
+              "valid_points": 1,
+              "expected_points": 1,
+              "quality": "SAMPLE_MEAN_NOT_AREAL"
+            },
+            "forecast_6h": {
+              "sample_mean_mm": 4.2,
+              "valid_points": 1,
+              "expected_points": 1,
+              "quality": "SAMPLE_MEAN_NOT_AREAL"
+            },
+            "forecast_12h": {
+              "sample_mean_mm": 7.1,
+              "valid_points": 1,
+              "expected_points": 1,
+              "quality": "SAMPLE_MEAN_NOT_AREAL"
+            },
+            "forecast_24h": {
+              "sample_mean_mm": 12.0,
+              "valid_points": 1,
+              "expected_points": 1,
+              "quality": "SAMPLE_MEAN_NOT_AREAL"
+            },
+            "forecast_48h": {
+              "sample_mean_mm": 52.2,
+              "valid_points": 1,
+              "expected_points": 1,
+              "quality": "SAMPLE_MEAN_NOT_AREAL"
+            },
+            "forecast_72h": {
+              "sample_mean_mm": 70.0,
+              "valid_points": 1,
+              "expected_points": 1,
+              "quality": "SAMPLE_MEAN_NOT_AREAL"
+            }
+          }
+        }
+      }
+    }
+  },
+  "model_comparison": {
+    "piranga_carmo": {
+      "forecast_24h": {
+        "abs_difference_mm": 1.467,
+        "meaning": "inter_model_disagreement_NOT_probability_or_skill"
+      },
+      "forecast_72h": {
+        "abs_difference_mm": 2.666,
+        "meaning": "inter_model_disagreement_NOT_probability_or_skill"
+      }
+    },
+    "piracicaba": {
+      "forecast_24h": {
+        "abs_difference_mm": 8.9,
+        "meaning": "inter_model_disagreement_NOT_probability_or_skill"
+      },
+      "forecast_72h": {
+        "abs_difference_mm": 2.15,
+        "meaning": "inter_model_disagreement_NOT_probability_or_skill"
+      }
+    },
+    "santo_antonio": {
+      "forecast_24h": {
+        "abs_difference_mm": 4.85,
+        "meaning": "inter_model_disagreement_NOT_probability_or_skill"
+      },
+      "forecast_72h": {
+        "abs_difference_mm": 4.8,
+        "meaning": "inter_model_disagreement_NOT_probability_or_skill"
+      }
+    },
+    "corrente_grande": {
+      "forecast_24h": {
+        "abs_difference_mm": 4.3,
+        "meaning": "inter_model_disagreement_NOT_probability_or_skill"
+      },
+      "forecast_72h": {
+        "abs_difference_mm": 11.1,
+        "meaning": "inter_model_disagreement_NOT_probability_or_skill"
+      }
+    },
+    "doce_calha": {
+      "forecast_24h": {
+        "abs_difference_mm": 6.15,
+        "meaning": "inter_model_disagreement_NOT_probability_or_skill"
+      },
+      "forecast_72h": {
+        "abs_difference_mm": 11.9,
+        "meaning": "inter_model_disagreement_NOT_probability_or_skill"
+      }
+    },
+    "gv_local": {
+      "forecast_24h": {
+        "abs_difference_mm": 7.1,
+        "meaning": "inter_model_disagreement_NOT_probability_or_skill"
+      },
+      "forecast_72h": {
+        "abs_difference_mm": 38.7,
+        "meaning": "inter_model_disagreement_NOT_probability_or_skill"
+      }
+    }
+  },
+  "hydrological_forecast_ready": false,
+  "prohibited_outputs": [
+    "flood_probability",
+    "river_level_cm",
+    "basin_areal_rainfall_mm",
+    "correlation_as_causation"
+  ],
+  "provider_failures": {}
+}
