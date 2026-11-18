@@ -31,7 +31,9 @@ Morador consulta um site público sem login e entende nível medido, horário, e
 
 ## Priorização
 
-P0: G1 SACE/API ou ANA, histórico de GV e disponibilização de dashboard básico. P1: montante e chuva, entrega SMTP opt-in. P2: previsão quantitativa. P3: inscrição pública e crescimento.
+**Decisão do titular em 18/11/2026: opção A. Primeira entrega pública = dashboard online com nível e histórico de GV.** Ver `09_DECISAO_MVP_DASHBOARD_20261118.md`.
+
+P0: A01 (fonte oficial) + A03 (custo zero) -> B01 (coletor) -> B02 (D1/histórico) -> C01/C02 (dashboard e snapshot) -> C03 (URL pública e aceite G3). A02 continua independente; não é gate obrigatório para o dashboard inicial. P1: montante e chuva, entrega de e-mail opt-in. P2: previsão quantitativa validada. P3: inscrição pública e crescimento. Nenhuma fase de e-mail/previsão condiciona o MVP público de observação.
 
 ## Limites fixos
 

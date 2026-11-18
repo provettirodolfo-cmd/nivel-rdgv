@@ -23,6 +23,10 @@ Data 18/11/2026. Cada atividade tem dono lógico e critério observável. Sem co
 | I01 | Monitorar uptime, quota, qualidade e documentação | CHAT normal | C03 | Observabilidade e plano de falhas | PENDENTE |
 | R01 | Confrontar cotas SGB/SAAE/Defesa Civil e referência 5,30 m | CHAT normal; inspeção especializada se necessária | Documentos oficiais | Matriz de referenciais homologada | HOLD: datum desconhecido |
 
+## Prioridade confirmada pelo titular em 18/11/2026
+
+Primeira entrega pública: **opção A, dashboard online com nível e curva histórica de Governador Valadares**. O caminho crítico é A01 + A03 -> B01 -> B02 -> C01/C02 -> C03. Dependências de dados e de publicação permanecem, sem declarar G1/G3 concluídos. O protótipo offline existente não conta como site operacional. A02 e frentes de boletim/previsão podem prosseguir em paralelo, mas não compõem o critério de primeira entrega. Ver `09_DECISAO_MVP_DASHBOARD_20261118.md`.
+
 ## Frentes independentes para execução imediata
 
 A01 (acesso a dados), A02 (topologia), A03 (infraestrutura), C01 (site offline) e D01 (preview) podem prosseguir em paralelo. Bloqueio de acesso SACE não deve interromper layout, contratos ou testes offline. A01 não autoriza publicação de leitura histórica como atual.
