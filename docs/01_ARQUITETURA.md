@@ -1,4 +1,4 @@
-# 01 | ARQUITETURA | Monitor Rio Doce GV | REV00
+# 01 | ARQUITETURA | NIVEL RDGV | REV00
 
 Data: 18/11/2026. Status: arquitetura candidata, não homologada para produção.
 

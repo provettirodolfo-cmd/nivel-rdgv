@@ -10,3 +10,4 @@ config/private/
 *.sqlite3
 *.db
 .venv/
+privado/

@@ -1,4 +1,4 @@
-# 03 | PLANO DE REVISÃO E ACEITE | Monitor Rio Doce GV | REV00
+# 03 | PLANO DE REVISÃO E ACEITE | NIVEL RDGV | REV00
 
 Data: 18/11/2026. Homologação por evidências e testes reexecutáveis.
 

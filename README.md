@@ -1,4 +1,4 @@
-# Monitor Rio Doce GV | REV00 | 18/11/2026
+# NIVEL RDGV | REV00 | 18/11/2026
 
 Projeto comunitário gratuito de monitoramento e previsibilidade do Rio Doce em Governador Valadares, MG.
 
@@ -43,3 +43,13 @@ A demonstração sinaliza expressamente que a única leitura de 270 cm, às 13h1
 - A maioria das atividades é executável no CHAT normal. Work só para operação realmente indisponível no CHAT.
 
 Fontes e data de consulta estão nos documentos. Este pacote não constitui alerta oficial.
+
+## RepositÃ³rios oficiais | NIVEL RDGV
+
+- DocumentaÃ§Ã£o e cÃ³pia sincronizada: Meu Drive / GPT / NIVEL RDGV.
+- Git local de desenvolvimento: `C:\Users\prove\source\repos\nivel-rdgv`.
+- GitHub (remoto privado): https://github.com/provettirodolfo-cmd/nivel-rdgv
+- HistÃ³rico e revisÃ£o de cÃ³digo: Git/GitHub. Pasta `.git` fica apenas no diretÃ³rio local, nunca sincronizada pelo Drive.
+- ConfiguraÃ§Ã£o de e-mail: somente em `privado/` no Drive, fora do controle Git e fora do site pÃºblico.
+- Status: protÃ³tipo offline, sem coleta SACE operacional e sem distribuiÃ§Ã£o de e-mails habilitada.
+Nota Windows: instalar as dependencias de prototype/requirements.txt em ambiente virtual antes de testar. Workflow GitHub de validacao configurado para acionamento manual, evitando consumo automatico de minutos.

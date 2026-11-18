@@ -1,0 +1,26 @@
+name: NIVEL RDGV - validacao manual
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  teste-offline:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Dependencias
+        run: python -m pip install -r prototype/requirements.txt
+      - name: Testes offline
+        working-directory: prototype
+        run: python -m unittest discover -s tests -v
+      - name: Validacao JavaScript
+        run: node --check prototype/public/app.js

@@ -1,1 +1,1 @@
-"""Protótipo offline do Monitor Rio Doce GV, sem coleta produtiva."""
+"""Protótipo offline do NIVEL RDGV, sem coleta produtiva."""

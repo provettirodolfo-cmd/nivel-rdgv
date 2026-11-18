@@ -1,4 +1,4 @@
-# 07 | CHECKPOINT EXECUTIVO | Monitor Rio Doce GV | 18/11/2026 | REV00
+# 07 | CHECKPOINT EXECUTIVO | NIVEL RDGV | 18/11/2026 | REV00
 
 ## Resultados comprobatórios
 

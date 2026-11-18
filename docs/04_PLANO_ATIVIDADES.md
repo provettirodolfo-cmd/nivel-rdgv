@@ -1,4 +1,4 @@
-# 04 | PLANO DE ATIVIDADES | Monitor Rio Doce GV | REV00
+# 04 | PLANO DE ATIVIDADES | NIVEL RDGV | REV00
 
 Data 18/11/2026. Cada atividade tem dono lógico e critério observável. Sem controlador concorrente ou auditorias repetidas.
 

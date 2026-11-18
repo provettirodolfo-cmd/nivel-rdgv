@@ -117,10 +117,10 @@ def generate_preview_email(data: dict) -> str:
         time = dt.strftime("%d/%m/%Y %H:%M BRT")
     level = html.escape(val)
     stamp = html.escape(time)
-    return f'''<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Prévia Monitor Rio Doce GV</title></head>
+    return f'''<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Prévia NIVEL RDGV</title></head>
 <body style="font-family:Arial,sans-serif;background:#f1f7f9;padding:22px;color:#123047">
 <table role="presentation" style="max-width:650px;width:100%;background:white;margin:auto;border-radius:18px;padding:28px"><tr><td>
-<p style="font-size:13px;letter-spacing:1px;color:#147d86;font-weight:bold">MONITOR RIO DOCE GV • PRÉVIA</p>
+<p style="font-size:13px;letter-spacing:1px;color:#147d86;font-weight:bold">NIVEL RDGV • PRÉVIA</p>
 <h1>Rio Doce em Governador Valadares</h1>
 <p style="background:#ffeec2;padding:15px;border-radius:9px"><strong>DEMONSTRAÇÃO OFFLINE:</strong> este boletim não representa situação atual. Nenhuma mensagem foi enviada.</p>
 <p><strong>Última referência histórica disponível nesta amostra</strong></p>
