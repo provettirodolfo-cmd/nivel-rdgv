@@ -1,0 +1,14 @@
+{
+  "name": "nivel-rdgv-p-b02-ensaio",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-07-30",
+  "workers_dev": false,
+  "preview_urls": false,
+  // Candidata para discussão após homologação: */15 * * * *
+  "triggers": { "crons": [] },
+  "d1_databases": [{
+    "binding": "DB",
+    "database_name": "nivel-rdgv-p-b02-local",
+    "database_id": "00000000-0000-0000-0000-000000000000"
+  }]
+}

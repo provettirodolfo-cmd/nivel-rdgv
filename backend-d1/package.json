@@ -1,0 +1,14 @@
+{
+  "name": "nivel-rdgv-p-b02",
+  "version": "1.0.0",
+  "scripts": {
+    "test": "wrangler deploy --dry-run --outdir .wrangler/build && node --test",
+    "import:local": "node import-local.mjs"
+  },
+  "type": "commonjs",
+  "devDependencies": {
+    "miniflare": "4.20260730.0",
+    "wrangler": "4.165.0"
+  },
+  "private": true
+}
