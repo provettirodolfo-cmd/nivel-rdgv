@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<DataTable xmlns:diffgr="urn:schemas-microsoft-com:xml-diffgram-v1">
+  <diffgr:diffgram>
+    <DocumentElement>
+      <DadosHidrometereologicos>
+        <CodEstacao>56850000</CodEstacao><DataHora>2026-11-18 15:15:00 </DataHora>
+        <Vazao>1104.02</Vazao><Nivel>272.00</Nivel><Chuva>0.00</Chuva>
+      </DadosHidrometereologicos>
+      <DadosHidrometereologicos>
+        <CodEstacao>56850000</CodEstacao><DataHora>2026-11-18 13:15:00 </DataHora>
+        <Vazao>1088.33</Vazao><Nivel>270.00</Nivel><Chuva>0.00</Chuva>
+      </DadosHidrometereologicos>
+    </DocumentElement>
+  </diffgr:diffgram>
+</DataTable>
