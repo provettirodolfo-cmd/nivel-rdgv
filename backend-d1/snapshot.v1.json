@@ -1,0 +1,26 @@
+{
+  "schema": "monitor-rio-doce.snapshot.v1",
+  "contract": "P-A01.G1.v2",
+  "generated_at": "2026-11-18T23:27:34Z",
+  "mode": "unverified_staging",
+  "source": { "name": "UNVERIFIED_STAGING", "official_url": "https://sace.sgb.gov.br/doce/" },
+  "station": { "code": "56850000", "name": "Governador Valadares", "river": "Rio Doce" },
+  "current": null,
+  "history": [],
+  "historical_reference": null,
+  "trend": { "status": "not_operational", "delta_cm": null },
+  "forecast": { "status": "not_validated", "probabilities": null },
+  "staging": {
+    "record_count": 0, "raw_http_sha256": null, "observed_at_utc": null,
+    "level_cm": null, "observed_timezone": null, "source_quality_status": null,
+    "source_qc": null, "last_fetched_at_utc": null, "http_date_utc": null,
+    "quality_flags": ["PUBLICATION_HOLD"]
+  },
+  "health": {
+    "collector": "isolated_trial", "upstream_available": false,
+    "last_event": "PUBLICATION_HOLD", "last_success_at_utc": null, "stale": true
+  },
+  "stale": true,
+  "publication_allowed": false,
+  "disclaimer": "Ensaio. Nível atual, histórico operacional e previsão indisponíveis."
+}
