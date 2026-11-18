@@ -1,0 +1,74 @@
+/* P-C01: legibilidade, foco, responsividade e representação prudente. */
+:root {color-scheme:light;--ink:#163349;--muted:#425968;--accent:#065d69;}
+html{scroll-behavior:smooth}
+body{line-height:1.5;color:var(--ink)}
+.skip-link{position:absolute;left:10px;top:-100px;z-index:100;background:#083b60;color:white;padding:12px 16px;border-radius:8px}
+.skip-link:focus{top:10px}
+:focus-visible{outline:3px solid #006eaf;outline-offset:3px}
+.source-link{color:#075268;text-decoration:underline;text-underline-offset:3px}
+.eyebrow{color:#075b66}
+.warning{border-width:2px;align-items:flex-start}
+.warning p{color:#624915;font-size:13px}
+.warning strong{color:#5a3f0b;font-size:14px}
+.update{white-space:normal;max-width:320px;text-align:right;color:#38545e}
+.subhead,.metric-desc,.panel p{color:var(--muted)}
+.metric-desc{font-size:13px}
+.metric-meta{font-size:12px;color:#475e68}
+.primary .metric-desc,.primary .metric-meta{color:#e3f3f4}
+.data-status{margin:-4px 0 20px;background:#e5eff3;border-left:4px solid #06677a;padding:10px 14px;font-size:14px;color:#244b60;border-radius:6px}
+.metric-value{overflow-wrap:anywhere}
+.panel h3{line-height:1.28}
+.range-picker{border:0;display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;padding:0;align-items:center}
+.range-picker legend{padding:0 0 8px;font-size:13px;font-weight:700;color:#314f5b}
+.range-picker button{min-height:44px;min-width:65px;border:2px solid #a6c9ce;background:#fff;color:#174853;font:inherit;font-size:13px;font-weight:700;border-radius:9px;padding:8px 12px;cursor:pointer}
+.range-picker button:hover{background:#e8f4f5}
+.range-picker button[aria-pressed=true]{background:#075765;color:#fff;border-color:#075765}
+.chart{width:100%;height:auto;min-height:260px;overflow:hidden;background:#f6fafb;border:1px solid #e0edef}
+.chart svg{display:block;width:100%;height:auto;max-height:320px}
+.grid-line{stroke:#d5e4e7;stroke-width:1}
+.axis-label{font-size:12px;fill:#365460;font-family:system-ui,sans-serif}
+.empty{padding:18px;text-align:center;color:#345965;font-size:14px;max-width:330px}
+.chart-summary{font-size:13px;font-weight:650;color:#32525c!important}
+.table-scroller{max-width:100%;overflow-x:auto;border:1px solid #d8e6e9;border-radius:9px;margin-top:14px}
+.history-table{border-collapse:collapse;width:100%;min-width:490px;text-align:left;font-size:12px;line-height:1.4}
+.history-table caption{text-align:left;padding:12px 10px;color:#35515d;font-weight:700;caption-side:top}
+.history-table th,.history-table td{padding:10px;border-top:1px solid #dce8eb;vertical-align:top;overflow-wrap:anywhere}
+.history-table th{background:#eaf3f5;color:#173e4d}
+.history-table tbody tr:nth-child(even){background:#f6f9fa}
+.threshold-unverified{padding:15px;border:1px dashed #9dbbc2;background:#eef4f5;border-radius:10px;color:#315464!important;font-weight:650}
+.threshold-list{margin:8px 0 16px}
+.threshold-list>div,.calibration dl>div{display:flex;gap:12px;align-items:baseline;justify-content:space-between;border-bottom:1px solid #dce9eb;padding:10px 0}
+.threshold-list dt,.calibration dt{font-weight:650;color:#183e4b}
+.threshold-list dd,.calibration dd{margin:0;font-weight:700;color:#075d66}
+.calibration{background:#edf7f5;padding:18px;border-radius:12px;margin-top:20px}
+.calibration h4{margin:0 0 8px;font-size:15px}
+.calibration dl{margin:0}
+.calibration dd{font-size:12px;letter-spacing:.3px}
+.calibration p{font-size:12px;margin:12px 0 0;color:#365d60}
+.panel-foot,.subtle,.weather-placeholder small,.metric-meta{color:#4b6570!important}
+.primary .metric-meta{color:#e3f3f4!important}
+.station-list b{color:#075d66}
+footer p,.footer-meta{color:#4a626b}
+@media(max-width:800px){
+  .site-header{flex-wrap:wrap;gap:12px}
+  .section-heading{align-items:flex-start;flex-direction:column;margin-top:30px}
+  .update{max-width:100%;text-align:left}
+  .metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:540px){
+  .shell{padding:0 14px}
+  .metrics,.two-cols{grid-template-columns:minmax(0,1fr)}
+  .source-link{font-size:12px}
+  .brand h1{font-size:18px}
+  .warning{padding:14px}
+  .metric{min-height:150px}
+  .metric-value{font-size:40px}
+  .section-heading h2{font-size:30px}
+  .panel{padding:17px}
+  .chart{min-height:200px}
+  .range-picker button{flex:1 1 calc(50% - 8px)}
+  footer{align-items:flex-start;flex-direction:column}
+  .footer-meta{display:block;text-align:left}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{.ambient{display:none}.range-picker{display:none}.shell{max-width:none}.metric,.panel{box-shadow:none}a[href]:after{content:none}}

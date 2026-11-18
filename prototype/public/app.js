@@ -1,48 +1,159 @@
 'use strict';
-const el = id => document.getElementById(id);
-const fmtTime = value => {
-  if (!value) return 'Horário indisponível';
-  const d = new Date(value);
-  if (Number.isNaN(d.getTime())) return 'Horário inválido';
-  return new Intl.DateTimeFormat('pt-BR', {timeZone:'America/Sao_Paulo', day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}).format(d) + ' BRT';
-};
-const meters = n => (Number(n)/100).toLocaleString('pt-BR', {minimumFractionDigits:2,maximumFractionDigits:2}) + ' m';
-function render(data) {
-  if (!data || data.schema !== 'monitor-rio-doce.snapshot.v1') throw new Error('Contrato de dados incompatível');
-  el('generated-time').textContent = 'Arquivo gerado: ' + fmtTime(data.generated_at);
-  const validOperational = data.mode === 'operational' && data.current && data.current.quality === 'validated' && data.health?.stale === false;
-  if (validOperational) {
-    el('current-level').textContent = meters(data.current.level_cm);
-    el('current-note').textContent = 'Medição: ' + fmtTime(data.current.observed_at_utc);
-    el('status-footer').textContent = 'Coleta operacional validada';
-  } else {
+/* Exibe somente o snapshot.v1 estático publicado em data/latest.json. */
+(() => {
+  const C = window.RDGVCore;
+  const el = id => document.getElementById(id);
+  const NS = 'http://www.w3.org/2000/svg';
+  const createSVG = (tag, attrs, content) => {
+    const node = document.createElementNS(NS, tag);
+    for (const [key,value] of Object.entries(attrs || {})) node.setAttribute(key, String(value));
+    if (content != null) node.textContent = content;
+    return node;
+  };
+  const formatTime = iso => {
+    if (!C.validISO(iso)) return 'Horário indisponível';
+    return new Intl.DateTimeFormat('pt-BR',{timeZone:'America/Sao_Paulo',day:'2-digit',
+      month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}).format(new Date(iso));
+  };
+  const formatMeters = cm => (cm/100).toLocaleString('pt-BR',
+    {minimumFractionDigits:2,maximumFractionDigits:2}) + ' m';
+  const formatCM = cm => cm.toLocaleString('pt-BR',{maximumFractionDigits:1}) + ' cm';
+  let snapshot = null, range = '24h';
+  const clearDynamic = () => {
     el('current-level').textContent = '—';
-    el('current-note').textContent = 'Indisponível: nenhuma leitura operacional validada';
-    el('status-footer').textContent = 'Sem medição atual validada';
+    el('current-note').textContent = 'Sem medição operacional validada';
+    el('historic-level').textContent = '—';
+    el('historic-time').textContent = 'Referência indisponível';
+    el('historic-origin').textContent = 'Não representa nível atual';
+    el('trend-value').textContent = 'Indisponível';
+    el('forecast-value').textContent = 'Em validação';
+    el('threshold-note').textContent = 'Limiar SGB indisponível: vigência ainda não homologada.';
+    el('thresholds').replaceChildren(Object.assign(document.createElement('p'),
+      {className:'threshold-unverified',textContent:'Atenção, alerta e inundação: não exibidos até homologação documental.'}));
+    el('chart').replaceChildren(Object.assign(document.createElement('p'),
+      {className:'empty',textContent:'Histórico insuficiente para construir uma curva real.'}));
+    el('history-rows').replaceChildren();
+    const tr = document.createElement('tr'), td = document.createElement('td');
+    td.colSpan = 4; td.textContent = 'Sem medições verificadas na janela.';
+    tr.append(td); el('history-rows').append(tr);
+    el('chart-summary').textContent = 'Sem medições verificadas na janela.';
+    el('status-footer').textContent = 'Sem coleta atual validada';
+  };
+  function renderThresholds(data, nowMs) {
+    const t = C.thresholds(data, nowMs);
+    if (!t) return;
+    el('threshold-note').textContent = 'Vigência homologada no snapshot, até ' + formatTime(t.valid_until) +
+      '. Consulte o documento oficial antes de qualquer decisão.';
+    const labels = [['Atenção',t.attention_cm],['Alerta',t.alert_cm],['Inundação',t.flood_cm]];
+    const list = document.createElement('dl');
+    list.className = 'threshold-list';
+    for (const [label,cm] of labels) {
+      const item = document.createElement('div'), dt=document.createElement('dt'),dd=document.createElement('dd');
+      dt.textContent=label; dd.textContent=formatCM(cm);
+      item.append(dt,dd); list.append(item);
+    }
+    el('thresholds').replaceChildren(list);
   }
-  const ref = data.historical_reference;
-  el('historic-level').textContent = ref ? meters(ref.level_cm) : '—';
-  el('historic-time').textContent = ref ? fmtTime(ref.observed_at_utc) : 'Sem referências';
-  el('historic-origin').textContent = ref ? ref.source : 'SGB/SACE';
-  el('trend-value').textContent = validOperational && data.trend?.status === 'rising' ? 'Subindo' : validOperational && data.trend?.status === 'falling' ? 'Descendo' : validOperational && data.trend?.status === 'stable' ? 'Estável' : 'Indisponível';
-  el('forecast-value').textContent = data.forecast?.status === 'validated' ? 'Consulte os horizontes' : 'Em validação';
-  const points = Array.isArray(data.history) ? data.history.filter(x => x && Number.isFinite(x.level_cm) && Number.isFinite(new Date(x.observed_at_utc).getTime())).sort((a,b)=>new Date(a.observed_at_utc)-new Date(b.observed_at_utc)) : [];
-  if (points.length < 2) return;
-  const minTime = new Date(points[0].observed_at_utc).getTime();
-  const maxTime = new Date(points[points.length-1].observed_at_utc).getTime();
-  const low = Math.min(...points.map(x=>x.level_cm)) - 20;
-  const high = Math.max(...points.map(x=>x.level_cm)) + 20;
-  if (minTime === maxTime) return;
-  const xy=points.map(p=>`${35+510*(new Date(p.observed_at_utc).getTime()-minTime)/(maxTime-minTime)},${214-180*(p.level_cm-low)/(high-low)}`).join(' ');
-  const svg = document.createElementNS('http://www.w3.org/2000/svg','svg');
-  svg.setAttribute('viewBox','0 0 580 250'); svg.setAttribute('role','img');
-  svg.setAttribute('aria-label','Curva de medições históricas, não previsão. '+points.length+' pontos');
-  svg.style.width='100%';svg.style.height='100%';
-  const line=document.createElementNS(svg.namespaceURI,'polyline');line.setAttribute('fill','none');line.setAttribute('stroke','#079c94');line.setAttribute('stroke-width','3.5');line.setAttribute('points',xy);svg.appendChild(line);
-  points.forEach(p=>{const circle=document.createElementNS(svg.namespaceURI,'circle');circle.setAttribute('cx',35+510*(new Date(p.observed_at_utc).getTime()-minTime)/(maxTime-minTime));circle.setAttribute('cy',214-180*(p.level_cm-low)/(high-low));circle.setAttribute('r','4');circle.setAttribute('fill','#07877f');const title=document.createElementNS(svg.namespaceURI,'title');title.textContent=fmtTime(p.observed_at_utc)+' · '+meters(p.level_cm);circle.appendChild(title);svg.appendChild(circle);});
-  el('chart').replaceChildren(svg);
-}
-fetch('data/latest.json', {cache:'no-store'}).then(r => {if(!r.ok) throw Error('HTTP '+r.status);return r.json();}).then(render).catch(err => {
-  el('generated-time').textContent = 'Dados não carregados';
-  el('status-footer').textContent = 'Falha de leitura: ' + err.message;
-});
+  function renderTable(points) {
+    const rows = el('history-rows');
+    rows.replaceChildren();
+    if (!points.length) {
+      const row = document.createElement('tr'), cell = document.createElement('td');
+      cell.colSpan=4;cell.textContent='Nenhuma medição verificada na janela escolhida.';
+      row.append(cell);rows.append(row);return;
+    }
+    for (const p of points) {
+      const tr = document.createElement('tr');
+      [formatTime(p.observed_at_utc),formatCM(p.level_cm),p.source,'Verificada'].forEach(value=>{
+        const td=document.createElement('td');td.textContent=value;tr.append(td);
+      });
+      rows.append(tr);
+    }
+  }
+  function drawHistory(data, nowMs) {
+    const points = C.safeHistory(data, range, nowMs);
+    renderTable(points);
+    if (points.length < 2) {
+      el('chart').replaceChildren(Object.assign(document.createElement('p'),
+        {className:'empty',textContent:'Sem curva: são necessárias duas medições válidas em horários distintos.'}));
+      el('chart-summary').textContent = points.length + ' medição(ões) verificada(s) na janela de ' + range + '.';
+      return;
+    }
+    const segments = C.segments(points);
+    const times = points.map(p=>p.time), levels=points.map(p=>p.level_cm);
+    const xmin = Math.min(...times), xmax=Math.max(...times);
+    const ymin=Math.min(...levels), ymax=Math.max(...levels);
+    const ypad = Math.max(10,(ymax-ymin)*0.2);
+    const lo=ymin-ypad,hi=ymax+ypad;
+    const x=t=>65+610*(t-xmin)/(xmax-xmin);
+    const y=v=>225-170*(v-lo)/(hi-lo);
+    const svg=createSVG('svg',{viewBox:'0 0 720 280',role:'img',
+      'aria-labelledby':'history-svg-title history-svg-desc',preserveAspectRatio:'xMidYMid meet'});
+    svg.append(createSVG('title',{id:'history-svg-title'},'Nível verificado do Rio Doce'),
+      createSVG('desc',{id:'history-svg-desc'},points.length+' medições, '+segments.length+
+        ' trecho(s) conectado(s). Lacunas acima de duas horas não são ligadas; dados também disponíveis na tabela.'));
+    for(let i=0;i<4;i++) {
+      const value=lo+(hi-lo)*i/3, pos=y(value);
+      svg.append(createSVG('line',{x1:65,y1:pos,x2:675,y2:pos,class:'grid-line'}));
+      svg.append(createSVG('text',{x:56,y:pos+4,'text-anchor':'end',class:'axis-label'},Math.round(value)+' cm'));
+    }
+    svg.append(createSVG('text',{x:65,y:261,class:'axis-label'},formatTime(points[0].observed_at_utc)),
+      createSVG('text',{x:675,y:261,'text-anchor':'end',class:'axis-label'},formatTime(points[points.length-1].observed_at_utc)));
+    for(const segment of segments) svg.append(createSVG('polyline',{
+      points:segment.map(p=>x(p.time).toFixed(1)+','+y(p.level_cm).toFixed(1)).join(' '),
+      fill:'none',stroke:'#087f78','stroke-width':3.5,'stroke-linejoin':'round','stroke-linecap':'round'
+    }));
+    for(const p of points) {
+      const dot=createSVG('circle',{cx:x(p.time),cy:y(p.level_cm),r:5,fill:'#087f78'});
+      dot.append(createSVG('title',{},formatTime(p.observed_at_utc)+': '+formatCM(p.level_cm)));
+      svg.append(dot);
+    }
+    el('chart').replaceChildren(svg);
+    el('chart-summary').textContent = points.length+' medições verificadas em '+range+
+      '. '+(segments.length ? segments.length+' trecho(s) contínuo(s).' : 'Pontos isolados por lacunas; sem curva conectada.');
+  }
+  function render(data) {
+    C.validateSnapshot(data);
+    snapshot=data;
+    clearDynamic();
+    const nowMs=Date.now();
+    el('generated-time').textContent='Snapshot gerado: '+formatTime(data.generated_at);
+    const state=C.currentState(data,nowMs);
+    el('data-status').textContent = state.valid
+      ? 'Medição operacional válida no arquivo. A publicação continua em demonstração.'
+      : 'Sem nível atual certificado: '+state.reason;
+    if (state.valid) {
+      el('current-level').textContent=formatMeters(state.reading.level_cm);
+      el('current-note').textContent='Sensor: '+formatTime(state.reading.observed_at_utc)+
+        ' • Consultado: '+formatTime(state.reading.fetched_at_utc)+
+        ' • Fonte: '+state.reading.source;
+      el('status-footer').textContent='Snapshot operacional válido, visualização demonstrativa';
+    }
+    const ref = data.historical_reference;
+    if (ref && C.validISO(ref.observed_at_utc) && typeof ref.level_cm === 'number' &&
+        Number.isFinite(ref.level_cm) && ref.level_cm >= 0 && ref.level_cm <= 10000) {
+      el('historic-level').textContent=formatMeters(ref.level_cm);
+      el('historic-time').textContent='Registro histórico: '+formatTime(ref.observed_at_utc);
+      el('historic-origin').textContent = (typeof ref.source === 'string' ? ref.source : 'Origem não informada')+
+        ' • NÃO É NÍVEL ATUAL';
+    }
+    renderThresholds(data,nowMs);
+    drawHistory(data,nowMs);
+  }
+  document.querySelectorAll('[data-range]').forEach(button=>button.addEventListener('click',()=>{
+    range=button.dataset.range;
+    document.querySelectorAll('[data-range]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+    if(snapshot) drawHistory(snapshot,Date.now());
+  }));
+  clearDynamic();
+  fetch('data/latest.json',{cache:'no-store',headers:{'Accept':'application/json'}})
+    .then(resp=>{if(!resp.ok)throw new Error('HTTP '+resp.status);return resp.json();})
+    .then(render)
+    .catch(err=>{
+      snapshot=null;clearDynamic();
+      el('generated-time').textContent='Dados não carregados';
+      el('data-status').textContent='Indisponível: '+err.message+'. Consulte o SGB/SACE.';
+      el('status-footer').textContent='Erro na leitura do snapshot';
+    });
+  window.addEventListener('pageshow',()=>{if(snapshot)render(snapshot);});
+})();

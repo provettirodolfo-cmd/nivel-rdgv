@@ -1,0 +1,83 @@
+{
+  "date": "2026-11-18T19:34:38.244Z",
+  "browser": "Microsoft Edge headless via Puppeteer API",
+  "source": "snapshot público REV00 real para capturas; fixtures só em memória para testes",
+  "results": [
+    {
+      "test": "REV00 demonstrativo não mostra nível atual",
+      "status": "PASS"
+    },
+    {
+      "test": "REV00 sem curva artificial",
+      "status": "PASS"
+    },
+    {
+      "test": "aviso demonstração permanente",
+      "status": "PASS"
+    },
+    {
+      "test": "site nunca consulta fonte externa",
+      "status": "PASS"
+    },
+    {
+      "test": "tabela textual existe",
+      "status": "PASS"
+    },
+    {
+      "test": "teclado alcança link pular para conteúdo",
+      "status": "PASS"
+    },
+    {
+      "test": "mobile 390 sem overflow horizontal",
+      "status": "PASS"
+    },
+    {
+      "test": "seletor acessível com um período ativo",
+      "status": "PASS"
+    },
+    {
+      "test": "áreas de anúncio de status ao leitor de tela",
+      "status": "PASS"
+    },
+    {
+      "test": "mobile 320 sem overflow horizontal",
+      "status": "PASS"
+    },
+    {
+      "test": "JSON truncado apresenta falha segura",
+      "status": "PASS"
+    },
+    {
+      "test": "JSON truncado não exibe gráfico",
+      "status": "PASS"
+    },
+    {
+      "test": "schema v2 rejeitado em UI",
+      "status": "PASS"
+    },
+    {
+      "test": "erro de rede 503 aparece em UI",
+      "status": "PASS"
+    },
+    {
+      "test": "histórico 2 pontos certificados produz SVG",
+      "status": "PASS"
+    },
+    {
+      "test": "tabela contém 2 medições da fixture",
+      "status": "PASS"
+    },
+    {
+      "test": "seleção de 48h funcional por clique",
+      "status": "PASS"
+    },
+    {
+      "test": "staging P-B01 não representa estado atual",
+      "status": "PASS"
+    },
+    {
+      "test": "staging P-B01 não desenha curva",
+      "status": "PASS"
+    }
+  ]
+}
