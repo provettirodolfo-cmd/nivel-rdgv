@@ -1,0 +1,54 @@
+{
+  "schema": "monitor-rio-doce.snapshot.v1",
+  "contract": "P-A01.G1.v2",
+  "generated_at": "2026-11-18T21:21:32Z",
+  "mode": "unverified_staging",
+  "source": {
+    "name": "ANA_LEGACY_SERVICEANA",
+    "official_url": "https://sace.sgb.gov.br/doce/"
+  },
+  "station": {
+    "code": "56850000",
+    "name": "Governador Valadares",
+    "river": "Rio Doce"
+  },
+  "current": null,
+  "history": [],
+  "historical_reference": null,
+  "trend": {
+    "status": "not_operational",
+    "delta_cm": null
+  },
+  "forecast": {
+    "status": "not_validated",
+    "probabilities": null
+  },
+  "staging": {
+    "record_count": 166,
+    "raw_http_sha256": "F0CEB068D36BF462AD1D6A9111D554BD5547EE416649E9D71274C91391397687",
+    "observed_at_utc": null,
+    "level_cm": null,
+    "observed_timezone": null,
+    "source_quality_status": null,
+    "source_qc": "NOT_EXPOSED_LEGACY",
+    "last_fetched_at_utc": "2026-11-18T20:45:07.5821329Z",
+    "http_date_utc": "2026-11-18T20:45:28Z",
+    "quality_flags": [
+      "TIMEZONE_UNVERIFIED",
+      "UNIT_UNVERIFIED",
+      "QC_NOT_EXPOSED",
+      "SOURCE_LEGACY_EOL",
+      "PUBLICATION_HOLD"
+    ]
+  },
+  "health": {
+    "collector": "offline_replay_only",
+    "upstream_available": false,
+    "last_event": "OFFLINE_REPLAY",
+    "last_success_at_utc": null,
+    "stale": true
+  },
+  "stale": true,
+  "publication_allowed": false,
+  "disclaimer": "G1 HOLD: fonte legada sem fuso/unidade/QC/reuso homologados. Sem nivel atual."
+}
