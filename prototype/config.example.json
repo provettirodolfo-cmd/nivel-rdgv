@@ -1,0 +1,12 @@
+{
+  "smtp": {
+    "provider": "PENDENTE_HOMOLOGACAO",
+    "host": null,
+    "port": null,
+    "sender": null,
+    "password_env": "MONITOR_RIO_DOCE_SMTP_SECRET"
+  },
+  "distribution": {"recipients_private_file": "private/recipients.json", "send_enabled": false},
+  "schedule": {"collector_minutes": 15, "bulletin_minutes": 60},
+  "notice": "NÃO PUBLICAR emails, credenciais ou cadastro privado no GitHub/Pages"
+}

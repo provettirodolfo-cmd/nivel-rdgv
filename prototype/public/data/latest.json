@@ -1,0 +1,67 @@
+{
+  "schema": "monitor-rio-doce.snapshot.v1",
+  "generated_at": "2026-11-18T18:28:16+00:00",
+  "mode": "historical_reference",
+  "source": {
+    "name": "SGB/SACE (leitura histórica relatada)",
+    "url": "https://sace.sgb.gov.br/doce/"
+  },
+  "station": {
+    "code": "56850000",
+    "name": "Governador Valadares",
+    "river": "Rio Doce"
+  },
+  "current": null,
+  "history": [
+    {
+      "station_code": "56850000",
+      "observed_at_utc": "2026-11-18T16:15:00Z",
+      "level_cm": 270,
+      "source": "SACE/SGB - leitura relatada no levantamento inicial",
+      "quality": "historical_reported"
+    }
+  ],
+  "historical_reference": {
+    "station_code": "56850000",
+    "observed_at_utc": "2026-11-18T16:15:00Z",
+    "level_cm": 270,
+    "source": "SACE/SGB - leitura relatada no levantamento inicial",
+    "quality": "historical_reported"
+  },
+  "trend": {
+    "status": "not_operational",
+    "delta_cm": null
+  },
+  "thresholds": {
+    "verified": false,
+    "attention_cm": 300,
+    "alert_cm": 320,
+    "flood_cm": 360,
+    "reference": "SGB 2021–2022, vigência a confirmar"
+  },
+  "forecast": {
+    "status": "not_validated",
+    "horizons": {},
+    "probabilities": null
+  },
+  "reference_conversion": {
+    "status": "A CALIBRAR",
+    "residential_height_m": 5.3,
+    "residential_reference": null,
+    "distance_cm": null
+  },
+  "upstream": {
+    "status": "not_integrated",
+    "stations": []
+  },
+  "rainfall": {
+    "status": "not_integrated",
+    "basins": []
+  },
+  "health": {
+    "collector": "not_integrated",
+    "last_success_at": null,
+    "stale": true
+  },
+  "disclaimer": "PROTÓTIPO OFFLINE. Leitura histórica, não é nível atual nem alerta oficial."
+}

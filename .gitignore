@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.env
+.env.*
+!*.example
+private/
+config/private/
+*.secrets.json
+*.local.json
+*.sqlite3
+*.db
+.venv/
