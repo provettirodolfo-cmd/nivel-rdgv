@@ -1,50 +1,40 @@
-/* P0: gera HTML autocontido usando snapshot oficial congelado; sem cron, deploy ou escrita. */
+/* Empacota o P0 aprovado em HTML autocontido sem serviços externos, cron ou escrita D1. */
 const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),assert=require('node:assert/strict');
 (async()=>{
  const out=process.argv[2];
  if(!out)throw Error('Uso: node mvp/p0-build-preview.cjs <destino.html>');
  const root=path.join(__dirname,'site');
- const read=name=>fs.readFileSync(path.join(root,name),'utf8');
- const original=read('index.html');
- const css=read('style.css')+'\n'+read('p0.css');
- let js=read('app.js');
- const mapJs=read('p0-dashboard.js');
+ const html=fs.readFileSync(path.join(root,'index.html'),'utf8');
+ const css=fs.readFileSync(path.join(root,'p0.css'),'utf8');
+ const js=fs.readFileSync(path.join(root,'p0-live.js'),'utf8');
  const api='https://nivel-rdgv-dashboard.nivel-rdgv.workers.dev';
- const [snapshotReply,stationsReply]=await Promise.all([
-  fetch(api+'/api/snapshot',{headers:{Accept:'application/json'}}),
-  fetch(api+'/api/stations',{headers:{Accept:'application/json'}})
- ]);
- assert.equal(snapshotReply.status,200,'Snapshot oficial deve responder HTTP 200');
- assert.equal(stationsReply.status,200,'Oito estações devem responder HTTP 200');
- const payload=await snapshotReply.json(),stations=await stationsReply.json();
- assert.equal(payload.schema,'nivel-rdgv.publication.v1');assert.equal(payload.station_code,'56850000');
- assert.equal(payload.source,'SGB/SACE');assert.equal(payload.source_url,'https://sace.sgb.gov.br/doce/');
- assert.equal(stations.schema,'nivel-rdgv.stations.v1');assert.equal(stations.source,'SGB/SACE');
+ const [a,b]=await Promise.all([fetch(api+'/api/snapshot'),fetch(api+'/api/stations')]);
+ assert.equal(a.status,200,'API snapshot deve responder 200');
+ assert.equal(b.status,200,'API estações deve responder 200');
+ const snapshot=await a.json(),stations=await b.json();
+ assert.equal(snapshot.schema,'nivel-rdgv.publication.v1');
+ assert.equal(snapshot.station_code,'56850000');
+ assert.equal(snapshot.source,'SGB/SACE');
+ assert.equal(snapshot.source_url,'https://sace.sgb.gov.br/doce/');
+ assert.equal(stations.schema,'nivel-rdgv.stations.v1');
+ assert.equal(stations.source,'SGB/SACE');
  assert.equal(stations.source_url,'https://sace.sgb.gov.br/doce/');
- assert.equal(stations.stations.length,8,'A prévia deve conter oito estações reais');
+ assert.equal(stations.stations?.length,8);
  const frozenAt=new Date().toISOString();
- const inBrt=v=>new Intl.DateTimeFormat('pt-BR',{timeZone:'America/Sao_Paulo',dateStyle:'short',timeStyle:'short'}).format(new Date(v));
- const oldSuccess="  $('refresh-message').textContent='Consulta realizada em '+fmt(new Date().toISOString())+'. Próxima em 15 minutos.';";
- const newSuccess="  $('refresh-message').textContent='Prévia local: snapshot congelado em '+fmt(window.__P0_FROZEN_AT)+'. Não há consultas automáticas.';";
- assert.ok(js.includes(oldSuccess),'Mensagem original de consulta não encontrada');
- js=js.replace(oldSuccess,newSuccess);
- assert.ok(js.includes('refresh();setInterval(refresh,FIFTEEN_MIN);'),'Timer original não encontrado');
- js=js.replace('refresh();setInterval(refresh,FIFTEEN_MIN);','refresh();');
- const embedded=JSON.stringify(payload).replaceAll('<','\\u003c');
- const embeddedStations=JSON.stringify(stations).replaceAll('<','\\u003c');
- const setup='<script>window.__P0_FROZEN_AT='+JSON.stringify(frozenAt)+';window.__P0_STATIONS='+embeddedStations+';'+
-  'const __P0_SNAPSHOT='+embedded+';'+
-  "window.fetch=async function(input){if(String(input)==='/api/snapshot')return new Response(JSON.stringify(__P0_SNAPSHOT),{status:200,headers:{'Content-Type':'application/json'}});throw Error('API desativada na previa offline')};</script>";
- const banner='<div class="p0-banner" role="note"><strong>P0 · PRÉVIA PARA REVISÃO</strong><span>Arquivo offline. Layout ainda não publicado. Dados SGB/SACE congelados em '+inBrt(frozenAt)+'.</span></div>';
- const localStyle='<style>.p0-banner{background:#fff1cb;color:#654c16;padding:10px max(16px,calc((100% - 1180px)/2));display:flex;gap:18px;flex-wrap:wrap;align-items:center;justify-content:space-between;font:600 12px system-ui,sans-serif}.p0-banner strong{letter-spacing:.08em}.p0-banner span{font-weight:500}</style>';
- let html=original.replace('<link rel="stylesheet" href="./style.css">\n  <link rel="stylesheet" href="./p0.css">','<style>'+css+'</style>'+localStyle)
-  .replace('<script src="./app.js" defer></script>\n  <script src="./p0-dashboard.js" defer></script>','')
-  .replace('<body class="p0">','<body class="p0">\n'+banner)
-  .replaceAll('href="./estacoes.html"','href="'+api+'/estacoes.html" target="_blank" rel="noopener noreferrer"')
-  .replace('Consultar novamente <span aria-hidden="true">↻</span>','Reexibir snapshot <span aria-hidden="true">↻</span>')
-  .replace('</body>',setup+'\n<script>'+js+'</script>\n<script>'+mapJs+'</script>\n</body>');
- assert.ok(html.includes('window.__P0_STATIONS')&&html.includes('p0-banner'));
- assert.ok(!html.includes('src="./app.js"')&&!html.includes('href="./p0.css"'));
- fs.mkdirSync(path.dirname(out),{recursive:true});fs.writeFileSync(out,html,'utf8');
- console.log(JSON.stringify({output:out,sha256:crypto.createHash('sha256').update(html).digest('hex'),bytes:Buffer.byteLength(html),frozen_at:frozenAt,measurement_at:payload.reading?.observed_at,stations:stations.stations.length}));
+ const frozenTime=new Intl.DateTimeFormat('pt-BR',{timeZone:'America/Sao_Paulo',dateStyle:'short',timeStyle:'short'}).format(new Date(frozenAt));
+ const payload=x=>JSON.stringify(x).replaceAll('<','\\u003c');
+ const inject='<script>window.__P0_OFFLINE=true;window.__P0_FROZEN_AT='+payload(frozenAt)+
+  ';window.__P0_SNAPSHOT='+payload(snapshot)+';window.__P0_STATIONS='+payload(stations)+';</script>';
+ const banner='<div class="preview-note" role="note"><b>P0 · PRÉVIA PRIVADA EM HTML</b> · Dados oficiais congelados em '+frozenTime+
+   ' · Sem consultas automáticas, sem publicação deste layout na produção</div>';
+ const result=html.replace('<link rel="stylesheet" href="./p0.css">','<style>'+css+'</style>')
+  .replace('<script defer src="./p0-live.js"></script>','')
+  .replace('<body>','<body>\n'+banner+'\n'+inject)
+  .replace('</body>','<script>'+js+'</script>\n</body>');
+ assert.ok(result.includes('window.__P0_OFFLINE=true'));
+ assert.ok(!result.includes('src="./p0-live.js"')&&!result.includes('href="./p0.css"'));
+ fs.mkdirSync(path.dirname(out),{recursive:true});fs.writeFileSync(out,result,'utf8');
+ const info={output:out,bytes:Buffer.byteLength(result),sha256:crypto.createHash('sha256').update(result).digest('hex'),
+  frozen_at:frozenAt,stations:stations.stations.length,measurement_at:snapshot.reading?.observed_at,readings:stations.stations.filter(x=>x.reading).length};
+ console.log(JSON.stringify(info));
 })().catch(e=>{console.error(e.stack||e);process.exitCode=1});
