@@ -42,6 +42,21 @@ Coberturas focais: 8/8 correspondências contrato/D1/API/DOM, 8/8 respostas DWR 
 - Não se afirma atualização contínua atualmente. O slot de 15 minutos é um mecanismo lógico **desativado**, não promessa de nova medição SGB.
 - Migração em banco de ensaio remoto e publicação operacional seguem em HOLD. Credenciamento ANA não é pré-requisito para a fonte pública SGB/SACE.
 
+## REV02 | Recebimento e correções focais (19/11/2026)
+
+A revisão do PR #7, baseada no commit `a907d165`, reproduziu integralmente os **37/37 testes anteriores** em ENG-DIG-AVELL. Quatro regressões adversariais novas foram implementadas e demonstraram falhas reais antes da correção; depois, **41/41 PASS**. O verificador P-A01 independente confirmou novamente **8/8 identidades, hashes e replays DWR reais**.
+
+Correções em branch `feat/mvp01-b-sace-d1-api-metro`, sem alterar P-A01:
+
+1. `sace-ingest.mjs`: normalização de `checked_at` para UTC antes da ordenação lexical no SQLite/D1, preservando o horário original da medição.
+2. `sace-cycle.mjs` e `worker.mjs`: separação entre slot previsto de 900 segundos e horário efetivo da consulta, impedindo que disparos atrasados atestem coleta com relógio fictício.
+3. `worker.mjs`: fallback ao banco legado somente quando a migração SACE está ausente; falha real do novo D1 devolve indisponível, sem promover dados de outra tabela.
+4. `site/estacoes.js`: exige estado coerente da publicação para exibir cota no mapa. Consulta malsucedida continua sem apagar leitura boa já validada.
+
+Teste focal adicional positivo comprova a compatibilidade do fallback na ausência da migração. Total após inclusão: **42/42 testes** quando executados com as evidências originais.
+
+**Limites inalterados:** D1 remoto não testado, Worker não publicado, `crons=[]`, `COLLECTION_ENABLED=false`, `SUBSCRIPTIONS_ENABLED=false`, `DELIVERY_ENABLED=false`. Não houve nova consulta ao SGB/SACE nem manipulação do contrato P-A01. A próxima etapa é avaliação independente do delta REV02 em ensaio, mantendo o HOLD.
+
 ## Critério de aceite desta REV01
 
 Integração de código, migração SQL e replay E2E local com evidências reais, regressões focais PASS, branch isolada e PR draft. O gate de publicação/serviços permanece não autorizado.

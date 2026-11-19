@@ -6,6 +6,11 @@ import {runSaceCycle} from './sace-cycle.mjs';
 const STATION = '56850000';
 const SLOT_MS = 15 * 60 * 1000;
 const MAX_ACTIVE = 2; // Brevo Free 300/dia: 2 * 96 = 192 boletins/dia.
+// Fallback legado apenas sem migração, nunca após falha do banco novo.
+const legacyOnly = e => {
+  const msg=String(e?.message??e);
+  return msg==='LEGACY_READING_TABLE'||/no such table:\s*sace_station_(?:published|checks)/i.test(msg);
+};
 const EMAIL_RE = /^[^\s@]{1,64}@[^\s@]{1,190}\.[^\s@]{2,}$/;
 const HEADERS = {'Cache-Control':'no-store','X-Content-Type-Options':'nosniff'};
 const enc = new TextEncoder();
@@ -41,7 +46,8 @@ async function decryptEmail(row,secret){
 function usable(data,clock=Date.now()) {return validateOfficialSnapshot(data,clock).valid;}
 export async function publicSnapshot(env,clock=Date.now()){
   if(!env?.DB)return EMPTY_SNAPSHOT;
-  try {const sace=await publicSaceSnapshot(env,clock);if(sace.configured)return sace.snapshot;} catch { /* D1 antigo, preserva fallback validado */ }
+  try {const sace=await publicSaceSnapshot(env,clock);if(sace.configured)return sace.snapshot;}
+  catch(e){if(!legacyOnly(e))return EMPTY_SNAPSHOT;}
   try{
     const row=await env.DB.prepare('SELECT payload FROM public_snapshots WHERE id=1').first();
     if(!row)return EMPTY_SNAPSHOT;
@@ -164,7 +170,8 @@ export async function sendCycle(env,at=Date.now()){
 }
 export async function publicStations(env,now=Date.now()){
   if(!env?.DB)return stationPayload([],now);
-  try {const sace=await publicSaceStations(env,now);if(sace.configured)return sace.payload;} catch { /* sem migração nova, preserva API antiga */ }
+  try {const sace=await publicSaceStations(env,now);if(sace.configured)return sace.payload;}
+  catch(e){if(!legacyOnly(e))return stationPayload([],now);}
   try{
     const rows=await env.DB.prepare('SELECT station_id,level_cm,observed_at,checked_at,source,source_url,evidence_sha256 FROM official_station_levels ORDER BY observed_at DESC LIMIT 120').all();
     return stationPayload(rows.results,now);
@@ -191,7 +198,7 @@ export default {
   },
   async scheduled(event,env,ctx){
     ctx.waitUntil(Promise.all([
-      runSaceCycle(env,{clock:()=>event.scheduledTime}),
+      runSaceCycle(env,{slotTime:event.scheduledTime}),
       sendCycle(env,event.scheduledTime)
     ]));
   }

@@ -20,7 +20,8 @@ function add(el,tag,text,cls){
 }
 function validReading(obj,id){
  const r=obj?.reading,now=Date.now();
- return obj?.id===id&&r?.source==='SGB/SACE'&&
+ return obj?.id===id&&['published','older_publication'].includes(obj.status)&&
+ obj.last_publication_status==='published'&&r?.source==='SGB/SACE'&&
  typeof r.level_cm==='number'&&Number.isFinite(r.level_cm)&&r.level_cm>=0&&r.level_cm<=2000&&
  validTime(r.observed_at)&&validTime(r.checked_at)&&
  Date.parse(r.observed_at)<=Date.parse(r.checked_at)&&

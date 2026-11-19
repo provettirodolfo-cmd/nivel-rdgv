@@ -79,9 +79,10 @@ export async function collectBackendCycle({fetchImpl=fetch,clock=Date.now,timeou
  return {contract,rawByStation};
 }
 /** Não é HTTP endpoint. Só pode ser chamado pelo agendamento (desligado) ou pelo teste local. */
-export async function runSaceCycle(env,{clock=Date.now,fetchImpl=fetch,pauseMs=350}={}){
+export async function runSaceCycle(env,{clock=Date.now,slotTime=null,fetchImpl=fetch,pauseMs=350}={}){
  if(env?.COLLECTION_ENABLED!=='true'||!env?.DB)return {status:'HOLD',requests:0};
- const slot=slotAt(clock());
+ // Slot é a janela agendada, relógio real atesta quando a consulta aconteceu.
+ const slot=slotAt(slotTime??clock());
  const reserve=await env.DB.prepare("INSERT OR IGNORE INTO sace_cycle_runs(cycle_slot,started_at,status) VALUES(?,?,'STARTED')")
   .bind(slot,clockISO(clock)).run();
  if(reserve.meta.changes!==1)return {status:'ALREADY_RESERVED',slot,requests:0};

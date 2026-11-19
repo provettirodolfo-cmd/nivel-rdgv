@@ -100,18 +100,19 @@ export async function ingestOfficialReadings(db,contract,{rawByStation=new Map()
    }catch{issue='D1_READ_ERROR'}
   }
   const effectiveStatus=issue?'invalid':r.status;
-  const checkedAt=ISO(r?.checked_at)&&Date.parse(r.checked_at)<=now+300000?r.checked_at:new Date(now).toISOString();
+  const checkedAt=ISO(r?.checked_at)&&Date.parse(r.checked_at)<=now+300000?
+   new Date(r.checked_at).toISOString():new Date(now).toISOString();
   const checks=[st.id,checkedAt,effectiveStatus,issue??r?.error_code??null,issue?issue:r?.error_detail??null,
                 HEX.test(r?.evidence_sha256??'')?r.evidence_sha256:null,cycleSlot];
   try{
    const statements=[];
    if(effectiveStatus==='published'){
     statements.push(db.prepare(insertQuery()).bind(st.id,'SGB/SACE',r.observed_at,r.level_cm,
-      r.observed_at_raw,r.checked_at,r.source_url,r.publication_url,r.evidence_sha256,
+      r.observed_at_raw,checkedAt,r.source_url,r.publication_url,r.evidence_sha256,
       r.evidence_ref??null,r.source_sensor,r.time_basis,r.station_name,r.station_code,
       JSON.stringify(r.warnings??[]),new Date(now).toISOString()));
     statements.push(db.prepare('INSERT OR IGNORE INTO sace_evidence(evidence_sha256,station_id,checked_at,body) VALUES(?,?,?,?)')
-      .bind(r.evidence_sha256,st.id,r.checked_at,new TextDecoder().decode(attested.bytes)));
+      .bind(r.evidence_sha256,st.id,checkedAt,new TextDecoder().decode(attested.bytes)));
    }
    statements.push(db.prepare(checkQuery()).bind(...checks));
    if(db.batch)await db.batch(statements);
