@@ -42,6 +42,12 @@
    if(!validISO(data.generated_at)||!validISO(data.health.last_success_at_utc))return false;
    const generated=Date.parse(data.generated_at),last=Date.parse(data.health.last_success_at_utc);
    if(last>generated||generated-last>MAX_AGE_MS)return false;
+   // Relogios obrigatorios da leitura corrente e referencia nao podem ser reversos.
+   // Linhas historicas isoladas invalidas continuam filtradas em safeHistory.
+   const anchors=[data.current,data.historical_reference];
+   if(!anchors.every(p=>p==null||(record(p)&&validISO(p.observed_at_utc)&&
+     validISO(p.fetched_at_utc)&&
+     Date.parse(p.observed_at_utc)<=Date.parse(p.fetched_at_utc))))return false;
    const rows=[data.current,data.historical_reference,...data.history].filter(record);
    return rows.every(p=>!validISO(p.fetched_at_utc)||
      Date.parse(p.fetched_at_utc)<=last);
@@ -67,6 +73,12 @@
    [data,data.health,data.source,data.station,data.current,data.historical_reference,
     data.thresholds,data.forecast,...data.history].every(carrierSafe)&&
    clockOrderOK(data);
+ // Gate unico de exibicao: contrato positivo E validade temporal na hora da consulta.
+ // publicationGate permanece contratual, sem depender do relogio, para compatibilidade.
+ const displayGate=(data,nowMs)=>publicationGate(data)&&clockFresh(data,nowMs)&&
+   [data.current,data.historical_reference].every(p=>p==null||
+     (Date.parse(p.observed_at_utc)<=nowMs+CLOCK_SKEW_MS&&
+      Date.parse(p.fetched_at_utc)<=nowMs+CLOCK_SKEW_MS));
  const readingOK=p=>record(p)&&carrierSafe(p)&&stationOK(p)&&validISO(p.observed_at_utc)&&
    validLevel(p.level_cm)&&qualityOK(p.quality)&&sourceOK(p)&&
    (!('source_quality_status' in p)||p.source_quality_status===0);
@@ -92,8 +104,8 @@
  }
  function currentState(data,nowMs){
    const p=data.current, h=data.health||{};
-   if(!publicationGate(data))return {valid:false,reason:'Publicação operacional em HOLD. Nenhum nível atual autorizado.'};
-   if(!readingOK(p)||!clockFresh(data,nowMs)||!readingClockOK(p,data,nowMs))
+   if(!displayGate(data,nowMs))return {valid:false,reason:'Publicação em HOLD ou snapshot/coleta vencidos, ausentes ou incoerentes.'};
+   if(!readingOK(p)||!readingClockOK(p,data,nowMs))
      return {valid:false,reason:'Medição operacional sem qualidade, relógios ou origem homologados.'};
    const observed=Date.parse(p.observed_at_utc),fetched=Date.parse(p.fetched_at_utc),
      last=Date.parse(h.last_success_at_utc);
@@ -105,7 +117,7 @@
  }
  function safeHistory(data,key,nowMs){
    if(!Object.hasOwn(WINDOWS,key))throw Error('Janela desconhecida');
-   if(!publicationGate(data)||!clockFresh(data,nowMs)||!Array.isArray(data.history))return [];
+   if(!displayGate(data,nowMs)||!Array.isArray(data.history))return [];
    const start=nowMs-WINDOWS[key]*3600000,grouped=new Map();
    for(const p of data.history){
      if(!readingOK(p)||!readingClockOK(p,data,nowMs))continue;
@@ -137,7 +149,7 @@
  // Nunca copiar fingerprints do proprio payload para esta lista.
  const APPROVED_THRESHOLD_SHA256=Object.freeze([]);
  function thresholds(data,nowMs){
-   if(!publicationGate(data))return null;
+   if(!displayGate(data,nowMs))return null;
    const t=data.thresholds;
    if(!record(t)||!carrierSafe(t)||t.verified!==true||t.validity_status!=='homologated'||
       t.station_code!==STATION||!validISO(t.valid_from)||!validISO(t.valid_until)||
@@ -154,7 +166,7 @@
    return t;
  }
  function safeHistoricalReference(data,nowMs){
-   if(!publicationGate(data)||!clockFresh(data,nowMs))return null;
+   if(!displayGate(data,nowMs))return null;
    const p=data.historical_reference;
    if(!readingOK(p)||p.quality!=='historical_verified'||
       !readingClockOK(p,data,nowMs))return null;
@@ -163,5 +175,5 @@
    return p;
  }
  return {SCHEMA,CONTRACT,STATION,WINDOWS,MAX_AGE_MS,MAX_GAP_MS,validISO,
-   validateSnapshot,publicationGate,currentState,safeHistory,segments,thresholds,safeHistoricalReference};
+   validateSnapshot,publicationGate,displayGate,currentState,safeHistory,segments,thresholds,safeHistoricalReference};
 });

@@ -18,7 +18,7 @@
   const formatMeters = cm => (cm/100).toLocaleString('pt-BR',
     {minimumFractionDigits:2,maximumFractionDigits:2}) + ' m';
   const formatCM = cm => cm.toLocaleString('pt-BR',{maximumFractionDigits:1}) + ' cm';
-  let snapshot = null, range = '24h';
+  let snapshot = null, range = '24h', exposureAllowed = false;
   const clearDynamic = () => {
     el('current-level').textContent = '—';
     el('current-note').textContent = 'Sem medição operacional validada';
@@ -117,6 +117,7 @@
     snapshot=data;
     clearDynamic();
     const nowMs=Date.now();
+    exposureAllowed=C.displayGate(data,nowMs);
     el('generated-time').textContent='Snapshot gerado: '+formatTime(data.generated_at);
     const state=C.currentState(data,nowMs);
     el('data-status').textContent = data.publication_allowed === false
@@ -137,7 +138,8 @@
       el('historic-origin').textContent = (typeof ref.source === 'string' ? ref.source : 'Origem não informada')+
         ' • NÃO É NÍVEL ATUAL';
     }
-    if (C.publicationGate(data) && data.forecast?.status === 'experimental') {
+    // F01.2: previsao so aparece com gate temporal e leitura corrente validos.
+    if (exposureAllowed && state.valid && data.forecast?.status === 'experimental') {
       el('forecast-value').textContent = 'Experimental, não operacional';
     }
     renderThresholds(data,nowMs);
@@ -146,14 +148,18 @@
   document.querySelectorAll('[data-range]').forEach(button=>button.addEventListener('click',()=>{
     range=button.dataset.range;
     document.querySelectorAll('[data-range]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
-    if(snapshot) drawHistory(snapshot,Date.now());
+    if(snapshot) render(snapshot);
   }));
+  // Revoga a exibicao quando a aba aberta envelhece, sem nova requisicao de rede.
+  setInterval(()=>{
+    if(snapshot && exposureAllowed && !C.displayGate(snapshot,Date.now()))render(snapshot);
+  },30000);
   clearDynamic();
   fetch('data/snapshot.v1.json',{cache:'no-store',headers:{'Accept':'application/json'}})
     .then(resp=>{if(!resp.ok)throw new Error('HTTP '+resp.status);return resp.json();})
     .then(render)
     .catch(err=>{
-      snapshot=null;clearDynamic();
+      snapshot=null;exposureAllowed=false;clearDynamic();
       el('generated-time').textContent='Dados não carregados';
       el('data-status').textContent='Indisponível: '+err.message+'. Consulte o SGB/SACE.';
       el('status-footer').textContent='Erro na leitura do snapshot';
