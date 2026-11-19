@@ -48,7 +48,12 @@ test('API GET /api/stations sem banco devolve marcadores vazios',async()=>{
  assert.ok(data.stations.every(s=>s.reading===null));
 });
 test('API GET /api/stations filtra registros inválidos do D1',async()=>{
- const DB={prepare(){return {all:async()=>({results:[mk(150),mk(152,'2026-11-19T17:00:00Z',160),mk(999),{...mk(151),source:'BAD'}]})}}};
+ const DB={prepare(sql){
+  if(sql.includes('sqlite_master'))return {all:async()=>({results:[]})};
+  if(sql.includes('sace_station_published'))throw Error('D1_ERROR: no such table: sace_station_published');
+  if(sql.includes('official_station_levels'))return {all:async()=>({results:[mk(150),mk(152,'2026-11-19T17:00:00Z',160),mk(999),{...mk(151),source:'BAD'}]})};
+  throw Error('Unexpected SQL '+sql);
+ }};
  const data=await publicStations({DB},NOW);
  assert.equal(data.stations.filter(s=>s.reading!==null).length,2);
 });

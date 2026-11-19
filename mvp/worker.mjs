@@ -1,9 +1,22 @@
 /* MVP01: API de leitura e opt-in. Produção bloqueada até homologação G1 e credenciais. */
 import { EMPTY_SNAPSHOT, validateOfficialSnapshot, visibleSnapshot } from './published-reading.mjs';
 import { stationPayload, STATIONS } from './stations.mjs';
+import {publicSaceStations,publicSaceSnapshot,publicSaceHistory} from './sace-public.mjs';
+import {runSaceCycle} from './sace-cycle.mjs';
 const STATION = '56850000';
 const SLOT_MS = 15 * 60 * 1000;
 const MAX_ACTIVE = 2; // Brevo Free 300/dia: 2 * 96 = 192 boletins/dia.
+// Fallback legado apenas sem migração, nunca após falha do banco novo.
+const legacyOnly = async (e,DB) => {
+  const msg=String(e?.message??e);
+  if(!/no such table:\s*sace_station_(?:published|checks)\b/i.test(msg))return false;
+  try{
+    const schema=await DB.prepare(
+      "SELECT name FROM sqlite_master WHERE name IN ('sace_station_published','sace_station_checks')"
+    ).all();
+    return Array.isArray(schema?.results)&&schema.results.length===0;
+  }catch{return false}
+};
 const EMAIL_RE = /^[^\s@]{1,64}@[^\s@]{1,190}\.[^\s@]{2,}$/;
 const HEADERS = {'Cache-Control':'no-store','X-Content-Type-Options':'nosniff'};
 const enc = new TextEncoder();
@@ -39,6 +52,8 @@ async function decryptEmail(row,secret){
 function usable(data,clock=Date.now()) {return validateOfficialSnapshot(data,clock).valid;}
 export async function publicSnapshot(env,clock=Date.now()){
   if(!env?.DB)return EMPTY_SNAPSHOT;
+  try {const sace=await publicSaceSnapshot(env,clock);if(sace.configured)return sace.snapshot;}
+  catch(e){if(!await legacyOnly(e,env.DB))return EMPTY_SNAPSHOT;}
   try{
     const row=await env.DB.prepare('SELECT payload FROM public_snapshots WHERE id=1').first();
     if(!row)return EMPTY_SNAPSHOT;
@@ -161,6 +176,8 @@ export async function sendCycle(env,at=Date.now()){
 }
 export async function publicStations(env,now=Date.now()){
   if(!env?.DB)return stationPayload([],now);
+  try {const sace=await publicSaceStations(env,now);if(sace.configured)return sace.payload;}
+  catch(e){if(!await legacyOnly(e,env.DB))return stationPayload([],now);}
   try{
     const rows=await env.DB.prepare('SELECT station_id,level_cm,observed_at,checked_at,source,source_url,evidence_sha256 FROM official_station_levels ORDER BY observed_at DESC LIMIT 120').all();
     return stationPayload(rows.results,now);
@@ -179,11 +196,24 @@ export default {
       const payload=await publicSnapshot(env);
       return request.method==='HEAD'?new Response(null,{headers:{...HEADERS,'Content-Type':'application/json'}}):response(payload);
     }
+    if(url.pathname==='/api/history'){
+      if(request.method!=='GET')return response({message:'Método não permitido.'},405);
+      const hoursRaw=url.searchParams.get('hours')??'24';
+      if(!['24','48','168','720'].includes(hoursRaw))
+        return response({message:'Janela permitida: 24, 48, 168 ou 720 horas.'},400);
+      try{return response(await publicSaceHistory(env,Number(hoursRaw)));}
+      catch{return response({message:'Histórico temporariamente indisponível.'},503);}
+    }
     if(url.pathname==='/api/subscribe'&&request.method==='POST')return subscribe(request,env);
     if(url.pathname==='/api/confirm'&&request.method==='POST')return confirm(request,env);
     if(url.pathname==='/api/unsubscribe'&&request.method==='POST')return unsubscribe(request,env);
     if(url.pathname.startsWith('/api/'))return response({message:'Rota não encontrada.'},404);
     return env.ASSETS ? env.ASSETS.fetch(request) : response({message:'Site não configurado.'},404);
   },
-  async scheduled(event,env,ctx){ctx.waitUntil(sendCycle(env,event.scheduledTime))}
+  async scheduled(event,env,ctx){
+    ctx.waitUntil(Promise.all([
+      runSaceCycle(env,{slotTime:event.scheduledTime}),
+      sendCycle(env,event.scheduledTime)
+    ]));
+  }
 };
