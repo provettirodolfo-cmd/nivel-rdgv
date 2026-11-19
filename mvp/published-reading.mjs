@@ -5,7 +5,7 @@ export const EMPTY_SNAPSHOT=Object.freeze({
  source_url:OFFICIAL_SOURCE,reading:null,checked_at:null,status:'unavailable'
 });
 const ISO=v=>typeof v==='string'&&/(?:Z|[+-]\d{2}:\d{2})$/i.test(v)&&Number.isFinite(Date.parse(v));
-const NUMBER=v=>typeof v==='number'&&Number.isFinite(v)&&v>=0&&v<=10000;
+const NUMBER=v=>typeof v==='number'&&Number.isFinite(v)&&v>=0&&v<=2000;
 export function validateOfficialSnapshot(data,now=Date.now()){
  if(!data||typeof data!=='object'||Array.isArray(data))return {valid:false,reason:'missing'};
  if(data.schema!==EMPTY_SNAPSHOT.schema||data.station_code!=='56850000'||data.source!=='SGB/SACE'||data.source_url!==OFFICIAL_SOURCE)

@@ -15,14 +15,14 @@
 <section class="hero" aria-label="Nível do Rio Doce">
 <div class="hero-top"><span class="eyebrow">GOVERNADOR VALADARES · MG</span><span id="status-pill" class="pill">Verificando dados</span></div>
 <h2>Como está o Rio Doce?</h2>
-<div class="level" id="current-level" aria-live="polite">—</div>
+<div class="level unavailable" id="current-level" aria-live="polite">Nível indisponível</div>
 <p class="level-caption" id="current-message">Consultando a última medição validada.</p>
 <div class="divider"></div>
-<div class="details"><div><span>Última medição</span><strong id="measured-at">Não disponível</strong></div><div><span>Fonte</span><strong id="source-name">SGB / ANA</strong></div></div>
+<div class="details"><div><span>Última medição</span><strong id="measured-at">Não disponível</strong></div><div><span>Fonte</span><strong id="source-name">SGB/SACE</strong></div><div><span>Última consulta SACE</span><strong id="last-query-status">Não disponível</strong></div></div>
 </section>
 <div class="refresh-line"><span id="refresh-message">Atualização do painel a cada 15 minutos.</span><button id="refresh" type="button">Atualizar agora</button></div>
 <section class="subscribe" aria-labelledby="subscribe-title">
-<div class="mail-icon" aria-hidden="true">✉</div><div class="subscribe-copy"><span class="small-label">BOLETIM POR E-MAIL</span><h2 id="subscribe-title">Acompanhe de onde estiver.</h2><p>Receba um boletim a cada 15 minutos, quando houver uma leitura atual validada. Confirme seu endereço antes de receber mensagens.</p></div>
+<div class="mail-icon" aria-hidden="true">✉</div><div class="subscribe-copy"><span class="small-label">BOLETIM POR E-MAIL</span><h2 id="subscribe-title">Acompanhe de onde estiver.</h2><p>Serviço de boletins em preparação. Inscrições e envios ainda não estão ativados no ensaio.</p></div>
 <form id="subscribe-form"><label for="email">Seu e-mail</label><div class="form-row"><input id="email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="254" placeholder="voce@exemplo.com" required><button id="subscribe-button" type="submit">Quero receber</button></div><p class="form-help">Gratuito enquanto houver capacidade de envio. Você pode cancelar a qualquer momento.</p><p class="result" id="form-result" role="status" aria-live="polite"></p></form>
 </section>
 <section id="token-panel" class="token-panel" hidden aria-labelledby="token-title"><h2 id="token-title">Confirme sua escolha</h2><p id="token-info">Confirmação de assinatura.</p><button type="button" id="token-action">Confirmar</button><p id="token-result" role="status"></p></section>

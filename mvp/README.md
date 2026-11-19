@@ -6,7 +6,7 @@ A página de estações está em /estacoes.html. Ela apresenta sete estações a
 
 API: /api/snapshot (GV), /api/stations (oito estações), /api/subscribe (cadastro), /api/confirm (double opt-in), /api/unsubscribe (cancelamento).
 
-Fonte pública identificada: https://sace.sgb.gov.br/doce/api/geojson/point (identificação das estações); esta API NÃO publica a cota numérica, que requer fonte SGB/SACE específica. A ingestão oficial de níveis e datas em D1 ainda não foi implementada. Nunca preencher com números simulados em produção.
+Fonte pública: https://sace.sgb.gov.br/doce/api/geojson/point para identidade/fuso e serviço DWR oficial SACE para cotas. A integração MVP01-B foi implementada em branch de ensaio, com migração D1 e replay das oito evidências reais; não houve ativação de Worker, D1 remoto ou cron. Ver sace-integration.md. Nunca preencher tabelas operacionais com números simulados.
 
 O código está em worktree isolada. A configuração não autoriza promoção: workers_dev false, cron vazio, inscrições e envios desabilitados, D1 ID provisório. Antes de promover, configurar banco e domínio reais, credenciais privadas, serviço de e-mails com quotas, testes completos de coleta, consentimento, exclusão de dados e supervisão, além de aceite técnico. O recurso de e-mail a cada 15 minutos equivale a 96 mensagens por assinante por dia; o limite do protótipo é dois destinatários ativos.
 

@@ -1,6 +1,8 @@
 /* MVP01: API de leitura e opt-in. Produção bloqueada até homologação G1 e credenciais. */
 import { EMPTY_SNAPSHOT, validateOfficialSnapshot, visibleSnapshot } from './published-reading.mjs';
 import { stationPayload, STATIONS } from './stations.mjs';
+import {publicSaceStations,publicSaceSnapshot} from './sace-public.mjs';
+import {runSaceCycle} from './sace-cycle.mjs';
 const STATION = '56850000';
 const SLOT_MS = 15 * 60 * 1000;
 const MAX_ACTIVE = 2; // Brevo Free 300/dia: 2 * 96 = 192 boletins/dia.
@@ -39,6 +41,7 @@ async function decryptEmail(row,secret){
 function usable(data,clock=Date.now()) {return validateOfficialSnapshot(data,clock).valid;}
 export async function publicSnapshot(env,clock=Date.now()){
   if(!env?.DB)return EMPTY_SNAPSHOT;
+  try {const sace=await publicSaceSnapshot(env,clock);if(sace.configured)return sace.snapshot;} catch { /* D1 antigo, preserva fallback validado */ }
   try{
     const row=await env.DB.prepare('SELECT payload FROM public_snapshots WHERE id=1').first();
     if(!row)return EMPTY_SNAPSHOT;
@@ -161,6 +164,7 @@ export async function sendCycle(env,at=Date.now()){
 }
 export async function publicStations(env,now=Date.now()){
   if(!env?.DB)return stationPayload([],now);
+  try {const sace=await publicSaceStations(env,now);if(sace.configured)return sace.payload;} catch { /* sem migração nova, preserva API antiga */ }
   try{
     const rows=await env.DB.prepare('SELECT station_id,level_cm,observed_at,checked_at,source,source_url,evidence_sha256 FROM official_station_levels ORDER BY observed_at DESC LIMIT 120').all();
     return stationPayload(rows.results,now);
@@ -185,5 +189,10 @@ export default {
     if(url.pathname.startsWith('/api/'))return response({message:'Rota não encontrada.'},404);
     return env.ASSETS ? env.ASSETS.fetch(request) : response({message:'Site não configurado.'},404);
   },
-  async scheduled(event,env,ctx){ctx.waitUntil(sendCycle(env,event.scheduledTime))}
+  async scheduled(event,env,ctx){
+    ctx.waitUntil(Promise.all([
+      runSaceCycle(env,{clock:()=>event.scheduledTime}),
+      sendCycle(env,event.scheduledTime)
+    ]));
+  }
 };
