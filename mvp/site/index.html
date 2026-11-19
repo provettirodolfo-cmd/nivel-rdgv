@@ -1,68 +1,108 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Monitor comunitário do Rio Doce em Governador Valadares. Medições com horário e origem.">
-<title>Nível do Rio Doce | Governador Valadares</title>
-<link rel="stylesheet" href="./style.css">
-<script src="./app.js" defer></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Nível oficial do Rio Doce em Governador Valadares, referência SGB/CPRM e contexto das réguas SAAE/Defesa Civil.">
+  <meta name="theme-color" content="#0a2739">
+  <title>Nível Rio Doce GV | Monitoramento</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./app.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#principal">Pular ao conteúdo</a>
 <div class="shell">
-<header class="top"><div class="brand"><span class="brand-mark" aria-hidden="true">≋</span><div><span class="small-label">MONITOR COMUNITÁRIO</span><h1>Rio Doce <span>GV</span></h1></div></div><nav class="site-nav"><a class="official" href="./estacoes.html">Estações a montante ↗</a> <a class="official" href="https://sace.sgb.gov.br/doce/" target="_blank" rel="noopener noreferrer">Fonte oficial ↗</a></nav></header>
-<main id="principal">
-<section class="hero" aria-label="Nível do Rio Doce">
-<div class="hero-top"><span class="eyebrow">GOVERNADOR VALADARES · MG</span><span id="status-pill" class="pill">Verificando dados</span></div>
-<h2>Como está o Rio Doce?</h2>
-<div class="level unavailable" id="current-level" aria-live="polite">Nível indisponível</div>
-<p class="level-caption" id="current-message">Consultando a última medição validada.</p>
-<div class="divider"></div>
-<div class="details"><div><span>Última medição</span><strong id="measured-at">Não disponível</strong></div><div><span>Fonte</span><strong id="source-name">SGB/SACE</strong></div><div><span>Última consulta SACE</span><strong id="last-query-status">Não disponível</strong></div></div>
-</section>
-<section class="references" aria-labelledby="references-title">
- <div class="references-heading">
-  <h2 id="references-title">Duas réguas, referências diferentes</h2>
-  <p>A cota do SGB/CPRM não é igual à cota local usada pelo SAAE e pela Defesa Civil.</p>
- </div>
- <div class="reference-grid">
-  <div class="reference-item">
-   <span class="reference-label">SGB / CPRM · medição oficial</span>
-   <strong id="reference-cprm-level" aria-live="polite">Indisponível</strong>
-   <p>Estação Governador Valadares, ANA 56850000. Fonte: SGB/SACE.</p>
-  </div>
-  <div class="reference-item">
-   <span class="reference-label">SAAE / Defesa Civil · régua local</span>
-   <strong id="reference-saae-level" aria-live="polite">Sem estimativa</strong>
-   <p id="reference-saae-method">Não há medição direta do SAAE integrada.</p>
-  </div>
- </div>
- <details class="reference-details">
-  <summary>Onde ficam as réguas? Como é feita a comparação?</summary>
-  <p><strong>SGB/CPRM:</strong> o relatório SGB 2008/2009 descreve a estação fluviométrica de Governador Valadares, anteriormente junto à ponte do São Raimundo (BR-116), reinstalada em 2005 dentro da área da ETA do SAAE. Posição física atual não confirmada.</p>
-  <p><strong>SAAE/Defesa Civil:</strong> uma segunda régua local nas dependências do SAAE foi historicamente utilizada para leituras pela Defesa Civil. A Defesa Civil também divulga cotas SGB/CPRM: não é, por si, uma terceira medição.</p>
-  <p><strong>Conversão exploratória R01, NIVEL RDGV:</strong> CPRM − 1,44 m, diferença média aproximada de equivalências publicadas em janeiro de 2026. Aplicada somente a leituras CPRM entre 3,38 m e 3,65 m. Não é calibração oficial, previsão ou medição instrumental independente do SAAE. Fora dessa faixa, não extrapolamos.</p>
-  <p>Fontes: <a href="https://www.sgb.gov.br/sace/conteudo/doce_artigos/relatorioalerta2009v1.pdf" target="_blank" rel="noopener noreferrer">SGB, relatório 2008/2009, seção 5.7</a>; <a href="https://www.sounoticia.com.br/noticia/136150/geral/alagamentos-sao-registrados-em-governador-valadares-rio-doce-pode-atingir-cota-de-inundacao-24012026" target="_blank" rel="noopener noreferrer">equivalência divulgada em 24/01/2026</a>.</p>
- </details>
-</section>
-<section class="history" aria-labelledby="history-title">
- <h2 id="history-title">Histórico de medições em Governador Valadares</h2>
- <p>Somente cotas oficiais verificadas. O gráfico não prevê cheias e não preenche intervalos sem medição.</p>
- <div class="history-filters" role="group" aria-label="Período do histórico">
-  <button type="button" data-history-hours="24" aria-pressed="true">24 h</button>
-  <button type="button" data-history-hours="48" aria-pressed="false">48 h</button>
-  <button type="button" data-history-hours="168" aria-pressed="false">7 dias</button>
-  <button type="button" data-history-hours="720" aria-pressed="false">30 dias</button>
- </div>
- <p id="history-info" role="status">Carregando observações oficiais…</p>
- <div id="history-chart"></div>
- <details><summary>Ver últimas observações em tabela</summary>
- <table class="history-table"><thead><tr><th>Data e hora</th><th>Cota local</th></tr></thead>
- <tbody id="history-rows"></tbody></table></details>
-</section>
-<div class="refresh-line"><span id="refresh-message">Atualização do painel a cada 15 minutos.</span><button id="refresh" type="button">Atualizar agora</button></div>
-</main>
-<footer><p>Informação comunitária, não é alerta oficial. Em risco de inundação, siga as orientações da Defesa Civil e do SGB.</p><span>Estação ANA 56850000 · Rio Doce</span></footer>
+  <header class="top">
+    <a class="brand" href="./index.html" aria-label="Nível Rio Doce GV, início">
+      <span class="brand-mark" aria-hidden="true">≋</span>
+      <span class="brand-copy"><span class="small-label">NÍVEL RDGV</span><strong>Rio Doce <em>GV</em></strong></span>
+    </a>
+    <nav class="site-nav" aria-label="Navegação principal">
+      <a href="#referencias">Referências</a>
+      <a href="./estacoes.html">8 estações</a>
+      <a class="nav-source" href="https://sace.sgb.gov.br/doce/" target="_blank" rel="noopener noreferrer">Fonte oficial <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+  <main id="principal">
+    <section class="intro">
+      <div class="intro-text"><span class="kicker"><span class="dot" aria-hidden="true"></span> MONITORAMENTO DO RIO DOCE</span>
+        <h1>O rio, com dados claros.</h1>
+        <p>Acompanhe a medição publicada pelo SGB/SACE em Governador Valadares e entenda por que as réguas da cidade usam referências diferentes.</p>
+      </div>
+      <span class="intro-location">GOVERNADOR VALADARES <span aria-hidden="true">•</span> MINAS GERAIS</span>
+    </section>
+    <section class="hero" aria-labelledby="nivel-title">
+      <div class="hero-main">
+        <div class="hero-top"><span class="eyebrow">ESTAÇÃO ANA 56850000 · SGB/CPRM</span><span id="status-pill" class="pill" role="status">Verificando dados</span></div>
+        <h2 id="nivel-title">Nível oficial do Rio Doce</h2>
+        <div class="level unavailable" id="current-level" aria-live="polite">Nível indisponível</div>
+        <span class="level-unit">COTA NA RÉGUA DA ESTAÇÃO</span>
+        <p class="level-caption" id="current-message">Consultando a última medição validada.</p>
+        <div class="details" aria-label="Origem e horários da leitura">
+          <div><span>Medição original</span><strong id="measured-at">Não disponível</strong></div>
+          <div><span>Origem</span><strong id="source-name">SGB/SACE</strong></div>
+          <div><span>Última consulta</span><strong id="last-query-status">Não disponível</strong></div>
+        </div>
+      </div>
+      <aside class="hero-aside" aria-label="Sobre o monitoramento">
+        <span class="aside-icon" aria-hidden="true">≈</span>
+        <span class="aside-label">LEITURA, NÃO PREVISÃO</span>
+        <h3>Uma medição publicada tem horário próprio.</h3>
+        <p>O painel consulta o serviço periodicamente, mas isso não significa que o SGB tenha publicado uma nova cota a cada 15 minutos.</p>
+        <div class="aside-rule"></div>
+        <p class="aside-small">Em situação de risco, siga os comunicados oficiais da Defesa Civil e do SGB.</p>
+      </aside>
+    </section>
+    <section class="references" id="referencias" aria-labelledby="references-title">
+      <div class="section-heading">
+        <div><span class="eyebrow">REFERENCIAIS DA CIDADE</span><h2 id="references-title">Duas réguas. Medidas diferentes.</h2></div>
+        <p>O valor da régua SGB/CPRM não pode ser apresentado como leitura direta do SAAE ou da Defesa Civil.</p>
+      </div>
+      <div class="reference-grid">
+        <article class="reference-item reference-primary">
+          <div class="reference-top"><span class="reference-label">01 / SGB · CPRM</span><span class="reference-tag">MEDIÇÃO DIRETA</span></div>
+          <strong id="reference-cprm-level" aria-live="polite">Indisponível</strong>
+          <p>Estação Governador Valadares, ANA 56850000. Cota local publicada pelo SGB/SACE.</p>
+          <span class="reference-bottom">Referência da estação SGB/CPRM</span>
+        </article>
+        <article class="reference-item reference-secondary">
+          <div class="reference-top"><span class="reference-label">02 / SAAE · DEFESA CIVIL</span><span class="reference-tag tag-neutral">REFERÊNCIA LOCAL</span></div>
+          <strong id="reference-saae-level" aria-live="polite">Sem estimativa</strong>
+          <p id="reference-saae-method">Não há medição direta do SAAE integrada.</p>
+          <span class="reference-bottom">Comparação sujeita a fonte e método</span>
+        </article>
+      </div>
+      <details class="reference-details">
+        <summary>Localização das réguas, fontes e método de comparação <span aria-hidden="true">+</span></summary>
+        <div class="reference-details-content">
+          <p><strong>SGB/CPRM:</strong> relatório histórico do SGB descreve a estação junto à Ponte do São Raimundo (BR-116), transferida em 2005 para a área da ETA do SAAE. A posição física atual não foi comprovada.</p>
+          <p><strong>SAAE/Defesa Civil:</strong> régua local historicamente usada nas dependências do SAAE para referências da Defesa Civil. A Defesa Civil também pode reproduzir a cota SGB/CPRM; isso não constitui uma terceira régua.</p>
+          <p><strong>Estimativa exploratória NIVEL RDGV (R01):</strong> CPRM − 1,44 m, somente para valores CPRM entre 3,38 m e 3,65 m, a partir de equivalências publicadas em janeiro de 2026. Não é medição direta, calibração oficial ou conversão válida fora dessa faixa.</p>
+          <p>Fontes: <a href="https://www.sgb.gov.br/sace/conteudo/doce_artigos/relatorioalerta2009v1.pdf" target="_blank" rel="noopener noreferrer">Relatório SGB 2008/2009</a> e <a href="https://www.sounoticia.com.br/noticia/136150/geral/alagamentos-sao-registrados-em-governador-valadares-rio-doce-pode-atingir-cota-de-inundacao-24012026" target="_blank" rel="noopener noreferrer">equivalência publicada em 24/01/2026</a>.</p>
+        </div>
+      </details>
+    </section>
+    <section class="stations-teaser" aria-label="Estações a montante">
+      <div><span class="eyebrow">BACIA DO RIO DOCE</span><h2>Da nascente até Governador Valadares.</h2><p>Oito estações, três ramais, medição e horário individual. Cada cota pertence à régua da própria estação.</p></div>
+      <a class="explore-link" href="./estacoes.html">Explorar estações <span aria-hidden="true">↗</span></a>
+    </section>
+    <!-- P1 já implementado em código, mas somente será exibido após P0 aprovado e publicado. -->
+    <section class="history" aria-labelledby="history-title" hidden>
+      <h2 id="history-title">Histórico de medições em Governador Valadares</h2>
+      <p>Somente cotas oficiais verificadas. A curva não prevê cheias e não interpola lacunas.</p>
+      <div class="history-filters" role="group" aria-label="Período do histórico">
+        <button type="button" data-history-hours="24" aria-pressed="true">24 h</button>
+        <button type="button" data-history-hours="48" aria-pressed="false">48 h</button>
+        <button type="button" data-history-hours="168" aria-pressed="false">7 dias</button>
+        <button type="button" data-history-hours="720" aria-pressed="false">30 dias</button>
+      </div>
+      <p id="history-info" role="status">Carregando observações oficiais…</p>
+      <div id="history-chart"></div>
+      <details><summary>Ver últimas observações em tabela</summary><table class="history-table"><thead><tr><th>Data e hora</th><th>Cota local</th></tr></thead><tbody id="history-rows"></tbody></table></details>
+    </section>
+    <div class="refresh-line"><span id="refresh-message">Consulta do painel a cada 15 minutos.</span><button id="refresh" type="button">Consultar novamente <span aria-hidden="true">↻</span></button></div>
+  </main>
+  <footer><p><strong>NÍVEL RDGV</strong> · Monitor comunitário. Não é alerta oficial e não substitui a Defesa Civil.</p><p>Dados: <a href="https://sace.sgb.gov.br/doce/" target="_blank" rel="noopener noreferrer">SGB/SACE</a> · Estação 56850000</p></footer>
 </div>
 </body>
 </html>

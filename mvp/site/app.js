@@ -52,7 +52,9 @@ async function refresh(){
   $('measured-at').textContent=fmt(reading.observed_at);
   $('source-name').textContent='SGB/SACE';
   const query=data.last_query;
-  $('last-query-status').textContent=query?.status?(query.status+(query.checked_at?' · '+fmt(query.checked_at):'')):'Não disponível';
+  const lastQueryLabels={published:'Publicação válida',unavailable:'Sem nova cota',source_error:'Falha na origem',invalid:'Consulta inválida'};
+  const queryLabel=query?.error_code==='CONFLICTING_REPUBLICATION'?'Republicação conflitante':(lastQueryLabels[query?.status]||'Estado desconhecido');
+  $('last-query-status').textContent=query?.status?(queryLabel+(query.checked_at?' · '+fmt(query.checked_at):'')):'Não disponível';
   $('status-pill').textContent=old?'Leitura antiga':'Leitura publicada';
   $('status-pill').classList.toggle('ok',!old);
   $('refresh-message').textContent='Consulta realizada em '+fmt(new Date().toISOString())+'. Próxima em 15 minutos.';
@@ -154,7 +156,8 @@ async function loadHistory(hours=24){
 for(const button of document.querySelectorAll('[data-history-hours]')){
  button.addEventListener('click',()=>loadHistory(Number(button.dataset.historyHours)));
 }
-loadHistory();
+// P1 permanece implementado, mas não consulta a API enquanto a seção estiver oculta em P0.
+if (!$('history-info')?.closest?.('[hidden]')) loadHistory();
 
 $('refresh').addEventListener('click',refresh);
 refresh();setInterval(refresh,FIFTEEN_MIN);
