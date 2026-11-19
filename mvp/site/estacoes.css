@@ -1,0 +1,15 @@
+.station-heading{margin-bottom:28px}.station-heading h2{margin:8px 0 12px;font-size:clamp(1.75rem,4.7vw,2.5rem)}.station-heading p{max-width:690px;line-height:1.6;color:var(--muted)}
+.metro-map{--track:#0b7b9a;background:#fff;border:1px solid var(--line);border-radius:22px;padding:32px 29px;box-shadow:0 16px 40px rgba(18,59,78,.05)}
+.line{--track:#0c7d96;position:relative;margin-bottom:28px}.line-piracicaba{--track:#ce8531}.line-santo{--track:#44936b}.line-gv{--track:#25405a;margin-bottom:0}
+.line h3{font-size:.82rem;text-transform:uppercase;letter-spacing:.06em;color:#344b59;margin:0 0 17px;display:flex;align-items:center;gap:8px}.line-indicator{height:11px;width:11px;border-radius:50%;background:var(--track);display:inline-block}
+.stops{display:flex;gap:12px;border-top:5px solid var(--track);padding-top:24px;position:relative;align-items:stretch}
+.stop{border:1px solid var(--line);border-radius:15px;background:#fbfdfe;position:relative;flex:1;min-width:0;padding:17px 13px 16px}
+.stop::before{content:"";position:absolute;top:-34px;left:20px;width:15px;height:15px;border-radius:50%;background:#fff;border:5px solid var(--track);box-sizing:border-box;box-shadow:0 0 0 4px white}
+.stop h4{font-size:1rem;line-height:1.24;margin:0 0 3px;min-height:2.4em}.stop .river{font-size:.76rem;color:var(--muted);min-height:2.1em}
+.stop .cota{font-variant-numeric:tabular-nums;font-weight:780;letter-spacing:-.05em;color:#0a5475;font-size:clamp(1.55rem,3.6vw,2.1rem);margin-top:10px}
+.stop .cota small{font-size:.52em;letter-spacing:0;margin-left:5px}.stop .meter{display:flex;align-items:center;gap:6px;margin:9px 0 12px;color:#08647d;font-size:.83rem}
+.stop .meter .water{height:20px;width:35px;border:1px solid #abd9e8;border-radius:6px;background:linear-gradient(to bottom,#e6f3f9 0 46%,#8acddd 46% 100%);display:grid;place-items:center;color:#08647d;font-weight:700}
+.stop .record{border-top:1px solid var(--line);padding-top:11px;color:var(--muted);font-size:.73rem;line-height:1.5;min-height:2em}
+.stop .record strong{display:block;color:#28495a;font-weight:650}.stop .status{font-size:.69rem;color:#865312;margin-top:9px}.stop .status.live{color:#106546}.destination{border:2px solid #29546d;background:#f0f8fc}
+.join{font-size:.75rem;color:var(--muted);padding-left:3px;line-height:1.4;margin:12px 0 0}.note{color:var(--muted);font-size:.83rem;line-height:1.6;margin:5px 4px 18px}
+@media(max-width:700px){.metro-map{padding:23px 18px}.stops{flex-direction:column;border-top:0;border-left:5px solid var(--track);padding:0 0 0 20px;margin-left:9px}.stop::before{top:22px;left:-34px}.stop h4,.stop .river{min-height:auto}.stop .record{min-height:auto}.stop .cota{font-size:2rem}.line{margin-bottom:26px}}
