@@ -26,6 +26,68 @@ async function d1(){
   catch(e){db.exec('ROLLBACK');throw e}
  }};
 }
+function seedLegacy(DB){
+ const checkedAt=new Date().toISOString();
+ const observedAt=new Date(Date.now()-60000).toISOString();
+ const digest='a'.repeat(64);
+ DB.db.prepare('INSERT INTO official_station_levels (station_id,level_cm,observed_at,checked_at,source,source_url,evidence_sha256) VALUES (?,?,?,?,?,?,?)')
+  .run(150,199,observedAt,checkedAt,'SGB/SACE',SOURCE_URL,digest);
+ const payload={
+  schema:'nivel-rdgv.publication.v1',station_code:'56850000',source:'SGB/SACE',
+  source_url:SOURCE_URL,status:'published',checked_at:checkedAt,
+  reading:{level_cm:199,observed_at:observedAt,evidence_sha256:digest,publication_url:SOURCE_URL}
+ };
+ DB.db.prepare('INSERT INTO public_snapshots (id,payload,source_hash,captured_at) VALUES (1,?,?,?)')
+  .run(JSON.stringify(payload),digest,checkedAt);
+}
+function watchLegacyReads(DB,failures={}){
+ let reads=0;
+ const prepare=DB.prepare.bind(DB);
+ DB.prepare=sql=>{
+  if(sql.includes('sqlite_master')&&failures.schema)
+   throw Error(failures.schema);
+  if(sql.includes('sace_station_published')&&failures.published)
+   throw Error(failures.published);
+  if(sql.includes('official_station_levels')||sql.includes('public_snapshots'))reads++;
+  return prepare(sql);
+ };
+ return ()=>reads;
+}
+async function assertUnavailableEverywhere(DB,legacyReads){
+ const now=Date.now();
+ const stations=await publicStations({DB},now);
+ const snapshot=await publicSnapshot({DB},now);
+ assert.ok(stations.stations.every(s=>s.status==='unavailable'&&s.reading===null));
+ assert.equal(snapshot.reading,null);
+ assert.doesNotMatch(JSON.stringify({stations,snapshot}),/"level_cm":199/);
+ const stationsResponse=await worker.fetch(new Request('https://rdgv.test/api/stations'),{DB});
+ assert.equal(stationsResponse.status,200);
+ const stationsApi=await stationsResponse.json();
+ assert.ok(stationsApi.stations.every(s=>s.status==='unavailable'&&s.reading===null));
+ assert.doesNotMatch(JSON.stringify(stationsApi),/"level_cm":199/);
+ const snapshotResponse=await worker.fetch(new Request('https://rdgv.test/api/snapshot'),{DB});
+ assert.equal(snapshotResponse.status,200);
+ const snapshotApi=await snapshotResponse.json();
+ assert.equal(snapshotApi.reading,null);
+ assert.doesNotMatch(JSON.stringify(snapshotApi),/"level_cm":199/);
+ assert.equal(legacyReads(),0);
+}
+async function assertLegacyAvailableEverywhere(DB,legacyReads){
+ const now=Date.now();
+ const stations=await publicStations({DB},now);
+ assert.equal(stations.stations.find(s=>s.id===150).reading.level_cm,199);
+ const snapshot=await publicSnapshot({DB},now);
+ assert.equal(snapshot.reading.level_cm,199);
+ const stationsResponse=await worker.fetch(new Request('https://rdgv.test/api/stations'),{DB});
+ assert.equal(stationsResponse.status,200);
+ const stationsApi=await stationsResponse.json();
+ assert.equal(stationsApi.stations.find(s=>s.id===150).reading.level_cm,199);
+ const snapshotResponse=await worker.fetch(new Request('https://rdgv.test/api/snapshot'),{DB});
+ assert.equal(snapshotResponse.status,200);
+ const snapshotApi=await snapshotResponse.json();
+ assert.equal(snapshotApi.reading.level_cm,199);
+ assert.equal(legacyReads(),4);
+}
 const contractAt=(at,code)=>({schema:CONTRACT,source:'SGB/SACE',checked_at:at,
  stations:STATIONS.map(st=>({
   station_id:st.id,station_name:st.name,station_code:st.code_ana??null,
@@ -107,27 +169,46 @@ test('REV02 mapa bloqueia leitura quando estado da publicação contradiz cota',
  assert.doesNotMatch(texts,/257 cm/);
 });
 
-test('REV02 fallback legado continua disponível apenas sem migração SACE',async()=>{
- let reads=0;
- const DB={prepare(sql){
-  if(sql.includes('sace_station_published'))
-   throw Error('D1_ERROR: no such table: sace_station_published');
-  if(sql.includes('official_station_levels')){reads++;return {all:async()=>({results:[{
-   station_id:150,observed_at:'2026-11-19T11:00:00Z',
-   checked_at:'2026-11-19T12:00:00Z',level_cm:199,
-   source:'SGB/SACE',source_url:SOURCE_URL,evidence_sha256:'a'.repeat(64)
-  }]})}};
-  if(sql.includes('public_snapshots')){reads++;return {first:async()=>({payload:JSON.stringify({
-   schema:'nivel-rdgv.publication.v1',station_code:'56850000',source:'SGB/SACE',
-   source_url:SOURCE_URL,status:'published',checked_at:'2026-11-19T12:00:00Z',
-   reading:{level_cm:199,observed_at:'2026-11-19T11:00:00Z',
-    evidence_sha256:'a'.repeat(64),publication_url:SOURCE_URL}
-  })})}};
-  throw Error('Unexpected SQL '+sql);
- }};
- const stations=await publicStations({DB},NOW);
- const snapshot=await publicSnapshot({DB},NOW);
- assert.equal(stations.stations.find(s=>s.id===150).reading.level_cm,199);
- assert.equal(snapshot.reading.level_cm,199);
- assert.equal(reads,2);
+test('REV03-D fallback legado positivo quando ambas as tabelas SACE estão ausentes',async()=>{
+ const DB=await d1();
+ DB.db.exec('DROP TABLE sace_station_published; DROP TABLE sace_station_checks;');
+ seedLegacy(DB);
+ const legacyReads=watchLegacyReads(DB);
+ await assertLegacyAvailableEverywhere(DB,legacyReads);
+});
+
+test('REV03-A tabela publicada presente e checks ausente bloqueiam fallback em funções e APIs',async()=>{
+ const DB=await d1();
+ DB.db.exec('DROP TABLE sace_station_checks;');
+ seedLegacy(DB);
+ const legacyReads=watchLegacyReads(DB);
+ await assertUnavailableEverywhere(DB,legacyReads);
+});
+
+test('REV03-B tabela publicada ausente e checks presente bloqueiam fallback em funções e APIs',async()=>{
+ const DB=await d1();
+ DB.db.exec('DROP TABLE sace_station_published;');
+ seedLegacy(DB);
+ const legacyReads=watchLegacyReads(DB);
+ await assertUnavailableEverywhere(DB,legacyReads);
+});
+
+test('REV03-C erros de leitura, marcador legado e timeout na verificação bloqueiam fallback',async()=>{
+ const readFailure=await d1();
+ seedLegacy(readFailure);
+ const readCount=watchLegacyReads(readFailure,{published:'D1_IO_TIMEOUT'});
+ await assertUnavailableEverywhere(readFailure,readCount);
+
+ const schemaFailure=await d1();
+ seedLegacy(schemaFailure);
+ const schemaCount=watchLegacyReads(schemaFailure,{
+  published:'D1_ERROR: no such table: sace_station_published',
+  schema:'D1_IO_TIMEOUT'
+ });
+ await assertUnavailableEverywhere(schemaFailure,schemaCount);
+
+ const legacyMarker=await d1();
+ seedLegacy(legacyMarker);
+ const markerCount=watchLegacyReads(legacyMarker,{published:'LEGACY_READING_TABLE'});
+ await assertUnavailableEverywhere(legacyMarker,markerCount);
 });

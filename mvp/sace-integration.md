@@ -55,7 +55,17 @@ Correções em branch `feat/mvp01-b-sace-d1-api-metro`, sem alterar P-A01:
 
 Teste focal adicional positivo comprova a compatibilidade do fallback na ausência da migração. Total após inclusão: **42/42 testes** quando executados com as evidências originais.
 
-**Limites inalterados:** D1 remoto não testado, Worker não publicado, `crons=[]`, `COLLECTION_ENABLED=false`, `SUBSCRIPTIONS_ENABLED=false`, `DELIVERY_ENABLED=false`. Não houve nova consulta ao SGB/SACE nem manipulação do contrato P-A01. A próxima etapa é avaliação independente do delta REV02 em ensaio, mantendo o HOLD.
+**Limites inalterados:** D1 remoto não testado, Worker não publicado, `crons=[]`, `COLLECTION_ENABLED=false`, `SUBSCRIPTIONS_ENABLED=false`, `DELIVERY_ENABLED=false`. Não houve nova consulta ao SGB/SACE nem manipulação do contrato P-A01.
+
+## REV03 | Fallback parcial fail-closed (19/11/2026)
+
+A REV03 restringe o fallback legado: ele é permitido somente quando a consulta ao catálogo `sqlite_master` confirma que **nenhum** dos objetos `sace_station_published` e `sace_station_checks` existe. A presença de apenas um deles caracteriza esquema parcial/inconsistente e mantém as APIs indisponíveis. Erros genéricos/timeout na leitura e qualquer falha na verificação do catálogo também bloqueiam o fallback. O sentinela de leitura legada dentro da tabela nova não autoriza migração reversa.
+
+As contraprovas REV03 exercitam as funções `publicStations`/`publicSnapshot` e as rotas `/api/stations`/`/api/snapshot` com fixture legada de 199 cm: publicação presente + checks ausente; publicação ausente + checks presente; erro genérico de leitura; timeout na consulta ao catálogo. Nos três estados impeditivos foram observadas zero consultas legadas e nenhuma exposição de 199 cm. A prova positiva mantém o fallback quando ambas as tabelas SACE estão ausentes.
+
+**Verificação REV03:** suite focal `sace-receipt-rev02.test.mjs` **8/8 PASS**; quatro suites `stations.test.mjs`, `sace-official-collector.test.mjs`, `sace-integration.test.mjs` e `sace-receipt-rev02.test.mjs` **45/45 PASS**, 0 FAIL, 0 SKIP. `verify-sace-evidence.mjs` executado offline sobre a pasta original P-A01: oito identidades, hashes e **8/8 replays DWR reais PASS**. Nenhuma nova coleta ao SGB/SACE.
+
+A pasta original de evidências P-A01 permaneceu somente leitura. Produção, D1 remoto, Worker, cron, inscrições, boletins e e-mails continuam em HOLD.
 
 ## Critério de aceite desta REV01
 
