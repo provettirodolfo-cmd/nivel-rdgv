@@ -21,9 +21,17 @@ for(const station of STATIONS){
   if(sha!==r.evidence_sha256)throw Error('HASH_MISMATCH '+station.id);
  }else if(r.evidence_sha256)throw Error('ORPHAN_HASH '+station.id);
  if(r.status==='published'){
+  const evidence=await readFile(r.evidence_ref,'utf8');
+  const feature=geo.features.find(f=>f.properties.id===station.id && f.id==='pm-'+station.id);
+  if(!feature)throw Error('REPLAY_STATION_MISSING '+station.id);
+  const replay=decideReading(parseReport(parseDwrHtml(evidence)),feature.properties.fusoHorario,r.checked_at);
+  if(replay.status!=='published'||replay.level_cm!==r.level_cm||replay.observed_at!==r.observed_at)
+    throw Error('REPLAY_MISMATCH '+station.id);
+  replayed++;
   if(!Number.isFinite(r.level_cm)||r.level_cm<0 ||
    !/([+-]\d{2}:\d{2}|Z)$/.test(r.observed_at)||!r.observed_at_raw)
    throw Error('PUBLISHED_INVALID '+station.id);
  }else if(r.level_cm!==null||r.observed_at!==null)throw Error('UNVERIFIED_NUMERIC '+station.id);
 }
+if(replayed !== pkg.stations.filter(s=>s.status==='published').length)throw Error('REPLAY_COUNT_MISMATCH');
 console.log('PASS: eight station identities, statuses, published clocks, evidence hashes and '+replayed+' real raw DWR replays');
