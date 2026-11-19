@@ -1,7 +1,7 @@
 (() => {
 'use strict';
 const $=id=>document.getElementById(id);
-const FIFTEEN_MIN=15*60*1000;
+const ONE_MINUTE=60*1000;
 const fmt=v=>new Intl.DateTimeFormat('pt-BR',{timeZone:'America/Sao_Paulo',dateStyle:'short',timeStyle:'short'}).format(new Date(v));
 function validReading(data){
  const r=data?.reading,now=Date.now();
@@ -57,7 +57,7 @@ async function refresh(){
   $('last-query-status').textContent=query?.status?(queryLabel+(query.checked_at?' · '+fmt(query.checked_at):'')):'Não disponível';
   $('status-pill').textContent=old?'Leitura antiga':'Leitura publicada';
   $('status-pill').classList.toggle('ok',!old);
-  $('refresh-message').textContent='Consulta realizada em '+fmt(new Date().toISOString())+'. Próxima em 15 minutos.';
+  $('refresh-message').textContent='Consulta realizada em '+fmt(new Date().toISOString())+'. Próxima verificação em 1 minuto.';
  }catch{
   updateReferenceLevels(null);
   $('current-level').textContent='Nível indisponível';
@@ -68,7 +68,7 @@ async function refresh(){
   $('last-query-status').textContent='Não disponível';
   $('status-pill').textContent='Sem dado publicado';
   $('status-pill').classList.remove('ok');
-  $('refresh-message').textContent='Nova tentativa de consulta em 15 minutos.';
+  $('refresh-message').textContent='Nova tentativa de consulta em 1 minuto.';
  }
 }
 
@@ -160,5 +160,5 @@ for(const button of document.querySelectorAll('[data-history-hours]')){
 if (!$('history-info')?.closest?.('[hidden]')) loadHistory();
 
 $('refresh').addEventListener('click',refresh);
-refresh();setInterval(refresh,FIFTEEN_MIN);
+refresh();setInterval(refresh,ONE_MINUTE);
 })();
