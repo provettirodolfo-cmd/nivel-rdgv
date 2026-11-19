@@ -3,10 +3,12 @@ import {readFile} from 'node:fs/promises';
 import {join} from 'node:path';
 import {createHash} from 'node:crypto';
 import {STATIONS} from './stations.mjs';
-import {CONTRACT} from './sace-official-collector.mjs';
+import {CONTRACT,parseDwrHtml,parseReport,decideReading} from './sace-official-collector.mjs';
 const dir=process.argv[2];
 if(!dir){console.error('Uso: node mvp/verify-sace-evidence.mjs <diretorio-evidencias>');process.exit(2);}
 const pkg=JSON.parse(await readFile(join(dir,'official-readings.v1.json'),'utf8'));
+const geo=JSON.parse(await readFile(join(dir,'sace-geojson-point.json'),'utf8'));
+let replayed=0;
 if(pkg.schema!==CONTRACT || pkg.source!=='SGB/SACE' || pkg.stations.length!==8)throw Error('CONTRACT_INVALID');
 if(new Set(pkg.stations.map(s=>s.station_id)).size!==8)throw Error('DUPLICATE_ID');
 for(const station of STATIONS){
@@ -24,4 +26,4 @@ for(const station of STATIONS){
    throw Error('PUBLISHED_INVALID '+station.id);
  }else if(r.level_cm!==null||r.observed_at!==null)throw Error('UNVERIFIED_NUMERIC '+station.id);
 }
-console.log('PASS: eight station identities, statuses, published clocks and evidence hashes');
+console.log('PASS: eight station identities, statuses, published clocks, evidence hashes and '+replayed+' real raw DWR replays');
