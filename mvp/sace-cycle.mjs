@@ -3,7 +3,7 @@
 import {STATIONS} from './stations.mjs';
 import {CONTRACT,SOURCE_URL,GEOJSON_URL,REPORT_URL,parseDwrHtml,parseReport,decideReading} from './sace-core.mjs';
 import {evidenceDigest,ingestOfficialReadings} from './sace-ingest.mjs';
-export const SLOT_MS=15*60*1000;
+export const SLOT_MS=5*60*1000;
 export const slotAt=time=>new Date(Math.floor(time/SLOT_MS)*SLOT_MS).toISOString();
 const delay=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 export function dwrBody(id){
@@ -81,7 +81,7 @@ export async function collectBackendCycle({fetchImpl=fetch,clock=Date.now,timeou
 /** Não é HTTP endpoint. Só pode ser chamado pelo agendamento (desligado) ou pelo teste local. */
 export async function runSaceCycle(env,{clock=Date.now,slotTime=null,fetchImpl=fetch,pauseMs=350}={}){
  if(env?.COLLECTION_ENABLED!=='true'||!env?.DB)return {status:'HOLD',requests:0};
- // Slot é a janela agendada, relógio real atesta quando a consulta aconteceu.
+ // Slot de cinco minutos, independente do navegador. O relógio real atesta o horário efetivo.
  const slot=slotAt(slotTime??clock());
  const reserve=await env.DB.prepare("INSERT OR IGNORE INTO sace_cycle_runs(cycle_slot,started_at,status) VALUES(?,?,'STARTED')")
   .bind(slot,clockISO(clock)).run();
