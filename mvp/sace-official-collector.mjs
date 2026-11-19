@@ -9,7 +9,7 @@ export const CONTRACT = 'nivel-rdgv.official-readings.v1';
 export const SOURCE_URL = 'https://sace.sgb.gov.br/doce/';
 export const GEOJSON_URL = SOURCE_URL + 'api/geojson/point';
 export const REPORT_URL = SOURCE_URL + 'dwr/call/plaincall/RelatorioService.gerarRelatorioVerDados.dwr';
-export const COLLECTOR_VERSION = '1.0.0';
+export const COLLECTOR_VERSION = '1.0.1';
 
 const digest = bytes => createHash('sha256').update(bytes).digest('hex');
 const pause = ms => new Promise(resolve => setTimeout(resolve, ms));
@@ -25,7 +25,7 @@ export function parseDwrHtml(raw) {
   const decoded = m[1].replace(/\\'/g, "'");
   let html;
   try { html = JSON.parse(decoded); } catch { throw new Error('DWR_CALLBACK_ENCODING'); }
-  if (!html.includes('tableRelatorio')) throw new Error('DWR_REPORT_TABLE_MISSING');
+  if (!html.includes('tableRelatorio') || !/<\/table>/i.test(html)) throw new Error('DWR_REPORT_TABLE_INCOMPLETE');
   return html;
 }
 export function parseReport(html) {
@@ -37,22 +37,25 @@ export function parseReport(html) {
   const columns = rows[header].map((v, i) => /\bcota\s*\(cm\)/i.test(v) ? i : -1).filter(i => i >= 0);
   if (columns.length === 0) throw new Error('COTA_CM_COLUMN_MISSING');
   const readings = [];
-  let badTimes = 0;
+  let badTimes = 0, partialRows = 0;
   for (const cells of rows.slice(header + 1)) {
     const date = (cells[0] || '').trim(), hour = (cells[1] || '').trim();
     if (!/^\d{2}\/\d{2}\/\d{4}$/.test(date) || !/^\d{2}:\d{2}$/.test(hour)) continue;
     const instant = parseLocalClock(date, hour);
     if (!instant) { badTimes++; continue; }
+    let validCotasInRow = 0;
     for (const col of columns) {
       const rawLevel = (cells[col] || '').replace(/\s/g, '');
       if (!/^(?:\d+)(?:[,.]\d+)?$/.test(rawLevel)) continue;
       const level = Number(rawLevel.replace(',', '.'));
       if (!Number.isFinite(level) || level < 0) continue;
+      validCotasInRow++;
       readings.push({level_cm:level, observed_at_raw:date + ' ' + hour,
         observed_at_local:instant, sensor:rows[header][col]});
     }
+    if (validCotasInRow === 0) partialRows++;
   }
-  return {readings, badTimes, columns:columns.map(i => rows[header][i])};
+  return {readings, badTimes, partialRows, columns:columns.map(i => rows[header][i])};
 }
 function parseLocalClock(date, hour) {
   const [d, m, y] = date.split('/').map(Number), [h, min] = hour.split(':').map(Number);
@@ -63,7 +66,11 @@ function parseLocalClock(date, hour) {
   return [y, String(m).padStart(2, '0'), String(d).padStart(2, '0')].join('-') +
     'T' + hour + ':00';
 }
+export function reportHttpAcceptable(status) { return status === 200; }
 export function decideReading(parsed, stationTimezone, checkedAt) {
+  if (parsed.badTimes && parsed.readings.length)
+    return {status:'invalid',error_code:'INVALID_MEASUREMENT_CLOCK',
+      error_detail:'Há uma data inválida na mesma tabela; última medição não é certificável.'};
   if (!parsed.readings.length) {
     return {status:parsed.badTimes ? 'invalid' : 'unavailable',
       error_code:parsed.badTimes ? 'INVALID_MEASUREMENT_CLOCK' : 'NO_NUMERIC_COTA',
@@ -83,6 +90,7 @@ export function decideReading(parsed, stationTimezone, checkedAt) {
     return {status:'invalid',error_code:'INVALID_MEASUREMENT_CLOCK',
       error_detail:'Relógio de medição impossível ou posterior à consulta.'};
   return {status:'published',level_cm:latest.level_cm, observed_at:at,
+    ...(parsed.partialRows ? {warnings:['PARTIAL_ROWS_WITHOUT_COTA']} : {}),
     observed_at_raw:latest.observed_at_raw,source_sensor:latest.sensor,
     time_basis:'SACE GeoJSON fusoHorario=GMT-3'};
 }
@@ -131,7 +139,7 @@ export async function collectOnce(dir,{pauseMs=500}={}) {
     const fetchResult = await fetchBytes(GEOJSON_URL,{method:'GET'});
     geoEvidence = await saveEvidence(dir,'sace-geojson-point.json',fetchResult,
       {url:GEOJSON_URL,method:'GET'});
-    if (!fetchResult.response.ok) throw new Error('GEOJSON_HTTP_'+fetchResult.response.status);
+    if (fetchResult.response.status !== 200) throw new Error('GEOJSON_HTTP_'+fetchResult.response.status);
     catalog=JSON.parse(fetchResult.bytes.toString('utf8'));
     if (!Array.isArray(catalog.features)) throw new Error('GEOJSON_INVALID_FEATURES');
   } catch(e) { catalogError=String(e.message||e); }
@@ -159,7 +167,7 @@ export async function collectOnce(dir,{pauseMs=500}={}) {
         {url:REPORT_URL,method:'POST',body});
       Object.assign(record,{evidence_sha256:evidence.sha256,evidence_ref:evidence.path,
         checked_at:result.ended_at});
-      if (!result.response.ok) {
+      if (!reportHttpAcceptable(result.response.status)) {
         Object.assign(record,{status:'source_error',error_code:'HTTP_'+result.response.status,
           error_detail:'HTTP não-200 no relatório SACE.'});
       } else {
