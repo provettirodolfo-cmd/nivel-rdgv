@@ -1,0 +1,148 @@
+{
+  "source": "P-B02 snapshot.v1.json commit e3fd8cef; synthetic tests ONLY in browser override",
+  "tested_at": "2026-11-19T03:01:33.237Z",
+  "browser": "Edge headless / Puppeteer API",
+  "result_count": 35,
+  "results": [
+    {
+      "label": "snapshot B02 offline gera estado HOLD",
+      "status": "PASS"
+    },
+    {
+      "label": "current vazio",
+      "status": "PASS"
+    },
+    {
+      "label": "histórico de referência vazio",
+      "status": "PASS"
+    },
+    {
+      "label": "previsão não disponível",
+      "status": "PASS"
+    },
+    {
+      "label": "sem SVG artificial",
+      "status": "PASS"
+    },
+    {
+      "label": "tabela vazia é legível",
+      "status": "PASS"
+    },
+    {
+      "label": "todas equivalências A CALIBRAR",
+      "status": "PASS"
+    },
+    {
+      "label": "geração é hora de snapshot, não sensor",
+      "status": "PASS"
+    },
+    {
+      "label": "aviso demonstração visível",
+      "status": "PASS"
+    },
+    {
+      "label": "nenhuma consulta de visitante a ANA/SACE",
+      "status": "PASS"
+    },
+    {
+      "label": "link pular para conteúdo recebe foco",
+      "status": "PASS"
+    },
+    {
+      "label": "mobile 390 sem scroll horizontal",
+      "status": "PASS"
+    },
+    {
+      "label": "seletor acessível 24h/48h/7d/30d",
+      "status": "PASS"
+    },
+    {
+      "label": "seleção inicial única",
+      "status": "PASS"
+    },
+    {
+      "label": "avisos aria-live presentes",
+      "status": "PASS"
+    },
+    {
+      "label": "mobile 320 sem scroll horizontal",
+      "status": "PASS"
+    },
+    {
+      "label": "árvore de acessibilidade expõe conteúdo principal",
+      "status": "PASS"
+    },
+    {
+      "label": "árvore de acessibilidade expõe tabela",
+      "status": "PASS"
+    },
+    {
+      "label": "árvore de acessibilidade expõe controles de período",
+      "status": "PASS"
+    },
+    {
+      "label": "snapshot ausente HTTP404: indisponível",
+      "status": "PASS"
+    },
+    {
+      "label": "erro 404 nunca mantém valor",
+      "status": "PASS"
+    },
+    {
+      "label": "JSON incompleto: indisponível",
+      "status": "PASS"
+    },
+    {
+      "label": "JSON inválido não desenha curva",
+      "status": "PASS"
+    },
+    {
+      "label": "schema v2 bloqueado",
+      "status": "PASS"
+    },
+    {
+      "label": "HTTP503 bloqueado",
+      "status": "PASS"
+    },
+    {
+      "label": "atraso global não publica nível atual",
+      "status": "PASS"
+    },
+    {
+      "label": "HOLD explícito com histórico vazio",
+      "status": "PASS"
+    },
+    {
+      "label": "um único ponto não cria curva",
+      "status": "PASS"
+    },
+    {
+      "label": "um ponto aparece na tabela acessível",
+      "status": "PASS"
+    },
+    {
+      "label": "duas leituras sintéticas válidas geram SVG",
+      "status": "PASS"
+    },
+    {
+      "label": "duas leituras sintéticas geram duas linhas na tabela",
+      "status": "PASS"
+    },
+    {
+      "label": "seletor 48h responde ao clique",
+      "status": "PASS"
+    },
+    {
+      "label": "seletor 7d responde ao clique",
+      "status": "PASS"
+    },
+    {
+      "label": "seletor 30d responde ao clique",
+      "status": "PASS"
+    },
+    {
+      "label": "seletor 24h responde ao clique",
+      "status": "PASS"
+    }
+  ]
+}

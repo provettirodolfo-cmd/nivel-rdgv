@@ -1,0 +1,65 @@
+{
+  "method": "Edge CDP Accessibility.getFullAXTree, não equivale a NVDA/VoiceOver real",
+  "controls": [
+    {
+      "role": "main",
+      "name": ""
+    },
+    {
+      "role": "heading",
+      "name": "Monitor Rio DoceGV"
+    },
+    {
+      "role": "heading",
+      "name": "O Rio Doce, com clareza."
+    },
+    {
+      "role": "status",
+      "name": ""
+    },
+    {
+      "role": "heading",
+      "name": "Histórico de níveis"
+    },
+    {
+      "role": "status",
+      "name": ""
+    },
+    {
+      "role": "table",
+      "name": "Medições verificadas no período selecionado (alternativa textual ao gráfico)"
+    },
+    {
+      "role": "heading",
+      "name": "Cotas de acompanhamento"
+    },
+    {
+      "role": "heading",
+      "name": "O que acontece antes de GV"
+    },
+    {
+      "role": "heading",
+      "name": "O que chega antes importa"
+    },
+    {
+      "role": "button",
+      "name": "24 h"
+    },
+    {
+      "role": "button",
+      "name": "48 h"
+    },
+    {
+      "role": "button",
+      "name": "7 dias"
+    },
+    {
+      "role": "button",
+      "name": "30 dias"
+    },
+    {
+      "role": "heading",
+      "name": "Equivalência de réguas"
+    }
+  ]
+}

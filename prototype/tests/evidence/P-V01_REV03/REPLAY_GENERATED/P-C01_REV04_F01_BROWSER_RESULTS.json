@@ -1,0 +1,96 @@
+{
+  "suite": "P-C01 REV04 F01 Edge",
+  "mode": "ENSAIO sintetico",
+  "tested_scenarios": 16,
+  "window_checks": 64,
+  "positive_control": true,
+  "requests_checked": 102,
+  "remote_requests": [],
+  "results": [
+    {
+      "case": "controle-positivo",
+      "windows": 1,
+      "status": "PASS"
+    },
+    {
+      "case": "health.publication_status BLOCKED",
+      "windows": 4,
+      "status": "PASS"
+    },
+    {
+      "case": "health.quality_status UNKNOWN",
+      "windows": 4,
+      "status": "PASS"
+    },
+    {
+      "case": "snapshot.publication_status REJECTED",
+      "windows": 4,
+      "status": "PASS"
+    },
+    {
+      "case": "source.publication_status DENIED",
+      "windows": 4,
+      "status": "PASS"
+    },
+    {
+      "case": "current.publication_status BLOCKED",
+      "windows": 4,
+      "status": "PASS"
+    },
+    {
+      "case": "history[1].publication_status BLOCKED",
+      "windows": 4,
+      "status": "PASS"
+    },
+    {
+      "case": "historical_reference.publication_status BLOCKED",
+      "windows": 4,
+      "status": "PASS"
+    },
+    {
+      "case": "forecast.publication_status DENIED",
+      "windows": 4,
+      "status": "PASS"
+    },
+    {
+      "case": "health.publication_status null",
+      "windows": 4,
+      "status": "PASS"
+    },
+    {
+      "case": "health.quality_status null",
+      "windows": 4,
+      "status": "PASS"
+    },
+    {
+      "case": "health.last_event unknown",
+      "windows": 4,
+      "status": "PASS"
+    },
+    {
+      "case": "health.last_success absent",
+      "windows": 4,
+      "status": "PASS"
+    },
+    {
+      "case": "health.last_success invalid",
+      "windows": 4,
+      "status": "PASS"
+    },
+    {
+      "case": "health.last_success future",
+      "windows": 4,
+      "status": "PASS"
+    },
+    {
+      "case": "current fetch > last_success",
+      "windows": 4,
+      "status": "PASS"
+    },
+    {
+      "case": "history fetch > last_success",
+      "windows": 4,
+      "status": "PASS"
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "suite": "P-C01 REV05 F01.2 Edge",
+  "mode": "ENSAIO LOCAL",
+  "scenarios": 14,
+  "window_checks": 57,
+  "requests_checked": 96,
+  "external_requests": [],
+  "results": [
+    {
+      "case": "fresh-positive-control",
+      "status": "PASS"
+    },
+    {
+      "case": "snapshot-expired-120m",
+      "windows": 4,
+      "status": "PASS"
+    },
+    {
+      "case": "snapshot-expired-61m",
+      "windows": 4,
+      "status": "PASS"
+    },
+    {
+      "case": "last-success-absent",
+      "windows": 4,
+      "status": "PASS"
+    },
+    {
+      "case": "last-success-null",
+      "windows": 4,
+      "status": "PASS"
+    },
+    {
+      "case": "last-success-invalid",
+      "windows": 4,
+      "status": "PASS"
+    },
+    {
+      "case": "last-success-after-generation",
+      "windows": 4,
+      "status": "PASS"
+    },
+    {
+      "case": "current-fetched-after-collection",
+      "windows": 4,
+      "status": "PASS"
+    },
+    {
+      "case": "history-fetched-after-collection",
+      "windows": 4,
+      "status": "PASS"
+    },
+    {
+      "case": "reference-fetched-after-collection",
+      "windows": 4,
+      "status": "PASS"
+    },
+    {
+      "case": "generated-future",
+      "windows": 4,
+      "status": "PASS"
+    },
+    {
+      "case": "current-clock-reversed",
+      "windows": 4,
+      "status": "PASS"
+    },
+    {
+      "case": "current-clock-invalid",
+      "windows": 4,
+      "status": "PASS"
+    },
+    {
+      "case": "quality-contradictory",
+      "windows": 4,
+      "status": "PASS"
+    },
+    {
+      "case": "authorization-blocked",
+      "windows": 4,
+      "status": "PASS"
+    },
+    {
+      "case": "open-tab-time-advance",
+      "windows": 1,
+      "status": "PASS"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+﻿P-V01 REV03 Edge/CDP; source=C:\Users\prove\source\repos\nivel-rdgv-P-V01-REV05; original_sha=5BE846A70131C5957807820ABBD7D10AB6872411CC93B856D86FEE7938809B88; staging=C:\Users\prove\AppData\Local\Temp\rdgv-pv01-rev03-108df3b570fb47368d4a151fe5ff6286
+browser-b02-hold.cjs EXIT=0; log=C:\Users\prove\source\repos\nivel-rdgv-P-V01-REV05\prototype\tests\evidence\P-V01_REV03\REPLAY_browser-b02-hold.cjs.log
+browser-smoke.cjs EXIT=0; log=C:\Users\prove\source\repos\nivel-rdgv-P-V01-REV05\prototype\tests\evidence\P-V01_REV03\REPLAY_browser-smoke.cjs.log
+browser-gates-adversarial.cjs EXIT=0; log=C:\Users\prove\source\repos\nivel-rdgv-P-V01-REV05\prototype\tests\evidence\P-V01_REV03\REPLAY_browser-gates-adversarial.cjs.log
+browser-f01-rev04.cjs EXIT=0; log=C:\Users\prove\source\repos\nivel-rdgv-P-V01-REV05\prototype\tests\evidence\P-V01_REV03\REPLAY_browser-f01-rev04.cjs.log
+browser-f01-rev05.cjs EXIT=0; log=C:\Users\prove\source\repos\nivel-rdgv-P-V01-REV05\prototype\tests\evidence\P-V01_REV03\REPLAY_browser-f01-rev05.cjs.log
+pv01-rev02-expired-browser.cjs EXIT=0; log=C:\Users\prove\source\repos\nivel-rdgv-P-V01-REV05\prototype\tests\evidence\P-V01_REV03\REPLAY_pv01-rev02-expired-browser.cjs.log
+REPLAY_RESULT=PASS; zero scripts com exit!=0

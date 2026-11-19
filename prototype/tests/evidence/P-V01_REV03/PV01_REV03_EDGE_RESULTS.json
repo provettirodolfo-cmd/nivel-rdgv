@@ -1,0 +1,65 @@
+{
+  "suite": "PV01_REV03_INDEPENDENT_EDGE",
+  "base": "980a0a51bc5f4be8ff0a028068f44d45edad9ed2",
+  "scenarios": [
+    {
+      "case": "positive_authorized",
+      "pass": true
+    },
+    {
+      "case": "expired_120_121",
+      "pass": true,
+      "windows": 4
+    },
+    {
+      "case": "last_success_missing",
+      "pass": true,
+      "windows": 4
+    },
+    {
+      "case": "last_success_after_generation",
+      "pass": true,
+      "windows": 4
+    },
+    {
+      "case": "current_observed_after_fetch",
+      "pass": true,
+      "windows": 4
+    },
+    {
+      "case": "forecast_BLOCKED",
+      "pass": true,
+      "windows": 4
+    },
+    {
+      "case": "source_UNKNOWN",
+      "pass": true,
+      "windows": 4
+    },
+    {
+      "case": "last_success_expired_snapshot_fresh",
+      "pass": true,
+      "windows": 4
+    },
+    {
+      "case": "read_after_last_success",
+      "pass": true,
+      "windows": 4
+    },
+    {
+      "case": "open_tab_timer",
+      "pass": true,
+      "no_network": true
+    },
+    {
+      "case": "open_tab_change",
+      "pass": true,
+      "windows": 4,
+      "no_network": true
+    }
+  ],
+  "requests": 66,
+  "external_requests": [],
+  "windows_negative": 37,
+  "decision": "PASS"
+}
