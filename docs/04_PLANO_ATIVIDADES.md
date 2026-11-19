@@ -16,6 +16,7 @@
 - Prévia privada via Google Drive (sem implantação HTTPS Cloudflare Access): https://drive.google.com/file/d/1Bofgh73_0Vzna2jROmjJcXy5m5dtoC8-/view. Arquivo HTML autocontido, snapshot oficial congelado; SHA-256 `188f535fd6c9ca1c959f4e9202a06177c23ab7555ddfd33144c8e28a6058b86d`.
 - Capturas reais: desktop https://drive.google.com/file/d/19SyUdTKvKVTD5_k_wrrHa2y0nuEokmBd/view e mobile https://drive.google.com/file/d/1qkj1_606q0o9kuXkt4KI0aKU7SiSDswR/view.
 - Verificação Playwright/Edge: 1440 × 900 e 390 × 844, sem overflow horizontal nem requisições externas no HTML offline. API histórica não acionada em P0. Node: 42 PASS, 0 FAIL, 9 SKIP.
+- Revisão focal P0 REV02 em 19/11/2026: conforme marcação de Rods, os valores SGB/CPRM e SAAE/Defesa Civil foram movidos lado a lado para a área principal escura, preservados também em layout mobile. Prévia offline separada: `NIVEL_RDGV_P0_PREVIA_OFFLINE_REV02.html`, SHA-256 `7494d5ec554746d81e00e5b03258ce5b72aa790033d2d5fdfc225cfb8e5ea127`; capturas `NIVEL_RDGV_P0_DESKTOP_REV02.png` e `NIVEL_RDGV_P0_MOBILE_REV02.png` no Drive `docs/P0_PREVIA_PRIVADA`. Playwright verificou ordenação horizontal em ambas as larguras, ausência de overflow e ausência de requisições externas.
 - **HOLD_ACEITE_VISUAL**. Falta inspeção de Rods em desktop e iPhone, confrontação final com os mockups gráficos originais e aceite expresso dos dois. Até lá: nenhum deploy do visual na URL pública, nem início da prioridade P1.
 
 ### Frentes resolvidas e fora da fila

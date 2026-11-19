@@ -34,10 +34,22 @@
     <section class="hero" aria-labelledby="nivel-title">
       <div class="hero-main">
         <div class="hero-top"><span class="eyebrow">ESTAÇÃO ANA 56850000 · SGB/CPRM</span><span id="status-pill" class="pill" role="status">Verificando dados</span></div>
-        <h2 id="nivel-title">Nível oficial do Rio Doce</h2>
-        <div class="level unavailable" id="current-level" aria-live="polite">Nível indisponível</div>
-        <span class="level-unit">COTA NA RÉGUA DA ESTAÇÃO</span>
+        <h2 id="nivel-title">Nível do Rio Doce em GV</h2>
+        <div class="hero-levels" aria-label="Comparação dos dois referenciais">
+          <div class="hero-gauge hero-gauge-cprm">
+            <span class="hero-gauge-label">SGB / CPRM</span>
+            <span class="hero-gauge-type">Medição oficial direta</span>
+            <div class="level unavailable" id="current-level" aria-live="polite">Nível indisponível</div>
+            <span id="reference-cprm-level" class="visually-hidden" aria-hidden="true">Indisponível</span>
+          </div>
+          <div class="hero-gauge hero-gauge-saae">
+            <span class="hero-gauge-label">SAAE / Defesa Civil</span>
+            <span class="hero-gauge-type">Régua local · sem leitura integrada</span>
+            <div class="level level-secondary" id="reference-saae-level" aria-live="polite">Sem estimativa</div>
+          </div>
+        </div>
         <p class="level-caption" id="current-message">Consultando a última medição validada.</p>
+        <p class="reference-hero-method" id="reference-saae-method">Não há medição direta do SAAE integrada.</p>
         <div class="details" aria-label="Origem e horários da leitura">
           <div><span>Medição original</span><strong id="measured-at">Não disponível</strong></div>
           <div><span>Origem</span><strong id="source-name">SGB/SACE</strong></div>
@@ -58,20 +70,7 @@
         <div><span class="eyebrow">REFERENCIAIS DA CIDADE</span><h2 id="references-title">Duas réguas. Medidas diferentes.</h2></div>
         <p>O valor da régua SGB/CPRM não pode ser apresentado como leitura direta do SAAE ou da Defesa Civil.</p>
       </div>
-      <div class="reference-grid">
-        <article class="reference-item reference-primary">
-          <div class="reference-top"><span class="reference-label">01 / SGB · CPRM</span><span class="reference-tag">MEDIÇÃO DIRETA</span></div>
-          <strong id="reference-cprm-level" aria-live="polite">Indisponível</strong>
-          <p>Estação Governador Valadares, ANA 56850000. Cota local publicada pelo SGB/SACE.</p>
-          <span class="reference-bottom">Referência da estação SGB/CPRM</span>
-        </article>
-        <article class="reference-item reference-secondary">
-          <div class="reference-top"><span class="reference-label">02 / SAAE · DEFESA CIVIL</span><span class="reference-tag tag-neutral">REFERÊNCIA LOCAL</span></div>
-          <strong id="reference-saae-level" aria-live="polite">Sem estimativa</strong>
-          <p id="reference-saae-method">Não há medição direta do SAAE integrada.</p>
-          <span class="reference-bottom">Comparação sujeita a fonte e método</span>
-        </article>
-      </div>
+
       <details class="reference-details">
         <summary>Localização das réguas, fontes e método de comparação <span aria-hidden="true">+</span></summary>
         <div class="reference-details-content">

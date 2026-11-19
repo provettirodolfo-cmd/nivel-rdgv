@@ -42,7 +42,7 @@ const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright');
        cprm:document.getElementById('reference-cprm-level').textContent,
        saae:document.getElementById('reference-saae-level').textContent,
        historyHidden:document.querySelector('.history').hidden,
-       hero:rect('current-level'),references:rect('referencias'),
+       hero:rect('current-level'),saaeBox:rect('reference-saae-level'),references:rect('referencias'),
        navLinks:document.querySelectorAll('.site-nav a').length};
    });
    assert.ok(state.scrollWidth<=width+1,mode+' scroll horizontal: '+JSON.stringify(state));
@@ -53,6 +53,8 @@ const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright');
    assert.equal(calls.length,0,'P0 não deve fazer consulta à rota histórica');
    if(offlineFile)assert.equal(externalCalls.length,0,'Prévia offline não pode fazer requisição externa: '+externalCalls);
    assert.ok(state.hero.left>=0&&state.hero.right<=width+1,mode+' valor da régua precisa caber');
+   assert.ok(state.hero.right<state.saaeBox.left,mode+' CPRM e SAAE devem aparecer lado a lado');
+   assert.ok(state.saaeBox.right<=width+1,mode+' régua SAAE deve caber na viewport');
    const dest=path.join(out,'p0-'+mode+'.png');
    await page.screenshot({path:dest,fullPage:true});
    console.log(JSON.stringify({mode,screenshot:dest,...state}));

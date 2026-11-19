@@ -156,3 +156,35 @@ footer a{color:#106d8b}
   .reference-item strong{font-size:2.1rem}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* P0 revisão visual: comparação CPRM/SAAE na área principal, lado a lado. */
+.visually-hidden{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.hero-levels{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:stretch;gap:0;margin-top:24px;border:1px solid #36586a;border-radius:14px;overflow:hidden}
+.hero-gauge{min-width:0;padding:18px 16px 22px;display:flex;flex-direction:column}
+.hero-gauge-cprm{background:#113b50}
+.hero-gauge-saae{background:#174757;border-left:1px solid #426575}
+.hero-gauge-label{font-size:.78rem;font-weight:820;letter-spacing:.055em;color:#fff}
+.hero-gauge-type{font-size:.65rem;line-height:1.4;color:#a7d1db;margin:7px 0 16px;min-height:2.8em}
+.hero .hero-gauge .level{font-size:clamp(2.35rem,4vw,4.25rem);letter-spacing:-.07em;line-height:1.1;margin:auto 0 0;overflow-wrap:anywhere}
+.hero .hero-gauge .level.unavailable,.hero .hero-gauge .level-secondary{font-size:clamp(1.2rem,2.1vw,1.9rem);letter-spacing:-.035em;line-height:1.2}
+.hero .hero-gauge-saae .level{color:#c7eee7}
+.hero .level-caption{margin:16px 0 5px}
+.reference-hero-method{font-size:.73rem;line-height:1.5;color:#a9d0d4;margin:0 0 20px}
+.references{padding-top:27px}
+.references .section-heading{margin-bottom:12px}
+.references .section-heading h2{font-size:clamp(1.3rem,2vw,1.7rem)}
+@media(max-width:720px){
+  .hero-levels{margin-top:20px}
+  .hero-gauge{padding:15px 11px 16px}
+  .hero-gauge-label{font-size:.69rem}
+  .hero-gauge-type{font-size:.58rem;min-height:3.2em}
+  .hero .hero-gauge .level{font-size:clamp(1.9rem,8vw,2.85rem)}
+  .hero .hero-gauge .level.unavailable,.hero .hero-gauge .level-secondary{font-size:clamp(1rem,4.4vw,1.35rem)}
+  .reference-hero-method{font-size:.7rem}
+}
+@media(max-width:370px){
+  .hero-gauge{padding:13px 8px}
+  .hero-gauge-label{font-size:.61rem}
+  .hero .hero-gauge .level{font-size:1.9rem}
+  .hero .hero-gauge .level.unavailable,.hero .hero-gauge .level-secondary{font-size:1rem}
+}
