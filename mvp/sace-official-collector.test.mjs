@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {parseDwrHtml, parseReport,decideReading,CONTRACT,REPORT_URL,GEOJSON_URL} from './sace-official-collector.mjs';
+import {parseDwrHtml, parseReport,decideReading,reportHttpAcceptable,CONTRACT,REPORT_URL,GEOJSON_URL} from './sace-official-collector.mjs';
 
 function wrap(html){return '//#DWR-REPLY\n' + 'dwr.engine.remote.handleCallback("0","0",'+JSON.stringify(html)+');';}
 function table(rows,header=['Data','Hora','GV Cota (cm) GOES']) {
@@ -64,4 +64,26 @@ test('discordância simultânea de sensores é inválida',()=>{
 });
 test('erro DWR não é tabela válida',()=>{
  assert.throws(()=>parseDwrHtml("dwr.engine.remote.handleBatchException('error')"),/DWR_EXCEPTION/);
+});
+
+test('HTTP 206 não é prova integral mesmo quando response.ok é true',()=>{
+ assert.equal(reportHttpAcceptable(200),true);
+ assert.equal(reportHttpAcceptable(206),false);
+ assert.equal(reportHttpAcceptable(429),false);
+});
+test('DWR sintaticamente válido mas com tabela truncada é rejeitado',()=>{
+ const html='<table id="tableRelatorio"><tr><td>Data</td><td>Hora</td><td>Cota (cm)</td></tr>';
+ assert.throws(()=>parseDwrHtml(wrap(html)),/DWR_REPORT_TABLE_INCOMPLETE/);
+});
+test('linha parcial não apaga cota anterior válida',()=>{
+ const rows=[['19/11/2026','08:00','-'],['19/11/2026','07:45','190']];
+ const d=decideReading(parseReport(table(rows)),'GMT-3',checked);
+ assert.equal(d.status,'published');
+ assert.equal(d.level_cm,190);
+ assert.deepEqual(d.warnings,['PARTIAL_ROWS_WITHOUT_COTA']);
+});
+test('data impossível concomitante impede promover cota anterior',()=>{
+ const rows=[['31/02/2026','08:00','210'],['18/11/2026','08:00','190']];
+ const d=decideReading(parseReport(table(rows)),'GMT-3',checked);
+ assert.equal(d.status,'invalid');
 });
