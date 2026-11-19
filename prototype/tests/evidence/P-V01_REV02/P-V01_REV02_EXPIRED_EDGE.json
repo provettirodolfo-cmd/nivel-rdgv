@@ -1,0 +1,57 @@
+{
+  "case": "expired_snapshot_forecast",
+  "now": "2026-11-19T02:01:47.299Z",
+  "generated_at": "2026-11-19T00:01:47.299Z",
+  "last_success": "2026-11-19T00:00:47.299Z",
+  "local_only": true,
+  "request_count": 13,
+  "others_blocked": true,
+  "forecast_blocked": false,
+  "positive_control": {
+    "current": "2,75 m",
+    "historical": "2,75 m",
+    "svg": true,
+    "table": "18/11/2026, 22:21275 cmFIXTURE TEMPORAL P-V01 REV02Verificada18/11/2026, 22:51275 cmFIXTURE TEMPORAL P-V01 REV02Verificada",
+    "threshold": false,
+    "forecast": "Experimental, não operacional"
+  },
+  "windows": [
+    {
+      "window": "24h",
+      "current": "—",
+      "historical": "—",
+      "svg": false,
+      "table": "Nenhuma medição verificada na janela escolhida.",
+      "threshold": false,
+      "forecast": "Experimental, não operacional"
+    },
+    {
+      "window": "48h",
+      "current": "—",
+      "historical": "—",
+      "svg": false,
+      "table": "Nenhuma medição verificada na janela escolhida.",
+      "threshold": false,
+      "forecast": "Experimental, não operacional"
+    },
+    {
+      "window": "7d",
+      "current": "—",
+      "historical": "—",
+      "svg": false,
+      "table": "Nenhuma medição verificada na janela escolhida.",
+      "threshold": false,
+      "forecast": "Experimental, não operacional"
+    },
+    {
+      "window": "30d",
+      "current": "—",
+      "historical": "—",
+      "svg": false,
+      "table": "Nenhuma medição verificada na janela escolhida.",
+      "threshold": false,
+      "forecast": "Experimental, não operacional"
+    }
+  ],
+  "decision": "FAIL"
+}

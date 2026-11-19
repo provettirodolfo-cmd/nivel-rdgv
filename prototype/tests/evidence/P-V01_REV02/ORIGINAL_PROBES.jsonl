@@ -1,0 +1,9 @@
+﻿{"name":"controle-positivo","gate":true,"current":true,"history":2,"reference":true,"threshold":false}
+{"name":"F01-health-publication_status-BLOCKED","gate":false,"current":false,"history":0,"reference":false,"threshold":false}
+{"name":"F01-health-quality_status-UNKNOWN","gate":false,"current":false,"history":0,"reference":false,"threshold":false}
+{"name":"F01-snapshot-publication_status-REJECTED","gate":false,"current":false,"history":0,"reference":false,"threshold":false}
+{"name":"F01-source-publication_status-DENIED","gate":false,"current":false,"history":0,"reference":false,"threshold":false}
+{"name":"F01-current-publication_status-BLOCKED","gate":false,"current":false,"history":0,"reference":false,"threshold":false}
+{"name":"F01-current-quality_status-UNKNOWN","gate":false,"current":false,"history":0,"reference":false,"threshold":false}
+{"name":"F01-historico-publication_status-BLOCKED","gate":false,"current":false,"history":0,"reference":false,"threshold":false}
+{"name":"F01-health-last_success-ausente","gate":false,"current":false,"history":0,"reference":false,"threshold":false}
