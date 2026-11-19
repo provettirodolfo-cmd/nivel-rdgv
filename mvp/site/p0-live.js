@@ -139,5 +139,13 @@ for(const b of document.querySelectorAll('[data-period]')){
 }
 $('refresh').addEventListener('click',refresh);
 clearHero();clearStations();refresh();
-if(!window.__P0_OFFLINE)setInterval(refresh,15*60*1000);
+// A tela consulta a API própria a cada minuto. Não consulta diretamente o SACE.
+if(!window.__P0_OFFLINE){
+  setInterval(refresh,60*1000);
+  document.addEventListener('visibilitychange',()=>{
+    if(document.visibilityState==='visible')refresh();
+  });
+  window.addEventListener('online',refresh);
+  window.addEventListener('focus',refresh);
+}
 })();
