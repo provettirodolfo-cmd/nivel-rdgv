@@ -1,0 +1,158 @@
+{
+  "source": "P-C01 REV03 Edge headless, fixtures em memoria exclusivamente",
+  "test_count": 15,
+  "requests_checked": 85,
+  "results": [
+    {
+      "label": "F01-health-stale",
+      "status": "PASS",
+      "surfaces": [
+        "current",
+        "reference",
+        "chart",
+        "table",
+        "thresholds"
+      ]
+    },
+    {
+      "label": "F01-PUBLICATION_HOLD-last-event",
+      "status": "PASS",
+      "surfaces": [
+        "current",
+        "reference",
+        "chart",
+        "table",
+        "thresholds"
+      ]
+    },
+    {
+      "label": "F01-quality-flags",
+      "status": "PASS",
+      "surfaces": [
+        "current",
+        "reference",
+        "chart",
+        "table",
+        "thresholds"
+      ]
+    },
+    {
+      "label": "F01-staging-presente",
+      "status": "PASS",
+      "surfaces": [
+        "current",
+        "reference",
+        "chart",
+        "table",
+        "thresholds"
+      ]
+    },
+    {
+      "label": "F01-unverified-staging",
+      "status": "PASS",
+      "surfaces": [
+        "current",
+        "reference",
+        "chart",
+        "table",
+        "thresholds"
+      ]
+    },
+    {
+      "label": "F01-publication-false",
+      "status": "PASS",
+      "surfaces": [
+        "current",
+        "reference",
+        "chart",
+        "table",
+        "thresholds"
+      ]
+    },
+    {
+      "label": "F01-stale-global",
+      "status": "PASS",
+      "surfaces": [
+        "current",
+        "reference",
+        "chart",
+        "table",
+        "thresholds"
+      ]
+    },
+    {
+      "label": "F01-source-unverified",
+      "status": "PASS",
+      "surfaces": [
+        "current",
+        "reference",
+        "chart",
+        "table",
+        "thresholds"
+      ]
+    },
+    {
+      "label": "F03-ref-station-divergente-em-HOLD",
+      "status": "PASS",
+      "surfaces": [
+        "current",
+        "reference",
+        "chart",
+        "table",
+        "thresholds"
+      ]
+    },
+    {
+      "label": "F03-ref-qualidade-insuficiente",
+      "status": "PASS",
+      "surfaces": [
+        "current",
+        "reference",
+        "chart",
+        "table",
+        "thresholds"
+      ]
+    },
+    {
+      "label": "F03-ref-null",
+      "status": "PASS",
+      "surfaces": [
+        "current",
+        "reference",
+        "chart",
+        "table",
+        "thresholds"
+      ]
+    },
+    {
+      "label": "F03-ref-fuso-ausente",
+      "status": "PASS",
+      "surfaces": [
+        "current",
+        "reference",
+        "chart",
+        "table",
+        "thresholds"
+      ]
+    },
+    {
+      "label": "F02-thresholds-with-declarative-proof-stay-HOLD",
+      "status": "PASS"
+    },
+    {
+      "label": "F02-thresholds-with-health-HOLD",
+      "status": "PASS",
+      "surfaces": [
+        "current",
+        "reference",
+        "chart",
+        "table",
+        "thresholds"
+      ]
+    },
+    {
+      "label": "no-ANA-SACE-visitor-requests",
+      "status": "PASS"
+    }
+  ]
+}

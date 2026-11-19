@@ -16,17 +16,46 @@
  const validLevel=v=>typeof v==='number'&&Number.isFinite(v)&&v>=0&&v<=10000;
  const nonempty=v=>typeof v==='string'&&v.trim().length>0;
  const record=v=>v!==null&&typeof v==='object'&&!Array.isArray(v);
- const qualityOK=q=>['validated','VALIDATED','verified','historical_verified'].includes(q);
+ // Vocabulario positivo explicitamente contratado por P-A01.G1.v2.
+ const ALLOWED_QUALITY=Object.freeze(['validated','VALIDATED','verified','historical_verified']);
+ const qualityOK=q=>ALLOWED_QUALITY.includes(q);
  const stationOK=p=>String(p?.station_code??p?.station_code_ana??'')===STATION;
  const sourceOK=p=>nonempty(p?.source)&&!/UNVERIFIED|UNKNOWN|STAGING/i.test(p.source);
- // A liberacao de uma superficie depende dos mesmos gates do nivel atual.
- // Flags desconhecidas tambem bloqueiam: nao inferir permissao por omissao.
- const carrierSafe=p=>p==null||record(p)&&
+ // P-A01.G1.v2 so autoriza publicacao com publication_allowed=true e
+ // mode=operational; nao homologa enumeracoes publication_status/last_event.
+ // Ate existir contrato de estados positivos, qualquer valor destes e HOLD.
+ const ALLOWED_PUBLICATION_STATUSES=Object.freeze([]);
+ const ALLOWED_LAST_EVENTS=Object.freeze([]);
+ // A autorizacao de TODAS as superficies depende de portadores sem contradicao.
+ const carrierSafe=p=>p==null||(record(p)&&
    ['quality_flags','publication_flags','flags'].every(k=>!(k in p)||
-     Array.isArray(p[k])&&p[k].length===0)&&
-   p.hold!==true&&p.publication_hold!==true&&p.blocked!==true&&
-   !['last_event','publication_status','quality_status'].some(k=>
-     typeof p[k]==='string'&&/(HOLD|UNVERIFIED|UNVALIDATED|NOT_VALIDATED|UNHOMOLOGATED|NOT_HOMOLOGATED|STALE|EOL|SUSPECT|INVALID|QC_NOT_EXPOSED)/i.test(p[k]));
+     (Array.isArray(p[k])&&p[k].length===0))&&
+   ['hold','publication_hold','blocked'].every(k=>!(k in p)||p[k]===false)&&
+   (!('quality' in p)||qualityOK(p.quality))&&
+   (!('quality_status' in p)||qualityOK(p.quality_status))&&
+   (!('publication_status' in p)||ALLOWED_PUBLICATION_STATUSES.includes(p.publication_status))&&
+   (!('last_event' in p)||ALLOWED_LAST_EVENTS.includes(p.last_event)));
+ // Os tres relogios sao distintos: generated_at, fetched_at_utc e observed_at_utc.
+ // O ultimo sucesso de coleta nunca e inferido do momento de geracao.
+ const CLOCK_SKEW_MS=5*60000;
+ const clockOrderOK=data=>{
+   if(!validISO(data.generated_at)||!validISO(data.health.last_success_at_utc))return false;
+   const generated=Date.parse(data.generated_at),last=Date.parse(data.health.last_success_at_utc);
+   if(last>generated||generated-last>MAX_AGE_MS)return false;
+   const rows=[data.current,data.historical_reference,...data.history].filter(record);
+   return rows.every(p=>!validISO(p.fetched_at_utc)||
+     Date.parse(p.fetched_at_utc)<=last);
+ };
+ const clockFresh=(data,nowMs)=>
+   clockOrderOK(data)&&Number.isFinite(nowMs)&&
+   Date.parse(data.generated_at)<=nowMs+CLOCK_SKEW_MS&&
+   Date.parse(data.health.last_success_at_utc)<=nowMs+CLOCK_SKEW_MS&&
+   nowMs-Date.parse(data.generated_at)<=MAX_AGE_MS&&
+   nowMs-Date.parse(data.health.last_success_at_utc)<=MAX_AGE_MS;
+ const readingClockOK=(p,data,nowMs)=>validISO(p.fetched_at_utc)&&
+   Date.parse(p.fetched_at_utc)>=Date.parse(p.observed_at_utc)&&
+   Date.parse(p.fetched_at_utc)<=Date.parse(data.health.last_success_at_utc)&&
+   Date.parse(p.fetched_at_utc)<=nowMs+CLOCK_SKEW_MS;
  const publicationGate=data=>record(data)&&data.schema===SCHEMA&&data.contract===CONTRACT&&
    record(data.station)&&data.station.code===STATION&&
    record(data.source)&&nonempty(data.source.name)&&
@@ -36,9 +65,8 @@
    (data.staging===null||data.staging===undefined)&&
    record(data.health)&&data.health.stale===false&&Array.isArray(data.history)&&
    [data,data.health,data.source,data.station,data.current,data.historical_reference,
-    ...data.history].every(carrierSafe)&&
-   (!('quality' in data)||qualityOK(data.quality))&&
-   (!('quality' in data.health)||qualityOK(data.health.quality));
+    data.thresholds,data.forecast,...data.history].every(carrierSafe)&&
+   clockOrderOK(data);
  const readingOK=p=>record(p)&&carrierSafe(p)&&stationOK(p)&&validISO(p.observed_at_utc)&&
    validLevel(p.level_cm)&&qualityOK(p.quality)&&sourceOK(p)&&
    (!('source_quality_status' in p)||p.source_quality_status===0);
@@ -65,7 +93,7 @@
  function currentState(data,nowMs){
    const p=data.current, h=data.health||{};
    if(!publicationGate(data))return {valid:false,reason:'Publicação operacional em HOLD. Nenhum nível atual autorizado.'};
-   if(!readingOK(p)||!validISO(p?.fetched_at_utc)||!validISO(h.last_success_at_utc))
+   if(!readingOK(p)||!clockFresh(data,nowMs)||!readingClockOK(p,data,nowMs))
      return {valid:false,reason:'Medição operacional sem qualidade, relógios ou origem homologados.'};
    const observed=Date.parse(p.observed_at_utc),fetched=Date.parse(p.fetched_at_utc),
      last=Date.parse(h.last_success_at_utc);
@@ -77,10 +105,10 @@
  }
  function safeHistory(data,key,nowMs){
    if(!Object.hasOwn(WINDOWS,key))throw Error('Janela desconhecida');
-   if(!publicationGate(data)||!Array.isArray(data.history))return [];
+   if(!publicationGate(data)||!clockFresh(data,nowMs)||!Array.isArray(data.history))return [];
    const start=nowMs-WINDOWS[key]*3600000,grouped=new Map();
    for(const p of data.history){
-     if(!readingOK(p))continue;
+     if(!readingOK(p)||!readingClockOK(p,data,nowMs))continue;
      const t=Date.parse(p.observed_at_utc);
      if(t<start||t>nowMs+5*60000)continue;
      const group=grouped.get(t)||[];
@@ -126,10 +154,10 @@
    return t;
  }
  function safeHistoricalReference(data,nowMs){
-   if(!publicationGate(data))return null;
+   if(!publicationGate(data)||!clockFresh(data,nowMs))return null;
    const p=data.historical_reference;
    if(!readingOK(p)||p.quality!=='historical_verified'||
-      !validISO(p.fetched_at_utc))return null;
+      !readingClockOK(p,data,nowMs))return null;
    const observed=Date.parse(p.observed_at_utc),fetched=Date.parse(p.fetched_at_utc);
    if(observed>nowMs+5*60000||fetched<observed||fetched>nowMs+5*60000)return null;
    return p;

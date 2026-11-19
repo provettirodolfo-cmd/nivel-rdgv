@@ -137,7 +137,7 @@
       el('historic-origin').textContent = (typeof ref.source === 'string' ? ref.source : 'Origem não informada')+
         ' • NÃO É NÍVEL ATUAL';
     }
-    if (data.forecast?.status === 'experimental') {
+    if (C.publicationGate(data) && data.forecast?.status === 'experimental') {
       el('forecast-value').textContent = 'Experimental, não operacional';
     }
     renderThresholds(data,nowMs);

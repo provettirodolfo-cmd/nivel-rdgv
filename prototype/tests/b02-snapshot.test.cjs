@@ -18,7 +18,9 @@ const reading=(age=10,level=275)=>({
   quality:'validated',source:'FIXTURE SINTÉTICA, NÃO MEDIÇÃO REAL'
 });
 function accepted(overrides={}){
- return copy({mode:'operational',stale:false,publication_allowed:true,staging:null,
+ // Fixture operacional deve ter geracao posterior a ultima coleta, sem reutilizar
+ // generated_at do arquivo P-B02 em HOLD (23:27:34Z) com coleta sintetica 23:30Z.
+ return copy({generated_at:iso(0),mode:'operational',stale:false,publication_allowed:true,staging:null,
   source:{name:'FIXTURE SINTÉTICA',official_url:'https://sace.sgb.gov.br/doce/'},
   current:reading(),history:[reading(40,270),reading(10,275)],
   health:{collector:'TEST_FIXTURE',stale:false,last_success_at_utc:iso(1)},...overrides});
