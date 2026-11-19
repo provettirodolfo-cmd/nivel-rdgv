@@ -15,7 +15,8 @@ class FakeElement{
 const sleep=()=>new Promise(resolve=>setTimeout(resolve,20));
 test('DOM: curva renderiza pontos reais sem conectar lacunas de 90 minutos',async()=>{
  const ids=['refresh-message','current-level','current-message','measured-at','source-name',
-  'last-query-status','status-pill','refresh','history-info','history-chart','history-rows'];
+  'last-query-status','status-pill','refresh','history-info','history-chart','history-rows',
+  'reference-cprm-level','reference-saae-level','reference-saae-method'];
  const elements=new Map(ids.map(id=>[id,new FakeElement('div',id)]));
  const buttons=[24,48,168,720].map(h=>{const b=new FakeElement('button');b.dataset.historyHours=String(h);return b});
  const now=Date.now(),iso=min=>new Date(now-min*60000).toISOString();
@@ -45,6 +46,24 @@ test('DOM: curva renderiza pontos reais sem conectar lacunas de 90 minutos',asyn
  assert.equal(svg.children.filter(el=>el.tag==='circle').length,4);
  assert.equal(elements.get('history-rows').children.length,4);
  assert.equal(elements.get('current-level').textContent,'2,44 m');
+ assert.equal(elements.get('reference-cprm-level').textContent,'2,44 m');
+ assert.equal(elements.get('reference-saae-level').textContent,'Sem estimativa');
+ assert.match(elements.get('reference-saae-method').textContent,/não extrapolamos/);
+ // Faixa respaldada pelas equivalências publicadas em janeiro/2026.
+ snapshot.reading.level_cm=354;
+ await elements.get('refresh').events.click();await sleep();
+ assert.equal(elements.get('reference-cprm-level').textContent,'3,54 m');
+ assert.equal(elements.get('reference-saae-level').textContent,'≈ 2,10 m');
+ assert.match(elements.get('reference-saae-method').textContent,/Estimativa NIVEL RDGV.*R01/);
+ // Acima do intervalo publicado não cabe extrapolar.
+ snapshot.reading.level_cm=366;
+ await elements.get('refresh').events.click();await sleep();
+ assert.equal(elements.get('reference-saae-level').textContent,'Sem estimativa');
+ // Falha de publicação remove também os referenciais, sem reutilizar números obsoletos.
+ snapshot.status='unavailable';
+ await elements.get('refresh').events.click();await sleep();
+ assert.equal(elements.get('reference-cprm-level').textContent,'Indisponível');
+ assert.equal(elements.get('reference-saae-level').textContent,'Sem estimativa');
  assert.ok(calls.some(url=>url==='/api/history?hours=24'));
  await buttons[1].events.click();await sleep();
  assert.ok(calls.some(url=>url==='/api/history?hours=48'));
