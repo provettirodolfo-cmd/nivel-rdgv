@@ -42,6 +42,29 @@ export async function publicSaceStations(env,now=Date.now()){
  }
  return {configured:true,payload};
 }
+
+/**
+ * Histórico somente de publicações oficiais válidas, sem preencher lacunas.
+ * A janela é calculada pelo horário da medição, não da última consulta.
+ */
+export async function publicSaceHistory(env,hours=24,now=Date.now()){
+ if(![24,48,168,720].includes(hours))throw RangeError('Janela não permitida');
+ const base={schema:'nivel-rdgv.history.v1',station_code:'56850000',
+   source:'SGB/SACE',source_url:SOURCE_URL,window_hours:hours,points:[]};
+ if(!env?.DB)return base;
+ const data=await env.DB.prepare(
+  "SELECT * FROM sace_station_published WHERE station_id=50 AND source='SGB/SACE' ORDER BY observed_at DESC LIMIT 3000"
+ ).all();
+ const start=now-hours*60*60*1000;
+ const points=(data.results??[]).filter(row=>{
+  const valid=allowedRow(row,now);
+  return valid&&Date.parse(row.observed_at)>=start&&Date.parse(row.observed_at)<=now+5*60000;
+ }).map(row=>({observed_at:row.observed_at,level_cm:row.level_cm,
+   checked_at:row.checked_at,evidence_sha256:row.evidence_sha256}))
+ .sort((a,b)=>Date.parse(a.observed_at)-Date.parse(b.observed_at));
+ return {...base,points};
+}
+
 export async function publicSaceSnapshot(env,now=Date.now()){
  const {configured,payload}=await publicSaceStations(env,now);
  const gv=payload.stations.find(s=>s.id===50);

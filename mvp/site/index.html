@@ -20,6 +20,21 @@
 <div class="divider"></div>
 <div class="details"><div><span>Última medição</span><strong id="measured-at">Não disponível</strong></div><div><span>Fonte</span><strong id="source-name">SGB/SACE</strong></div><div><span>Última consulta SACE</span><strong id="last-query-status">Não disponível</strong></div></div>
 </section>
+<section class="history" aria-labelledby="history-title">
+ <h2 id="history-title">Histórico de medições em Governador Valadares</h2>
+ <p>Somente cotas oficiais verificadas. O gráfico não prevê cheias e não preenche intervalos sem medição.</p>
+ <div class="history-filters" role="group" aria-label="Período do histórico">
+  <button type="button" data-history-hours="24" aria-pressed="true">24 h</button>
+  <button type="button" data-history-hours="48" aria-pressed="false">48 h</button>
+  <button type="button" data-history-hours="168" aria-pressed="false">7 dias</button>
+  <button type="button" data-history-hours="720" aria-pressed="false">30 dias</button>
+ </div>
+ <p id="history-info" role="status">Carregando observações oficiais…</p>
+ <div id="history-chart"></div>
+ <details><summary>Ver últimas observações em tabela</summary>
+ <table class="history-table"><thead><tr><th>Data e hora</th><th>Cota local</th></tr></thead>
+ <tbody id="history-rows"></tbody></table></details>
+</section>
 <div class="refresh-line"><span id="refresh-message">Atualização do painel a cada 15 minutos.</span><button id="refresh" type="button">Atualizar agora</button></div>
 </main>
 <footer><p>Informação comunitária, não é alerta oficial. Em risco de inundação, siga as orientações da Defesa Civil e do SGB.</p><span>Estação ANA 56850000 · Rio Doce</span></footer>

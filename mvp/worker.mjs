@@ -1,7 +1,7 @@
 /* MVP01: API de leitura e opt-in. Produção bloqueada até homologação G1 e credenciais. */
 import { EMPTY_SNAPSHOT, validateOfficialSnapshot, visibleSnapshot } from './published-reading.mjs';
 import { stationPayload, STATIONS } from './stations.mjs';
-import {publicSaceStations,publicSaceSnapshot} from './sace-public.mjs';
+import {publicSaceStations,publicSaceSnapshot,publicSaceHistory} from './sace-public.mjs';
 import {runSaceCycle} from './sace-cycle.mjs';
 const STATION = '56850000';
 const SLOT_MS = 15 * 60 * 1000;
@@ -195,6 +195,14 @@ export default {
       if(!['GET','HEAD'].includes(request.method))return response({message:'Método não permitido.'},405);
       const payload=await publicSnapshot(env);
       return request.method==='HEAD'?new Response(null,{headers:{...HEADERS,'Content-Type':'application/json'}}):response(payload);
+    }
+    if(url.pathname==='/api/history'){
+      if(request.method!=='GET')return response({message:'Método não permitido.'},405);
+      const hoursRaw=url.searchParams.get('hours')??'24';
+      if(!['24','48','168','720'].includes(hoursRaw))
+        return response({message:'Janela permitida: 24, 48, 168 ou 720 horas.'},400);
+      try{return response(await publicSaceHistory(env,Number(hoursRaw)));}
+      catch{return response({message:'Histórico temporariamente indisponível.'},503);}
     }
     if(url.pathname==='/api/subscribe'&&request.method==='POST')return subscribe(request,env);
     if(url.pathname==='/api/confirm'&&request.method==='POST')return confirm(request,env);

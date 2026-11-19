@@ -49,6 +49,93 @@ async function refresh(){
   $('refresh-message').textContent='Nova tentativa de consulta em 15 minutos.';
  }
 }
+
+const HISTORY_NS='http://www.w3.org/2000/svg';
+let selectedHistoryHours=24;
+function elementSvg(tag,attributes={}){
+ const el=document.createElementNS(HISTORY_NS,tag);
+ for(const [name,value] of Object.entries(attributes))el.setAttribute(name,String(value));
+ return el;
+}
+function renderHistory(payload){
+ const container=$('history-chart'), table=$('history-rows'),info=$('history-info');
+ container.replaceChildren();table.replaceChildren();
+ const points=payload.points.filter(p=>Number.isFinite(p.level_cm)&&p.level_cm>=0&&p.level_cm<=2000&&
+  typeof p.observed_at==='string'&&Number.isFinite(Date.parse(p.observed_at))&&
+  /^[a-f0-9]{64}$/i.test(p.evidence_sha256??''));
+ info.textContent=points.length+' medições oficiais na janela selecionada. Lacunas não são interpoladas.';
+ for(const point of points.slice(-12).reverse()){
+  const row=document.createElement('tr');
+  for(const value of [fmt(point.observed_at),(point.level_cm/100).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})+' m']){
+   const cell=document.createElement('td');cell.textContent=value;row.appendChild(cell);
+  }
+  table.appendChild(row);
+ }
+ if(points.length<2){
+  const p=document.createElement('p');p.textContent='A curva aparecerá após duas medições oficiais distintas nesta janela.';
+  container.appendChild(p);return;
+ }
+ const w=760,h=270,left=62,right=22,top=20,bottom=46;
+ const min=Math.min(...points.map(p=>p.level_cm)),max=Math.max(...points.map(p=>p.level_cm));
+ const low=Math.max(0,min-10),high=max+10;
+ const tMax=Date.now(),tMin=tMax-selectedHistoryHours*3600000;
+ const X=p=>left+(Date.parse(p.observed_at)-tMin)/(tMax-tMin)*(w-left-right);
+ const Y=p=>top+(high-p.level_cm)/(high-low)*(h-top-bottom);
+ const svg=elementSvg('svg',{viewBox:'0 0 760 270',role:'img',
+  'aria-label':'Curva de cotas oficiais do Rio Doce em Governador Valadares, com lacunas preservadas'});
+ for(let i=0;i<=4;i++){
+  const y=top+(h-top-bottom)*i/4;
+  svg.appendChild(elementSvg('line',{x1:left,y1:y,x2:w-right,y2:y,stroke:'#d5e4eb'}));
+  const label=elementSvg('text',{x:left-9,y:y+4,'text-anchor':'end','font-size':12,fill:'#58717b'});
+  label.textContent=((high-(high-low)*i/4)/100).toFixed(2);svg.appendChild(label);
+ }
+ for(const [x,label] of [[left,selectedHistoryHours+' h atrás'],[w-right,'Agora']]){
+  const t=elementSvg('text',{x,y:h-13,'text-anchor':x===left?'start':'end',
+   'font-size':12,fill:'#58717b'});t.textContent=label;svg.appendChild(t);
+ }
+ let segment=[],previous=null;
+ const flush=()=>{
+  if(segment.length>1)svg.appendChild(elementSvg('polyline',{
+    points:segment.join(' '),fill:'none',stroke:'#06678c','stroke-width':3,
+    'stroke-linejoin':'round','stroke-linecap':'round'}));
+  segment=[];
+ };
+ for(const p of points){
+  if(previous&&Date.parse(p.observed_at)-Date.parse(previous.observed_at)>45*60000)flush();
+  segment.push(X(p).toFixed(2)+','+Y(p).toFixed(2));
+  svg.appendChild(elementSvg('circle',{cx:X(p),cy:Y(p),r:2.7,fill:'#06678c'}));
+  previous=p;
+ }
+ flush();container.appendChild(svg);
+}
+async function loadHistory(hours=24){
+ selectedHistoryHours=hours;
+ for(const button of document.querySelectorAll('[data-history-hours]')){
+  const active=Number(button.dataset.historyHours)===hours;
+  button.setAttribute('aria-pressed',String(active));button.classList.toggle('active',active);
+ }
+ $('history-info').textContent='Consultando histórico oficial…';
+ try{
+  const response=await fetch('/api/history?hours='+hours,{cache:'no-store'});
+  if(!response.ok)throw Error('Serviço indisponível');
+  const data=await response.json();
+  if(data.schema!=='nivel-rdgv.history.v1'||data.source!=='SGB/SACE'||
+   data.station_code!=='56850000'||data.window_hours!==hours||!Array.isArray(data.points))
+   throw Error('Histórico fora do contrato');
+  // Impede que respostas antigas sobrescrevam a janela mais recente.
+  if(selectedHistoryHours===hours)renderHistory(data);
+ }catch{
+  if(selectedHistoryHours===hours){
+   $('history-info').textContent='Histórico temporariamente indisponível.';
+   $('history-chart').replaceChildren();$('history-rows').replaceChildren();
+  }
+ }
+}
+for(const button of document.querySelectorAll('[data-history-hours]')){
+ button.addEventListener('click',()=>loadHistory(Number(button.dataset.historyHours)));
+}
+loadHistory();
+
 $('refresh').addEventListener('click',refresh);
 refresh();setInterval(refresh,FIFTEEN_MIN);
 })();
