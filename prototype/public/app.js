@@ -130,9 +130,8 @@
         ' • Fonte: '+state.reading.source;
       el('status-footer').textContent='Snapshot operacional válido, visualização demonstrativa';
     }
-    const ref = data.historical_reference;
-    if (data.publication_allowed === true && data.stale === false && ref && C.validISO(ref.observed_at_utc) && typeof ref.level_cm === 'number' &&
-        Number.isFinite(ref.level_cm) && ref.level_cm >= 0 && ref.level_cm <= 10000) {
+    const ref = C.safeHistoricalReference(data, nowMs);
+    if (ref) {
       el('historic-level').textContent=formatMeters(ref.level_cm);
       el('historic-time').textContent='Registro histórico: '+formatTime(ref.observed_at_utc);
       el('historic-origin').textContent = (typeof ref.source === 'string' ? ref.source : 'Origem não informada')+

@@ -18,9 +18,30 @@
  const record=v=>v!==null&&typeof v==='object'&&!Array.isArray(v);
  const qualityOK=q=>['validated','VALIDATED','verified','historical_verified'].includes(q);
  const stationOK=p=>String(p?.station_code??p?.station_code_ana??'')===STATION;
- const sourceOK=p=>nonempty(p?.source);
- const readingOK=p=>record(p)&&stationOK(p)&&validISO(p.observed_at_utc)&&
-   validLevel(p.level_cm)&&qualityOK(p.quality)&&sourceOK(p);
+ const sourceOK=p=>nonempty(p?.source)&&!/UNVERIFIED|UNKNOWN|STAGING/i.test(p.source);
+ // A liberacao de uma superficie depende dos mesmos gates do nivel atual.
+ // Flags desconhecidas tambem bloqueiam: nao inferir permissao por omissao.
+ const carrierSafe=p=>p==null||record(p)&&
+   ['quality_flags','publication_flags','flags'].every(k=>!(k in p)||
+     Array.isArray(p[k])&&p[k].length===0)&&
+   p.hold!==true&&p.publication_hold!==true&&p.blocked!==true&&
+   !['last_event','publication_status','quality_status'].some(k=>
+     typeof p[k]==='string'&&/(HOLD|UNVERIFIED|UNVALIDATED|NOT_VALIDATED|UNHOMOLOGATED|NOT_HOMOLOGATED|STALE|EOL|SUSPECT|INVALID|QC_NOT_EXPOSED)/i.test(p[k]));
+ const publicationGate=data=>record(data)&&data.schema===SCHEMA&&data.contract===CONTRACT&&
+   record(data.station)&&data.station.code===STATION&&
+   record(data.source)&&nonempty(data.source.name)&&
+   !/UNVERIFIED|UNKNOWN|STAGING/i.test(data.source.name)&&
+   /^https:\/\//.test(data.source.official_url||'')&&
+   data.publication_allowed===true&&data.mode==='operational'&&data.stale===false&&
+   (data.staging===null||data.staging===undefined)&&
+   record(data.health)&&data.health.stale===false&&Array.isArray(data.history)&&
+   [data,data.health,data.source,data.station,data.current,data.historical_reference,
+    ...data.history].every(carrierSafe)&&
+   (!('quality' in data)||qualityOK(data.quality))&&
+   (!('quality' in data.health)||qualityOK(data.health.quality));
+ const readingOK=p=>record(p)&&carrierSafe(p)&&stationOK(p)&&validISO(p.observed_at_utc)&&
+   validLevel(p.level_cm)&&qualityOK(p.quality)&&sourceOK(p)&&
+   (!('source_quality_status' in p)||p.source_quality_status===0);
  function validateSnapshot(data){
    if(!record(data)||data.schema!==SCHEMA)throw Error('Schema incompatível: somente snapshot.v1 é aceito');
    if(data.contract!==CONTRACT||!record(data.station)||data.station.code!==STATION)
@@ -43,11 +64,7 @@
  }
  function currentState(data,nowMs){
    const p=data.current, h=data.health||{};
-   const restricted=Array.isArray(data.staging?.quality_flags)&&data.staging.quality_flags.some(x=>
-     ['PUBLICATION_HOLD','TIMEZONE_UNVERIFIED','UNIT_UNVERIFIED','QC_NOT_EXPOSED','SOURCE_LEGACY_EOL'].includes(x));
-   const gate=data.publication_allowed===true&&data.mode==='operational'&&
-     data.stale===false&&h.stale===false&&!restricted;
-   if(!gate)return {valid:false,reason:'Publicação operacional em HOLD. Nenhum nível atual autorizado.'};
+   if(!publicationGate(data))return {valid:false,reason:'Publicação operacional em HOLD. Nenhum nível atual autorizado.'};
    if(!readingOK(p)||!validISO(p?.fetched_at_utc)||!validISO(h.last_success_at_utc))
      return {valid:false,reason:'Medição operacional sem qualidade, relógios ou origem homologados.'};
    const observed=Date.parse(p.observed_at_utc),fetched=Date.parse(p.fetched_at_utc),
@@ -60,7 +77,7 @@
  }
  function safeHistory(data,key,nowMs){
    if(!Object.hasOwn(WINDOWS,key))throw Error('Janela desconhecida');
-   if(data.publication_allowed!==true||data.stale===true||data.mode!=='operational')return [];
+   if(!publicationGate(data)||!Array.isArray(data.history))return [];
    const start=nowMs-WINDOWS[key]*3600000,grouped=new Map();
    for(const p of data.history){
      if(!readingOK(p))continue;
@@ -87,16 +104,36 @@
    if(segment.length>=2)out.push(segment.slice());
    return out;
  }
+ // Registro local confiavel de documentos cujo conteudo e aceite foram checados
+ // fora do snapshot. Vazio enquanto P-A01/G1 nao homologar nenhum limiar.
+ // Nunca copiar fingerprints do proprio payload para esta lista.
+ const APPROVED_THRESHOLD_SHA256=Object.freeze([]);
  function thresholds(data,nowMs){
-   if(data.publication_allowed!==true||data.stale===true)return null;
+   if(!publicationGate(data))return null;
    const t=data.thresholds;
-   if(!t||t.verified!==true||t.validity_status!=='homologated'||
-      !validISO(t.valid_from)||!validISO(t.valid_until)||!validISO(t.verified_at)||
-      !nonempty(t.source)||Date.parse(t.valid_from)>nowMs||
-      Date.parse(t.valid_until)<=nowMs||![t.attention_cm,t.alert_cm,t.flood_cm].every(validLevel)||
+   if(!record(t)||!carrierSafe(t)||t.verified!==true||t.validity_status!=='homologated'||
+      t.station_code!==STATION||!validISO(t.valid_from)||!validISO(t.valid_until)||
+      !validISO(t.verified_at)||!nonempty(t.source)||
+      !record(t.evidence)||!/^https:\/\//.test(t.evidence.document_url||'')||
+      !/^[a-f0-9]{64}$/i.test(t.evidence.document_sha256||'')||
+      !nonempty(t.evidence.document_id)||!validISO(t.evidence.approved_at)||
+      !nonempty(t.evidence.approved_by)||
+      !APPROVED_THRESHOLD_SHA256.includes(t.evidence.document_sha256.toUpperCase())||
+      Date.parse(t.valid_from)>nowMs||Date.parse(t.valid_until)<=nowMs||
+      Date.parse(t.verified_at)>nowMs||Date.parse(t.evidence.approved_at)>nowMs||
+      ![t.attention_cm,t.alert_cm,t.flood_cm].every(validLevel)||
       !(t.attention_cm<t.alert_cm&&t.alert_cm<t.flood_cm))return null;
    return t;
  }
+ function safeHistoricalReference(data,nowMs){
+   if(!publicationGate(data))return null;
+   const p=data.historical_reference;
+   if(!readingOK(p)||p.quality!=='historical_verified'||
+      !validISO(p.fetched_at_utc))return null;
+   const observed=Date.parse(p.observed_at_utc),fetched=Date.parse(p.fetched_at_utc);
+   if(observed>nowMs+5*60000||fetched<observed||fetched>nowMs+5*60000)return null;
+   return p;
+ }
  return {SCHEMA,CONTRACT,STATION,WINDOWS,MAX_AGE_MS,MAX_GAP_MS,validISO,
-   validateSnapshot,currentState,safeHistory,segments,thresholds};
+   validateSnapshot,publicationGate,currentState,safeHistory,segments,thresholds,safeHistoricalReference};
 });

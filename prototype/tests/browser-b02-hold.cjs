@@ -37,6 +37,7 @@ const fixture=(args={})=>{
   fetched_at_utc:stamp(now-(ago-1)*60000),level_cm:cm,quality:'validated',
   source:'FIXTURE SINTÉTICA, SEM DADOS REAIS'});
  return {...hold,generated_at:stamp(now),mode:'operational',stale:false,
+  source:{name:'FIXTURE SINTETICA',official_url:'https://example.org/fixture'},
   publication_allowed:true,staging:null,
   current:reading(10,272),history:[reading(40,270),reading(10,272)],
   health:{collector:'TEST',last_success_at_utc:stamp(now-20000),stale:false},

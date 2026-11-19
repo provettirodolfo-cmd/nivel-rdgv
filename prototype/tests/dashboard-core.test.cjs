@@ -76,7 +76,8 @@ test('limiares SGB sem comprovação de vigência não são exibidos',()=>{
  const draft={verified:true,attention_cm:300,alert_cm:320,flood_cm:360,
               source:'SGB',valid_from:iso(48),valid_until:iso(-48),verified_at:iso(72)};
  assert.equal(C.thresholds(data({thresholds:draft}),NOW),null);
- assert.equal(C.thresholds(data({thresholds:{...draft,validity_status:'homologated'}}),NOW)?.alert_cm,320);
+ // Marcadores no JSON nao substituem documento aprovado fora do snapshot.
+ assert.equal(C.thresholds(data({thresholds:{...draft,validity_status:'homologated'}}),NOW),null);
  assert.equal(C.thresholds(data({thresholds:{...draft,validity_status:'homologated',valid_until:iso(0)}}),NOW),null);
 });
 test('limiares não ordenados e vigência futura bloqueados',()=>{
