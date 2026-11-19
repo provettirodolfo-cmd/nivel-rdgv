@@ -6,29 +6,34 @@ const {pathToFileURL}=require('node:url');
 const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright');
 (async()=>{
  const root=path.join(__dirname,'site');
+ const offlineFile=process.env.P0_OFFLINE_FILE;
  const out=process.env.P0_SCREENSHOT_DIR||path.join(__dirname,'.p0-artifacts');
  const edge=process.env.P0_EDGE_PATH||'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe';
  const api=process.env.P0_SNAPSHOT_URL||'https://nivel-rdgv-dashboard.nivel-rdgv.workers.dev/api/snapshot';
  fs.mkdirSync(out,{recursive:true});
  // Leitura real de produção usada apenas como snapshot de teste, nunca escrita no D1.
- const response=await fetch(api);
- assert.equal(response.status,200,'snapshot publicado precisa estar disponível');
- const sample=await response.json();
- assert.equal(sample.schema,'nivel-rdgv.publication.v1');
+ let sample=null;
+ if(!offlineFile){
+  const response=await fetch(api);
+  assert.equal(response.status,200,'snapshot publicado precisa estar disponível');
+  sample=await response.json();
+  assert.equal(sample.schema,'nivel-rdgv.publication.v1');
+ }
  const browser=await chromium.launch({headless:true,executablePath:edge});
  try{
   for(const [mode,width,height] of [['desktop',1440,900],['mobile',390,844]]){
    const ctx=await browser.newContext({viewport:{width,height},deviceScaleFactor:1,isMobile:mode==='mobile',hasTouch:mode==='mobile'});
    const page=await ctx.newPage();
-   const calls=[];
-   await page.addInitScript(frozen=>{
+   const calls=[],externalCalls=[];
+   page.on('request',request=>{if(/^https?:/i.test(request.url()))externalCalls.push(request.url());});
+   if(sample)await page.addInitScript(frozen=>{
      const originalFetch=window.fetch.bind(window);
      window.fetch=(input,options)=>String(input)==='/api/snapshot'
        ?Promise.resolve(new Response(JSON.stringify(frozen),{status:200,headers:{'Content-Type':'application/json'}}))
        :originalFetch(input,options);
    },sample);
    page.on('request',request=>{if(request.url().includes('/api/history'))calls.push(request.url());});
-   await page.goto(pathToFileURL(path.join(root,'index.html')).href,{waitUntil:'load'});
+   await page.goto(pathToFileURL(offlineFile||path.join(root,'index.html')).href,{waitUntil:'load'});
    await page.waitForFunction(()=>document.getElementById('current-level').textContent!=='Nível indisponível');
    const state=await page.evaluate(()=>{
      const rect=id=>{const r=document.getElementById(id).getBoundingClientRect();return {left:r.left,right:r.right,width:r.width}};
@@ -46,6 +51,7 @@ const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright');
    assert.ok(state.level.endsWith(' m'),mode+' precisa mostrar leitura da fonte oficial');
    assert.equal(state.level,state.cprm,'nível direto deve corresponder à régua SGB');
    assert.equal(calls.length,0,'P0 não deve fazer consulta à rota histórica');
+   if(offlineFile)assert.equal(externalCalls.length,0,'Prévia offline não pode fazer requisição externa: '+externalCalls);
    assert.ok(state.hero.left>=0&&state.hero.right<=width+1,mode+' valor da régua precisa caber');
    const dest=path.join(out,'p0-'+mode+'.png');
    await page.screenshot({path:dest,fullPage:true});

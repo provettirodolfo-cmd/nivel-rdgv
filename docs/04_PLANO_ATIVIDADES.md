@@ -6,9 +6,17 @@
 
 | Prioridade | Entrega material | Condição observável de conclusão | Estado em 19/11/2026 |
 |---|---|---|---|
-| **P0** | Implementar em HTML/CSS/JS os mockups web/desktop e mobile já aprovados; disponibilizar **prévia privada** navegável nos dois dispositivos; colher ajustes; obter aceite **expresso** de Rods nas duas interfaces; **depois** publicar o novo layout na URL pública existente | URL/HTML privado acessível nos dois dispositivos, aceite de Rods e readback da versão oficial após publicação autorizada | **EM ABERTO**. Mockups aprovados; código fiel, prévia privada e aceite da versão codificada não comprovados |
+| **P0** | Implementar em HTML/CSS/JS os mockups web/desktop e mobile já aprovados; disponibilizar **prévia privada** navegável nos dois dispositivos; colher ajustes; obter aceite **expresso** de Rods nas duas interfaces; **depois** publicar o novo layout na URL pública existente | URL/HTML privado acessível nos dois dispositivos, aceite de Rods e readback da versão oficial após publicação autorizada | **EM ABERTO: HOLD_ACEITE_VISUAL**. HTML responsivo e prévia offline privada testados em desktop/mobile; fidelidade exata aos mockups originais, ajustes e aceite de Rods não comprovados. Produção inalterada |
 | **P1** | Integrar e publicar a curva histórica **já desenvolvida** (24 h, 48 h, 7 dias, 30 dias), com dados e datas reais; preservar os commits e testes existentes | `/api/history` e gráfico/filtros operacionais na URL oficial, sem dados inventados | **PENDENTE**, executar após P0 concluído |
 | **P2** | Validar continuidade operacional real do serviço existente: ciclos recorrentes de 15 minutos, persistência, crescimento da série, distinção medição/consulta, falhas, recuperação e disponibilidade | Evidência de múltiplos ciclos e consultas independentes, sem prometer medição nova se SGB/SACE não publicar | **PENDENTE**, executar após P1 concluído |
+
+### Evidências P0 (19/11/2026, implementação codificada)
+
+- PR #7: https://github.com/provettirodolfo-cmd/nivel-rdgv/pull/7, commit `b48410a` (HTML/CSS/JS responsivo), a atualizar com gerador/teste da prévia offline.
+- Prévia privada via Google Drive (sem implantação HTTPS Cloudflare Access): https://drive.google.com/file/d/1Bofgh73_0Vzna2jROmjJcXy5m5dtoC8-/view. Arquivo HTML autocontido, snapshot oficial congelado; SHA-256 `188f535fd6c9ca1c959f4e9202a06177c23ab7555ddfd33144c8e28a6058b86d`.
+- Capturas reais: desktop https://drive.google.com/file/d/19SyUdTKvKVTD5_k_wrrHa2y0nuEokmBd/view e mobile https://drive.google.com/file/d/1qkj1_606q0o9kuXkt4KI0aKU7SiSDswR/view.
+- Verificação Playwright/Edge: 1440 × 900 e 390 × 844, sem overflow horizontal nem requisições externas no HTML offline. API histórica não acionada em P0. Node: 42 PASS, 0 FAIL, 9 SKIP.
+- **HOLD_ACEITE_VISUAL**. Falta inspeção de Rods em desktop e iPhone, confrontação final com os mockups gráficos originais e aceite expresso dos dois. Até lá: nenhum deploy do visual na URL pública, nem início da prioridade P1.
 
 ### Frentes resolvidas e fora da fila
 
