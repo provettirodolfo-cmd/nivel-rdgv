@@ -1,3 +1,35 @@
+# NIVEL RDGV | ORDEM CANÔNICA DE ENTREGA | REV01 | 19/11/2026
+
+> **Instrução vigente de Rods, prevalente sobre o REV00 abaixo e sobre handoffs antigos.** A tabela REV00 é histórico documental, **não** é a fila executiva atual da Porrada. Não reiniciar frentes antigas ao concluir uma prioridade.
+
+## Fila de entrega estritamente ordenada
+
+| Prioridade | Entrega material | Condição observável de conclusão | Estado em 19/11/2026 |
+|---|---|---|---|
+| **P0** | Implementar em HTML/CSS/JS os mockups web/desktop e mobile já aprovados; disponibilizar **prévia privada** navegável nos dois dispositivos; colher ajustes; obter aceite **expresso** de Rods nas duas interfaces; **depois** publicar o novo layout na URL pública existente | URL/HTML privado acessível nos dois dispositivos, aceite de Rods e readback da versão oficial após publicação autorizada | **EM ABERTO**. Mockups aprovados; código fiel, prévia privada e aceite da versão codificada não comprovados |
+| **P1** | Integrar e publicar a curva histórica **já desenvolvida** (24 h, 48 h, 7 dias, 30 dias), com dados e datas reais; preservar os commits e testes existentes | `/api/history` e gráfico/filtros operacionais na URL oficial, sem dados inventados | **PENDENTE**, executar após P0 concluído |
+| **P2** | Validar continuidade operacional real do serviço existente: ciclos recorrentes de 15 minutos, persistência, crescimento da série, distinção medição/consulta, falhas, recuperação e disponibilidade | Evidência de múltiplos ciclos e consultas independentes, sem prometer medição nova se SGB/SACE não publicar | **PENDENTE**, executar após P1 concluído |
+
+### Frentes resolvidas e fora da fila
+
+- A publicação inicial do dashboard SGB/SACE com 8 estações, Worker, D1 e Cron Cloudflare já foi comprovada e **não** deve voltar à fila como implantação do zero.
+- A discussão anterior sobre as três réguas SAAE, Defesa Civil e CPRM/SGB foi dada por **resolvida** por Rods para fins de priorização; **não** recriar automaticamente uma atividade P2 de calibração ou levantamento dessas réguas. Não transformar essa decisão em afirmação técnica de que referenciais altimétricos foram homologados; eventuais valores calculados precisam explicitar fonte, regra e natureza relativa.
+- Cadastro, boletins, e-mails, previsões e outras frentes do REV00 permanecem fora do escopo ativo e não são sucessores automáticos de P2.
+
+### Regra de continuidade para a Porrada e executores
+
+1. Após **cada entrega concreta**, conferir esta fila canônica e o estado real mais recente (código, PR, Drive, resultado de execução), nunca escolher tarefas por ordem de chegada de handoff antigo.
+2. Continuar na **menor prioridade ainda incompleta**, selecionando a menor atividade técnica que entregue incremento de produto. Não fazer handoff, parecer, gate ou reconciliação circular sem necessidade material.
+3. **P0 tem um bloqueio de autorização obrigatório:** antes da aprovação visual **desktop e mobile** de Rods, permitir somente desenvolvimento e prévia **privada**, com acesso protegido (URL não listada não equivale a privado). **Não publicar novo layout oficialmente nem concluir P0** por testes automatizados apenas.
+4. Quando a atividade atual terminar, emitir no próprio chat um handoff completo **somente se houver próximo passo concreto e autorizável** para a Porrada consumir, com ID P0/P1/P2, título exato da conversa executora, momento, dependências, fontes, limite e aceite. Se depender só do aceite visual de Rods, declarar `HOLD_ACEITE_VISUAL` e entregar link/HTML revisável, sem despachar deploy nem inventar autorização.
+5. A aprovação do mockup estático já ocorreu, mas **não equivale** a aprovação do HTML em desktop/mobile nem do deploy.
+6. Não duplicar chat executor já ativo nem sobrescrever trabalho em andamento. Preserve GitHub/Visual Studio e sincronização Google Drive, sem credenciais, cron de preview ou escrita na base de produção.
+7. Se Rods alterar prioridades, a decisão explícita mais recente passa a prevalecer imediatamente.
+
+---
+
+## Histórico: Plano de Atividades REV00 (18/11/2026), não usar como fila atual
+
 # 04 | PLANO DE ATIVIDADES | NIVEL RDGV | REV00
 
 Data 18/11/2026. Cada atividade tem dono lógico e critério observável. Sem controlador concorrente ou auditorias repetidas.
