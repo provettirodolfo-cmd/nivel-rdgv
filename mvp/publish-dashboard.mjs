@@ -12,7 +12,8 @@ import {spawnSync} from 'node:child_process';
 
 const root=dirname(fileURLToPath(import.meta.url));
 const configPath=join(root,'wrangler.jsonc');
-const generatedPath=join(root,'wrangler.dashboard.local.json');
+const generatedFile='wrangler.dashboard.local.json';
+const generatedPath=join(root,generatedFile);
 const dbName='nivel-rdgv-dashboard';
 const workerName='nivel-rdgv-dashboard';
 const args=process.argv.slice(2);
@@ -72,9 +73,9 @@ const dbId=confirmed[0].uuid??confirmed[0].id??confirmed[0].database_id;
 const config=build(String(dbId??''));
 writeFileSync(generatedPath,JSON.stringify(config,null,2)+'\n',{mode:0o600});
 console.log('D1 confirmado. Aplicando migrations remotas do projeto...');
-wrangler('d1','migrations','apply','DB','--remote','--config',generatedPath);
+wrangler('d1','migrations','apply','DB','--remote','--config',generatedFile);
 console.log('Publicando Worker, assets e cron de 15 minutos...');
-const deployed=wrangler('deploy','--config',generatedPath);
+const deployed=wrangler('deploy','--config',generatedFile);
 const urls=[...deployed.matchAll(/https:\/\/[^\s<>"']+\.workers\.dev\b/gi)].map(m=>m[0]);
 const url=urls.at(-1);
 if(!url){
