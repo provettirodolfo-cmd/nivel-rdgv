@@ -1,43 +1,77 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Monitor comunitário do Rio Doce em Governador Valadares. Medições com horário e origem.">
-<title>Nível do Rio Doce | Governador Valadares</title>
-<link rel="stylesheet" href="./style.css">
-<script src="./app.js" defer></script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0a4185"><meta name="description" content="Rio Doce em Governador Valadares, oito estações SGB/SACE e níveis por referencial.">
+<title>NÍVEL RDGV · Monitoramento</title>
+<link rel="stylesheet" href="./p0.css">
+<script defer src="./p0-live.js"></script>
 </head>
 <body>
-<a class="skip" href="#principal">Pular ao conteúdo</a>
-<div class="shell">
-<header class="top"><div class="brand"><span class="brand-mark" aria-hidden="true">≋</span><div><span class="small-label">MONITOR COMUNITÁRIO</span><h1>Rio Doce <span>GV</span></h1></div></div><nav class="site-nav"><a class="official" href="./estacoes.html">Estações a montante ↗</a> <a class="official" href="https://sace.sgb.gov.br/doce/" target="_blank" rel="noopener noreferrer">Fonte oficial ↗</a></nav></header>
-<main id="principal">
-<section class="hero" aria-label="Nível do Rio Doce">
-<div class="hero-top"><span class="eyebrow">GOVERNADOR VALADARES · MG</span><span id="status-pill" class="pill">Verificando dados</span></div>
-<h2>Como está o Rio Doce?</h2>
-<div class="level unavailable" id="current-level" aria-live="polite">Nível indisponível</div>
-<p class="level-caption" id="current-message">Consultando a última medição validada.</p>
-<div class="divider"></div>
-<div class="details"><div><span>Última medição</span><strong id="measured-at">Não disponível</strong></div><div><span>Fonte</span><strong id="source-name">SGB/SACE</strong></div><div><span>Última consulta SACE</span><strong id="last-query-status">Não disponível</strong></div></div>
-</section>
-<section class="history" aria-labelledby="history-title">
- <h2 id="history-title">Histórico de medições em Governador Valadares</h2>
- <p>Somente cotas oficiais verificadas. O gráfico não prevê cheias e não preenche intervalos sem medição.</p>
- <div class="history-filters" role="group" aria-label="Período do histórico">
-  <button type="button" data-history-hours="24" aria-pressed="true">24 h</button>
-  <button type="button" data-history-hours="48" aria-pressed="false">48 h</button>
-  <button type="button" data-history-hours="168" aria-pressed="false">7 dias</button>
-  <button type="button" data-history-hours="720" aria-pressed="false">30 dias</button>
+
+<header class="header">
+ <div class="brand"><span class="logo" aria-hidden="true"><svg viewBox="0 0 65 43"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"><path d="M2 10 Q11 2 20 10 T38 10 T56 10 T63 10"/><path d="M2 22 Q11 14 20 22 T38 22 T56 22 T63 22"/><path d="M2 34 Q11 26 20 34 T38 34 T56 34 T63 34"/></g></svg></span><strong>NÍVEL RDGV</strong></div>
+ <span class="separator" aria-hidden="true"></span>
+ <span class="subtitle">Nível do Rio Doce em Governador Valadares</span>
+ <span class="stamp">◷ Última consulta: <b id="top-updated">Não disponível</b></span>
+ <a class="info-link" href="#metodologia" aria-label="Ver metodologia">i</a>
+</header>
+<div class="preview-note">Dados SGB/SACE · Medição original e última consulta identificadas separadamente · Níveis locais não equivalentes</div>
+<main class="content">
+ <div class="left">
+  <section class="card hero" aria-labelledby="hero-title">
+   <div class="hero-head"><span class="hero-pin" aria-hidden="true">●</span><div><h1 id="hero-title">Rio Doce em Gov. Valadares</h1><p class="hero-sub">Estação SGB/SACE · Código ANA: 56850000</p></div></div>
+   <div class="levels">
+    <div class="main-level"><span class="level-caps">CPRM / SGB</span><strong id="current-level" class="unavailable" aria-live="polite">Indisponível</strong><span id="reference-cprm-level" class="only-screen" aria-hidden="true">Indisponível</span><small id="current-message">Aguardando leitura oficial validada.</small></div>
+    <div class="other-level"><span>SAAE / DEFESA CIVIL</span><b id="reference-saae-level">Sem estimativa</b><small>Referência local distinta · não é medição integrada</small></div>
+   </div>
+   <div class="hero-bottom"><span class="pill" id="status-pill" role="status">Verificando</span><span class="pill" id="trend-pill">Tendência indisponível</span><span class="caption">Sem previsão de cheia</span></div>
+   <div class="hero-metadata"><span>Fonte<b id="source-name">SGB/SACE</b></span><span>Medição original<b id="measured-at">Não disponível</b></span><span>Última consulta<b id="last-query-status">Não disponível</b></span></div>
+  </section>
+  <section class="card ref" aria-labelledby="saae-title"><div class="ref-head"><span class="panel-icon" aria-hidden="true">▤</span><h2 id="saae-title">Comparativo, régua do SAAE</h2></div><div class="ref-body"><div class="ref-value"><span>Nível equivalente</span><b id="saae-card-level">—</b><small id="saae-card-type">Sem leitura direta integrada</small></div><div class="ref-explain"><strong>Relação utilizada ⓘ</strong><b>Não há conversão oficial homologada</b></div></div><p class="method" id="reference-saae-method">R01 exploratória: somente CPRM de 3,38 m a 3,65 m, nunca conversão oficial.</p></section>
+  <section class="card risk" aria-labelledby="risk-title"><div class="risk-head"><span class="panel-icon warn" aria-hidden="true">⚠</span><h2 id="risk-title">Comparativo, Defesa Civil</h2></div><p class="risk-caption">Faixas de referência: representação visual, sem classificação de risco atual.</p><div class="ranges" aria-label="Estrutura visual das faixas, limites não homologados"><div class="band normal"><span>●</span><b>Normal</b><small>Limite não homologado</small></div><div class="band attention"><span>●</span><b>Atenção</b><small>Limite não homologado</small></div><div class="band alert"><span>●</span><b>Alerta</b><small>Limite não homologado</small></div><div class="band flood"><span>●</span><b>Inundação</b><small>Limite não homologado</small></div></div><small class="note">A classificação depende de limites oficiais compatíveis com o referencial utilizado.</small></section>
  </div>
- <p id="history-info" role="status">Carregando observações oficiais…</p>
- <div id="history-chart"></div>
- <details><summary>Ver últimas observações em tabela</summary>
- <table class="history-table"><thead><tr><th>Data e hora</th><th>Cota local</th></tr></thead>
- <tbody id="history-rows"></tbody></table></details>
-</section>
-<div class="refresh-line"><span id="refresh-message">Atualização do painel a cada 15 minutos.</span><button id="refresh" type="button">Atualizar agora</button></div>
+ <div class="right">
+  <section class="card map-card" aria-labelledby="map-title"><div class="map-title"><span class="graph-icon" aria-hidden="true">●•●</span><h2 id="map-title">Mapa das estações, rios a montante, Rio Doce e jusante</h2></div>
+   <div class="map-content">
+    <div class="map-stage">
+     <svg class="river-svg" viewBox="0 0 805 300" role="img" aria-label="Mapa de rios esquemático, três tributários conectados ao Rio Doce e oito estações oficiais. Não representa distâncias.">
+      <defs><linearGradient id="flow" x1="0" x2="1"><stop stop-color="#86d7fa"/><stop offset=".7" stop-color="#0076ca"/><stop offset="1" stop-color="#0657b6"/></linearGradient><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#b4dff6" stop-opacity=".45"/><stop offset="1" stop-color="#8ec9eb" stop-opacity=".08"/></linearGradient></defs>
+      <path d="M420 153 Q452 129 477 141 T527 126 T588 103 T648 117 T700 89 T758 108 L758 157 L420 157Z" fill="url(#sky)"/>
+      <g fill="#9fd2f0" opacity=".65"><path d="M600 146h8v-25h9v12h8v-22h9v35h8v-11h12v11h9v-23h10v23h9v-30h10v30h8v-43h17v43h11v-29h15v29z"/><path d="M455 146h20l12-10 14 10h17l8-12 9 12h27"/></g>
+      <g fill="none" stroke="#deeff7" stroke-width="3" opacity=".75"><path d="M420 146h340"/><path d="M498 146q20-26 41 0q19-26 41 0"/></g>
+      <rect x="28" y="12" rx="13" width="108" height="25" fill="#c7ecfe"/><text x="82" y="29" text-anchor="middle" class="svg-river-title">Rio Piranga</text>
+      <rect x="29" y="116" rx="13" width="126" height="25" fill="#c7ecfe"/><text x="92" y="133" text-anchor="middle" class="svg-river-title">Rio Piracicaba</text>
+      <rect x="455" y="12" rx="13" width="143" height="25" fill="#c7ecfe"/><text x="527" y="29" text-anchor="middle" class="svg-river-title">Rio Santo Antônio</text>
+      <rect x="420" y="171" rx="14" width="95" height="26" fill="#006cbd"/><text x="467" y="189" fill="white" text-anchor="middle" font-size="14" font-weight="bold">Rio Doce</text>
+      <path d="M8 74 H288 Q315 74 330 99 L360 161 Q374 218 403 218 H789" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round"/>
+      <path d="M8 74 H288 Q315 74 330 99 L360 161 Q374 218 403 218 H789" fill="none" stroke="url(#flow)" stroke-width="8" stroke-linecap="round"/>
+      <path d="M8 171 H290 Q322 171 340 193 Q353 213 403 218" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round"/>
+      <path d="M8 171 H290 Q322 171 340 193 Q353 213 403 218" fill="none" stroke="#73c4ee" stroke-width="8" stroke-linecap="round"/>
+      <path d="M547 45 V167 Q547 189 569 203 Q585 218 622 218" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round"/>
+      <path d="M547 45 V167 Q547 189 569 203 Q585 218 622 218" fill="none" stroke="#73c4ee" stroke-width="8" stroke-linecap="round"/>
+      <g text-anchor="middle" data-station-id="102"><circle class="svg-mark svg-stale" cx="102" cy="74" r="9"/><text class="svg-label" x="102" y="96">Ponte Nova</text><text class="svg-level" x="102" y="111" data-level-for="102">—</text></g>
+      <g text-anchor="middle" data-station-id="8501"><circle class="svg-mark svg-stale" cx="65" cy="171" r="9"/><text class="svg-label" x="65" y="156">Rio Piracicaba</text><text class="svg-level" x="65" y="191" data-level-for="8501">—</text></g>
+      <g text-anchor="middle" data-station-id="153"><circle class="svg-mark svg-stale" cx="181" cy="171" r="9"/><text class="svg-label" x="181" y="156">Nova Era</text><text class="svg-level" x="181" y="191" data-level-for="153">—</text></g>
+      <g text-anchor="middle" data-station-id="151"><circle class="svg-mark svg-stale" cx="286" cy="171" r="9"/><text class="svg-label" x="286" y="156">Mário de Carvalho</text><text class="svg-level" x="286" y="191" data-level-for="151">—</text></g>
+      <g text-anchor="middle" data-station-id="152"><circle class="svg-mark svg-stale" cx="547" cy="99" r="9"/><text class="svg-label" x="624" y="92">Naque Velho</text><text class="svg-level" x="624" y="108" data-level-for="152">—</text></g>
+      <g text-anchor="middle" data-station-id="8551"><circle class="svg-mark svg-stale" cx="424" cy="218" r="9"/><text class="svg-label" x="424" y="249">Cachoeira dos Óculos</text><text class="svg-level" x="424" y="265" data-level-for="8551">—</text></g>
+      <g text-anchor="middle" data-station-id="150"><circle class="svg-mark" cx="536" cy="218" r="9"/><text class="svg-label" x="536" y="280">Belo Oriente</text><text class="svg-level" x="536" y="295" data-level-for="150">—</text></g>
+      <g text-anchor="middle" data-station-id="50"><circle fill="#c6edff" opacity=".65" cx="683" cy="218" r="20"/><circle class="svg-gv" cx="683" cy="218" r="11"/><rect x="615" y="242" width="137" height="52" rx="8" fill="#fff" stroke="#167dba" stroke-width="1.3"/><text x="683" y="261" class="svg-label">Governador</text><text x="683" y="274" class="svg-label">Valadares</text><text x="683" y="290" class="svg-level" data-level-for="50">—</text></g>
+      <text x="769" y="204" text-anchor="end" font-size="12" font-weight="bold" fill="#5a8eb6">Jusante →</text>
+     </svg>
+     <svg class="map-mobile" viewBox="0 0 360 320" role="img" aria-label="Mapa móvel: três afluentes convergem no Rio Doce até Governador Valadares"><defs><linearGradient id="mFlow"><stop stop-color="#84d1f2"/><stop offset="1" stop-color="#0769bd"/></linearGradient></defs><g fill="#cbeafb" font-size="11" font-weight="bold"><rect x="5" y="15" width="105" height="24" rx="11"/><rect x="5" y="94" width="115" height="24" rx="11"/><rect x="203" y="15" width="151" height="24" rx="11"/></g><g fill="#0c619c" font-weight="bold" font-size="11"><text x="18" y="31">RIO PIRANGA</text><text x="18" y="110">RIO PIRACICABA</text><text x="213" y="31">RIO SANTO ANTÔNIO</text></g><g stroke="#8acff2" stroke-width="8" fill="none" stroke-linecap="round"><path d="M14 57H90Q120 57 143 92T178 213"/><path d="M14 136H140Q163 136 178 213"/><path d="M277 50V171Q277 213 246 213"/></g><path d="M168 213H349" stroke="#0879c7" stroke-width="9" stroke-linecap="round"/><g fill="#fff" stroke="#056abc" stroke-width="3"><circle cx="70" cy="57" r="7"/><circle cx="45" cy="136" r="7"/><circle cx="94" cy="136" r="7"/><circle cx="143" cy="136" r="7"/><circle cx="277" cy="96" r="7"/><circle cx="185" cy="213" r="7"/><circle cx="224" cy="213" r="7"/><circle cx="297" cy="213" r="11" stroke-width="5"/></g><g fill="#1c5582" font-size="10" font-weight="bold"><text x="23" y="76">Ponte Nova</text><text x="10" y="157">Rio Pirac.</text><text x="79" y="157">Nova Era</text><text x="128" y="176">Mário</text><text x="287" y="91">Naque</text><text x="163" y="234">Cachoeira</text><text x="207" y="248">Belo</text><text x="268" y="245">GV</text></g><rect x="172" y="278" width="140" height="26" rx="13" fill="#e7f5ff"/><text x="242" y="295" fill="#0861aa" font-weight="bold" font-size="11" text-anchor="middle">RIO DOCE → JUSANTE</text></svg>
+    </div>
+    <aside class="legend" aria-label="Legenda do mapa"><h3>Legenda</h3><div class="legend-item"><i class="circle-icon"></i> Estação de medição</div><div class="legend-item"><i class="circle-icon gv"></i> Governador Valadares</div><div class="legend-item"><i class="line-icon"></i> Rio (trajeto)</div><div class="legend-item"><i class="curve-icon"></i> Confluência</div><div class="legend-item"><i class="trend-icon down">↓</i> Tendência baixando*</div><div class="legend-item"><i class="trend-icon even">→</i> Tendência estável*</div><div class="legend-item"><i class="trend-icon up">↑</i> Tendência subindo*</div><div style="font-size:9px;color:#647d99;line-height:1.4;margin-top:8px">* Símbolos explicativos. Tendência atual não determinada.</div></aside>
+   </div>
+   <div class="map-stations-mobile" aria-label="Estações com leitura do snapshot congelado"><div class="station-chip" data-chip-id="102"><strong>Ponte Nova</strong><span data-chip-level="102">—</span><small>Rio Piranga</small><small data-chip-time="102">Aguardando medição</small></div><div class="station-chip" data-chip-id="8501"><strong>Rio Piracicaba</strong><span data-chip-level="8501">—</span><small>Rio Piracicaba</small><small data-chip-time="8501">Aguardando medição</small></div><div class="station-chip" data-chip-id="153"><strong>Nova Era Telemétrica</strong><span data-chip-level="153">—</span><small>Rio Piracicaba</small><small data-chip-time="153">Aguardando medição</small></div><div class="station-chip" data-chip-id="151"><strong>Mário de Carvalho</strong><span data-chip-level="151">—</span><small>Rio Piracicaba</small><small data-chip-time="151">Aguardando medição</small></div><div class="station-chip" data-chip-id="152"><strong>Naque Velho</strong><span data-chip-level="152">—</span><small>Rio Santo Antônio</small><small data-chip-time="152">Aguardando medição</small></div><div class="station-chip" data-chip-id="8551"><strong>Cachoeira dos Óculos</strong><span data-chip-level="8551">—</span><small>Rio Doce</small><small data-chip-time="8551">Aguardando medição</small></div><div class="station-chip" data-chip-id="150"><strong>Belo Oriente</strong><span data-chip-level="150">—</span><small>Rio Doce</small><small data-chip-time="150">Aguardando medição</small></div><div class="station-chip" data-chip-id="50"><strong>Governador Valadares</strong><span data-chip-level="50">—</span><small>Rio Doce</small><small data-chip-time="50">Aguardando medição</small></div></div>
+  </section>
+  <section class="card history" aria-labelledby="history-title"><div class="history-title"><div><span class="graph-icon" aria-hidden="true">●•●</span><h2 id="history-title">Histórico do nível em Gov. Valadares (SGB/CPRM)</h2></div><div class="filter" role="group" aria-label="Janela do histórico"><button type="button" data-period="24 h" aria-pressed="true">24 h</button><button type="button" data-period="48 h" aria-pressed="false">48 h</button><button type="button" data-period="7 dias" aria-pressed="false">7 dias</button><button type="button" data-period="30 dias" aria-pressed="false">30 dias</button></div></div><div class="history-content"><div class="chart"><svg viewBox="0 0 680 286" role="img" aria-label="Eixos e malha do histórico, sem medições inventadas"><g class="chart-light"><path d="M67 20V244H656" fill="none"/><path d="M67 20H656M67 65H656M67 110H656M67 155H656M67 200H656"/><path d="M67 244H656"/></g><g class="chart-label"><text x="14" y="20">Nível (m)</text><text x="67" y="267">Início do período</text><text x="656" y="267" text-anchor="end">Fim do período</text></g></svg><div class="chart-empty"><strong>Histórico disponível na etapa P1</strong><small>Sem pontos sintéticos, sem tendência presumida</small></div></div><aside class="summary"><h3 id="summary-title">Resumo do período (24 h)</h3><div class="summary-row"><span>↗ Variação</span><b>—</b></div><div class="summary-row"><span>⌁ Máximo</span><b>—</b></div><div class="summary-row"><span>⌄ Mínimo</span><b>—</b></div><div class="summary-row"><span>▦ Média</span><b>—</b></div><small>Sem estatística inventada.</small></aside></div><p class="history-note" id="period-note">Janela visual selecionada: 24 h. O histórico real ainda não está integrado nesta prévia P0.</p></section>
+ </div>
 </main>
-<footer><p>Informação comunitária, não é alerta oficial. Em risco de inundação, siga as orientações da Defesa Civil e do SGB.</p><span>Estação ANA 56850000 · Rio Doce</span></footer>
-</div>
+<details class="details" id="metodologia"><summary>Dados, fontes, referenciais e limitações do mockup</summary><p>Painel com dados oficiais SGB/SACE validados e seus horários originais. Uma atualização do painel não representa necessariamente nova medição publicada na origem. A série histórica, as tendências e os limiares da Defesa Civil não foram inventados. As altitudes das estações não se confundem com suas cotas locais. Desenho esquemático, sem precisão cartográfica ou tempo de propagação.</p></details>
+<div class="p0-refresh"><span id="refresh-message" role="status">Verificando dados oficiais.</span><button id="refresh" type="button">Consultar novamente ↻</button></div>
+<footer class="footer"><strong>NÍVEL RDGV</strong> · Monitor comunitário, não é alerta oficial · <a href="https://sace.sgb.gov.br/doce/" target="_blank" rel="noopener">Fonte de dados SGB/SACE</a> · Para situações de risco, siga a Defesa Civil.</footer>
+
 </body>
 </html>

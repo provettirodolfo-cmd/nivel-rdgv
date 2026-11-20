@@ -1,7 +1,7 @@
 (() => {
 'use strict';
 const $=id=>document.getElementById(id);
-const FIFTEEN_MIN=15*60*1000;
+const ONE_MINUTE=60*1000;
 const fmt=v=>new Intl.DateTimeFormat('pt-BR',{timeZone:'America/Sao_Paulo',dateStyle:'short',timeStyle:'short'}).format(new Date(v));
 function validReading(data){
  const r=data?.reading,now=Date.now();
@@ -14,6 +14,24 @@ function validReading(data){
  Number.isFinite(Date.parse(r.observed_at))&&Number.isFinite(Date.parse(data.checked_at))&&
  Date.parse(r.observed_at)<=now+5*60000&&Date.parse(data.checked_at)<=now+5*60000&&
  Date.parse(r.observed_at)<=Date.parse(data.checked_at);
+}
+// Comparação exploratória com as equivalências publicadas em janeiro/2026.
+ // Fora da faixa observada, não publicar uma cota SAAE calculada.
+function updateReferenceLevels(levelCm){
+ const cprm=$('reference-cprm-level'),saae=$('reference-saae-level'),method=$('reference-saae-method');
+ const meters=cm=>(cm/100).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})+' m';
+ if(!Number.isFinite(levelCm)||levelCm<0||levelCm>2000){
+  cprm.textContent='Indisponível';saae.textContent='Sem estimativa';
+  method.textContent='Não há medição direta do SAAE integrada.';return;
+ }
+ cprm.textContent=meters(levelCm);
+ if(levelCm>=338&&levelCm<=365){
+  saae.textContent='≈ '+meters(levelCm-144);
+  method.textContent='Estimativa NIVEL RDGV (R01): CPRM − 1,44 m, baseada em equivalências publicadas em janeiro/2026. Não é leitura direta nem conversão oficial.';
+ }else{
+  saae.textContent='Sem estimativa';
+  method.textContent='Sem leitura local disponível. A relação exploratória só foi comparada entre 3,38 m e 3,65 m na régua CPRM; não extrapolamos.';
+ }
 }
 async function refresh(){
  $('refresh-message').textContent='Verificando a última medição publicada…';
@@ -29,15 +47,19 @@ async function refresh(){
   const ageLabel=days?days+'d '+hours+'h':hours?hours+'h '+mins+'min':mins+'min';
   $('current-level').classList.remove('unavailable');
   $('current-level').textContent=(reading.level_cm/100).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})+' m';
+  updateReferenceLevels(reading.level_cm);
   $('current-message').textContent='Última cota oficial publicada há '+ageLabel+(old?' (medição antiga).':'.')+' Não é previsão de inundação.';
   $('measured-at').textContent=fmt(reading.observed_at);
   $('source-name').textContent='SGB/SACE';
   const query=data.last_query;
-  $('last-query-status').textContent=query?.status?(query.status+(query.checked_at?' · '+fmt(query.checked_at):'')):'Não disponível';
+  const lastQueryLabels={published:'Publicação válida',unavailable:'Sem nova cota',source_error:'Falha na origem',invalid:'Consulta inválida'};
+  const queryLabel=query?.error_code==='CONFLICTING_REPUBLICATION'?'Republicação conflitante':(lastQueryLabels[query?.status]||'Estado desconhecido');
+  $('last-query-status').textContent=query?.status?(queryLabel+(query.checked_at?' · '+fmt(query.checked_at):'')):'Não disponível';
   $('status-pill').textContent=old?'Leitura antiga':'Leitura publicada';
   $('status-pill').classList.toggle('ok',!old);
-  $('refresh-message').textContent='Consulta realizada em '+fmt(new Date().toISOString())+'. Próxima em 15 minutos.';
+  $('refresh-message').textContent='Consulta realizada em '+fmt(new Date().toISOString())+'. Próxima verificação em 1 minuto.';
  }catch{
+  updateReferenceLevels(null);
   $('current-level').textContent='Nível indisponível';
   $('current-level').classList.add('unavailable');
   $('current-message').textContent='Nível indisponível. Consulte o SGB/SACE.';
@@ -46,7 +68,7 @@ async function refresh(){
   $('last-query-status').textContent='Não disponível';
   $('status-pill').textContent='Sem dado publicado';
   $('status-pill').classList.remove('ok');
-  $('refresh-message').textContent='Nova tentativa de consulta em 15 minutos.';
+  $('refresh-message').textContent='Nova tentativa de consulta em 1 minuto.';
  }
 }
 
@@ -134,8 +156,9 @@ async function loadHistory(hours=24){
 for(const button of document.querySelectorAll('[data-history-hours]')){
  button.addEventListener('click',()=>loadHistory(Number(button.dataset.historyHours)));
 }
-loadHistory();
+// P1 permanece implementado, mas não consulta a API enquanto a seção estiver oculta em P0.
+if (!$('history-info')?.closest?.('[hidden]')) loadHistory();
 
 $('refresh').addEventListener('click',refresh);
-refresh();setInterval(refresh,FIFTEEN_MIN);
+refresh();setInterval(refresh,ONE_MINUTE);
 })();

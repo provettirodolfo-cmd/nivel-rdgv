@@ -69,11 +69,11 @@ async function refresh(){
     j.stations.length!==8||new Set(j.stations.map(s=>s.id)).size!==8)throw Error('Contrato de estações inválido');
   const all=new Map(j.stations.map(s=>[s.id,s]));
   ids.forEach(id=>renderStation(id,all.get(id)));
-  label.textContent='API consultada às '+formatDate(new Date().toISOString())+'. Próxima verificação em 15 minutos.';
+  label.textContent='API consultada às '+formatDate(new Date().toISOString())+'. Próxima verificação em 1 minuto.';
  }catch{
-  empty();label.textContent='Leituras indisponíveis. Nova tentativa de API em 15 minutos.';
+  empty();label.textContent='Leituras indisponíveis. Nova tentativa de API em 1 minuto.';
  }
 }
 document.getElementById('refresh').addEventListener('click',refresh);
-empty();refresh();setInterval(refresh,15*60*1000);
+empty();refresh();setInterval(refresh,60*1000);
 })();

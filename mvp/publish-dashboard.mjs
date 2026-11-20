@@ -32,17 +32,17 @@ const build=id=>{
     throw Error('Identificador D1 remoto invalido');
   }
   return {...base,name:workerName,workers_dev:true,preview_urls:false,
-    triggers:{crons:['*/15 * * * *']},
+    triggers:{crons:['*/5 * * * *']},
     d1_databases:[{binding:'DB',database_name:dbName,database_id:id,
       migrations_dir:'migrations'}],
     vars:{COLLECTION_ENABLED:'true',SUBSCRIPTIONS_ENABLED:'false',DELIVERY_ENABLED:'false'}};
 };
 if(args[0]==='--dry-run'){
   const cfg=build('12345678-1234-1234-1234-123456789abc');
-  if(cfg.triggers.crons[0]!=='*/15 * * * *'||cfg.vars.COLLECTION_ENABLED!=='true'||
+  if(cfg.triggers.crons[0]!=='*/5 * * * *'||cfg.vars.COLLECTION_ENABLED!=='true'||
      cfg.vars.DELIVERY_ENABLED!=='false'||cfg.vars.SUBSCRIPTIONS_ENABLED!=='false'||
      !cfg.workers_dev||cfg.d1_databases.length!==1)throw Error('Preflight falhou');
-  console.log('DRY_RUN_OK: configuracao publica de oito estacoes, coleta a cada 15 minutos, inscricoes e entregas desativadas.');
+  console.log('DRY_RUN_OK: configuracao publica de oito estacoes, coleta a cada 5 minutos, inscricoes e entregas desativadas.');
   console.log('Nenhum recurso Cloudflare alterado e nenhum arquivo gerado.');
   process.exit(0);
 }
@@ -74,7 +74,7 @@ const config=build(String(dbId??''));
 writeFileSync(generatedPath,JSON.stringify(config,null,2)+'\n',{mode:0o600});
 console.log('D1 confirmado. Aplicando migrations remotas do projeto...');
 wrangler('d1','migrations','apply','DB','--remote','--config',generatedFile);
-console.log('Publicando Worker, assets e cron de 15 minutos...');
+console.log('Publicando Worker, assets e cron de 5 minutos...');
 const deployed=wrangler('deploy','--config',generatedFile);
 const urls=[...deployed.matchAll(/https:\/\/[^\s<>"']+\.workers\.dev\b/gi)].map(m=>m[0]);
 const url=urls.at(-1);
@@ -95,5 +95,5 @@ const snapshot=await snapshotResponse.json();
 if(snapshot.schema!=='nivel-rdgv.publication.v1')throw Error('Snapshot publico fora do contrato');
 const count=stations.stations.filter(s=>s.reading!==null).length;
 console.log(JSON.stringify({status:'PUBLICADO_AGUARDANDO_COMPROVACAO_DO_CRON',
-  url,stations:8,readings_present:count,cron:'*/15 * * * *',
+  url,stations:8,readings_present:count,cron:'*/5 * * * *',
   note:'O primeiro ciclo agendado e as cotas oficiais devem ser verificados na URL apos a propagacao do cron.'},null,2));
