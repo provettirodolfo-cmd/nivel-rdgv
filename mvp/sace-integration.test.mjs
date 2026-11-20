@@ -43,6 +43,7 @@ async function fixtures(){
 async function migrate(db){
  db.exec(await readFile(new URL('./migrations/0001_mvp.sql',import.meta.url),'utf8'));
  db.exec(await readFile(new URL('./migrations/0002_sace_official.sql',import.meta.url),'utf8'));
+ db.exec(await readFile(new URL('./migrations/0003_sace_evolution.sql',import.meta.url),'utf8'));
 }
 test('P-A01 replay real 8/8: mesmo parser e hash', {skip:!DIR},async()=>{
  const {contract,rawByStation}=await fixtures();

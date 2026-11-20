@@ -1,6 +1,7 @@
 // MVP01-B: fronteira de confiança entre contrato P-A01 e D1 de ENSAIO.
 import {STATIONS,SOURCE_URL} from './stations.mjs';
 import {CONTRACT,REPORT_URL,parseDwrHtml,parseReport,decideReading} from './sace-core.mjs';
+import {observationsFromReport,versionStatement} from './sace-revision.mjs';
 export const MAX_LEVEL_CM=2000; // interseção dos limites originais 0..2000 e 0..10000
 const BY_ID=new Map(STATIONS.map(s=>[s.id,s]));
 const HEX=/^[a-f0-9]{64}$/i;
@@ -65,18 +66,24 @@ async function replay(r,proof){
      checked.observed_at!==r.observed_at||checked.observed_at_raw!==r.observed_at_raw||
      checked.source_sensor!==r.source_sensor||checked.time_basis!==r.time_basis||
      JSON.stringify(checked.warnings??[])!==JSON.stringify(r.warnings??[]))return error('RAW_REPLAY_MISMATCH');
+  return {valid:true,bytes,report};
  }catch{return error('RAW_REPLAY_INVALID')}
- return {valid:true,bytes};
 }
 const checkQuery=()=>('INSERT INTO sace_station_checks(station_id,checked_at,status,error_code,error_detail,evidence_sha256,cycle_slot) '+
  'VALUES(?,?,?,?,?,?,?) ON CONFLICT(station_id) DO UPDATE SET '+
  'checked_at=excluded.checked_at,status=excluded.status,error_code=excluded.error_code,'+
  'error_detail=excluded.error_detail,evidence_sha256=excluded.evidence_sha256,cycle_slot=excluded.cycle_slot '+
  'WHERE excluded.checked_at>=sace_station_checks.checked_at');
-const insertQuery=()=>('INSERT OR IGNORE INTO sace_station_published '+
+const insertQuery=()=>('INSERT INTO sace_station_published '+
  '(station_id,source,observed_at,level_cm,observed_at_raw,checked_at,source_url,publication_url,'+
  'evidence_sha256,evidence_ref,source_sensor,time_basis,station_name,station_code,warnings_json,ingested_at) '+
- 'VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)');
+ 'VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?) '+
+ 'ON CONFLICT(station_id,source,observed_at) DO UPDATE SET '+
+ 'level_cm=excluded.level_cm,observed_at_raw=excluded.observed_at_raw,'+
+ 'checked_at=excluded.checked_at,evidence_sha256=excluded.evidence_sha256,'+
+ 'evidence_ref=excluded.evidence_ref,source_sensor=excluded.source_sensor,'+
+ 'warnings_json=excluded.warnings_json,ingested_at=excluded.ingested_at '+
+ 'WHERE excluded.checked_at>sace_station_published.checked_at');
 /** rawByStation: Map(id => {bytes:Uint8Array,httpStatus:200}); obrigatório para publicar. */
 export async function ingestOfficialReadings(db,contract,{rawByStation=new Map(),now=Date.now(),cycleSlot=null}={}){
  const head=validateOfficialContract(contract,now);
@@ -92,12 +99,12 @@ export async function ingestOfficialReadings(db,contract,{rawByStation=new Map()
    attested=await replay(r,proof);
    if(!attested.valid)issue=attested.reason;
   }
+  // A troca do hash do relatório completo não é conflito de medição.
+  // Cada linha da janela móvel tem identidade própria (fonte/estação/sensor/horário).
+  let observations=[];
   if(!issue&&r.status==='published'){
-   try{
-    const old=await db.prepare('SELECT level_cm,evidence_sha256 FROM sace_station_published WHERE station_id=? AND source=? AND observed_at=?')
-     .bind(st.id,'SGB/SACE',r.observed_at).first();
-    if(old&&(old.level_cm!==r.level_cm||old.evidence_sha256!==r.evidence_sha256))issue='CONFLICTING_REPUBLICATION';
-   }catch{issue='D1_READ_ERROR'}
+   try{observations=observationsFromReport(attested.report,r.checked_at)}
+   catch{issue='INTRA_SENSOR_OBSERVATION_CONFLICT'}
   }
   const effectiveStatus=issue?'invalid':r.status;
   const checkedAt=ISO(r?.checked_at)&&Date.parse(r.checked_at)<=now+300000?
@@ -113,6 +120,8 @@ export async function ingestOfficialReadings(db,contract,{rawByStation=new Map()
       JSON.stringify(r.warnings??[]),new Date(now).toISOString()));
     statements.push(db.prepare('INSERT OR IGNORE INTO sace_evidence(evidence_sha256,station_id,checked_at,body) VALUES(?,?,?,?)')
       .bind(r.evidence_sha256,st.id,checkedAt,new TextDecoder().decode(attested.bytes)));
+    for(const obs of observations)statements.push(versionStatement(db,st.id,obs,{
+      checkedAt,sha:r.evidence_sha256,ref:r.evidence_ref??null,ingestedAt:new Date(now).toISOString()}));
    }
    statements.push(db.prepare(checkQuery()).bind(...checks));
    if(db.batch)await db.batch(statements);

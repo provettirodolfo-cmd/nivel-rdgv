@@ -52,17 +52,39 @@ export async function publicSaceHistory(env,hours=24,now=Date.now()){
  const base={schema:'nivel-rdgv.history.v1',station_code:'56850000',
    source:'SGB/SACE',source_url:SOURCE_URL,window_hours:hours,points:[]};
  if(!env?.DB)return base;
- const data=await env.DB.prepare(
-  "SELECT * FROM sace_station_published WHERE station_id=50 AND source='SGB/SACE' ORDER BY observed_at DESC LIMIT 3000"
- ).all();
+ let data,versioned=true;
+ try{
+  data=await env.DB.prepare(
+   "SELECT * FROM sace_measurement_versions v WHERE station_id=50 AND source='SGB/SACE' "+
+   "AND revision_no=(SELECT MAX(x.revision_no) FROM sace_measurement_versions x "+
+   "WHERE x.source=v.source AND x.station_id=v.station_id "+
+   "AND x.source_sensor=v.source_sensor AND x.observed_at=v.observed_at) "+
+   "ORDER BY observed_at DESC,checked_at DESC,revision_no DESC LIMIT 3000"
+  ).all();
+ }catch(e){
+  if(!/no such table:\s*sace_measurement_versions/i.test(String(e.message??e)))throw e;
+  versioned=false; // legacy database before migration 0003
+  data=await env.DB.prepare(
+   "SELECT * FROM sace_station_published WHERE station_id=50 AND source='SGB/SACE' ORDER BY observed_at DESC LIMIT 3000"
+  ).all();
+ }
  const start=now-hours*60*60*1000;
- const points=(data.results??[]).filter(row=>{
-  const valid=allowedRow(row,now);
-  return valid&&Date.parse(row.observed_at)>=start&&Date.parse(row.observed_at)<=now+5*60000;
- }).map(row=>({observed_at:row.observed_at,level_cm:row.level_cm,
-   checked_at:row.checked_at,evidence_sha256:row.evidence_sha256}))
- .sort((a,b)=>Date.parse(a.observed_at)-Date.parse(b.observed_at));
- return {...base,points};
+ const unique=new Map();
+ for(const sourceRow of data.results??[]){
+  // The source/station context is schema-constrained, not a fabricated measurement.
+  const row=versioned?{...sourceRow,station_name:STATIONS.find(s=>s.id===sourceRow.station_id)?.name,
+    station_code:STATIONS.find(s=>s.id===sourceRow.station_id)?.code_ana??null,
+    source_url:SOURCE_URL,publication_url:REPORT_URL,
+    time_basis:'SACE GeoJSON fusoHorario=GMT-3'}:sourceRow;
+  if(!allowedRow(row,now)||Date.parse(row.observed_at)<start||
+    Date.parse(row.observed_at)>now+5*60000)continue;
+  // One point per timestamp. Keep separate sensor identities in the version ledger.
+  if(!unique.has(row.observed_at))unique.set(row.observed_at,{
+   observed_at:row.observed_at,level_cm:row.level_cm,checked_at:row.checked_at,
+   evidence_sha256:row.evidence_sha256});
+ }
+ return {...base,points:[...unique.values()].sort((a,b)=>
+   Date.parse(a.observed_at)-Date.parse(b.observed_at))};
 }
 
 export async function publicSaceSnapshot(env,now=Date.now()){
