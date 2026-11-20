@@ -114,9 +114,11 @@ async function readJSON(url,embedded){
  return response.json();
 }
 let running=false;
+let lastRefreshStartedAt=0;
 async function refresh(){
  if(running)return;
  running=true;
+ lastRefreshStartedAt=Date.now();
  $('refresh-message').textContent='Verificando publicações oficiais…';
  const [snap,stations]=await Promise.allSettled([
   readJSON('/api/snapshot',window.__P0_SNAPSHOT),
@@ -139,5 +141,14 @@ for(const b of document.querySelectorAll('[data-period]')){
 }
 $('refresh').addEventListener('click',refresh);
 clearHero();clearStations();refresh();
-if(!window.__P0_OFFLINE)setInterval(refresh,15*60*1000);
+if(!window.__P0_OFFLINE){
+ // A coleta oficial segue independente no Worker. A página sincroniza quando volta ao foco.
+ const checkOnReturn=()=>{
+  if(document.visibilityState==='visible'&&Date.now()-lastRefreshStartedAt>=60*1000)refresh();
+ };
+ document.addEventListener('visibilitychange',checkOnReturn);
+ window.addEventListener('focus',checkOnReturn);
+ window.addEventListener('pageshow',event=>{if(event.persisted)checkOnReturn()});
+ setInterval(()=>{if(document.visibilityState==='visible')refresh()},5*60*1000);
+}
 })();
