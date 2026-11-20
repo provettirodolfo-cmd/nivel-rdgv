@@ -43,6 +43,7 @@ async function fixtures(){
 async function migrate(db){
  db.exec(await readFile(new URL('./migrations/0001_mvp.sql',import.meta.url),'utf8'));
  db.exec(await readFile(new URL('./migrations/0002_sace_official.sql',import.meta.url),'utf8'));
+ db.exec(await readFile(new URL('./migrations/0003_sace_evolution.sql',import.meta.url),'utf8'));
 }
 test('P-A01 replay real 8/8: mesmo parser e hash', {skip:!DIR},async()=>{
  const {contract,rawByStation}=await fixtures();
@@ -62,7 +63,8 @@ test('contrato real → D1 → API /api/stations e /api/snapshot, 8/8', {skip:!D
  const output=await ingestOfficialReadings(DB,contract,{rawByStation,now:NOW});
  assert.equal(output.ok,true,JSON.stringify(output));
  assert.equal(output.stations.filter(s=>s.status==='published').length,8);
- assert.equal(DB.db.prepare('SELECT count(*) n FROM sace_station_published').get().n,8);
+ const publishedCount=DB.db.prepare('SELECT count(*) n FROM sace_station_published').get().n;
+ assert.ok(publishedCount>=8,'histórico completo do relatório conservado');
  assert.equal(DB.db.prepare('SELECT count(*) n FROM sace_evidence').get().n,8);
  const {payload}=await publicSaceStations({DB},NOW);
  assert.equal(payload.stations.filter(s=>s.reading).length,8);
@@ -84,7 +86,7 @@ test('contrato real → D1 → API /api/stations e /api/snapshot, 8/8', {skip:!D
  const state=await snapApi.json();assert.equal(state.reading.level_cm,257);
  const duplicated=await ingestOfficialReadings(DB,contract,{rawByStation,now:NOW});
  assert.equal(duplicated.ok,true);
- assert.equal(DB.db.prepare('SELECT count(*) n FROM sace_station_published').get().n,8);
+ assert.equal(DB.db.prepare('SELECT count(*) n FROM sace_station_published').get().n,publishedCount);
 });
 test('falha parcial preserva cota antiga, consulta tem estado separado', {skip:!DIR},async()=>{
  const {contract,rawByStation}=await fixtures(),DB=d1();
@@ -144,7 +146,7 @@ test('zero publicado é legítimo; sem cota jamais vira zero', {skip:!DIR},async
  assert.equal((await publicSaceSnapshot({DB},NOW)).snapshot.reading.level_cm,0);
  assert.equal((await publicSaceStations({DB},NOW)).payload.stations.find(s=>s.id===50).last_query.status,'unavailable');
 });
-test('backend: um GET cadastro + oito POST, nenhum fetch de navegador, slot 15m', {skip:!DIR},async()=>{
+test('backend: um GET cadastro + oito POST, nenhum fetch de navegador, slot de 15m preservado', {skip:!DIR},async()=>{
  const {rawByStation,geo}=await fixtures(),DB=d1();await migrate(DB);
  let calls=0,posts=0;
  const fetchImpl=async (url,init)=>{
@@ -156,6 +158,8 @@ test('backend: um GET cadastro + oito POST, nenhum fetch de navegador, slot 15m'
  };
  const clock=()=>Date.parse('2026-11-19T12:18:00Z');
  assert.equal(slotAt(clock()),'2026-11-19T12:15:00.000Z');
+ assert.equal(slotAt(Date.parse('2026-11-19T12:14:59Z')),'2026-11-19T12:00:00.000Z');
+ assert.equal(slotAt(Date.parse('2026-11-19T12:20:00Z')),'2026-11-19T12:15:00.000Z');
  const result=await runSaceCycle({DB,COLLECTION_ENABLED:'true'},{clock,fetchImpl,pauseMs:0});
  assert.equal(result.status,'FINISHED',JSON.stringify(result));
  assert.equal(result.ingestion.stations.filter(s=>s.status==='published').length,8);
@@ -232,7 +236,7 @@ test('DOM da página de metrô: oito paradas, cotas oficiais, idade, falhas, sem
  const original=await readFile(new URL('./site/estacoes.js',import.meta.url),'utf8');
  runInNewContext(original,{document,fetch:fakeFetch,setInterval:(_,ms)=>{period=ms},Date,Intl,Number,String,Set,Map,Math,Error});
  await new Promise(resolve=>setImmediate(resolve));
- assert.equal(period,900000);
+ assert.equal(period,900000); // O estacoes.js legado preserva polling 15m; P0 tem polling proprio de 5m.
  assert.deepEqual(calls,['/api/stations']);
  for(const st of STATIONS){
   const texts=stations.get(st.id).children.map(x=>x.textContent).join(' | ');
