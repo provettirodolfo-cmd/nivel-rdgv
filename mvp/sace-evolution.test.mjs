@@ -78,9 +78,41 @@ test('janelas móveis e relatório modificado não provocam falso conflito',asyn
  assert.equal(count(sql,'sace_station_published'),2);
  assert.equal(count(sql,'sace_measurement_revisions'),2);
  assert.equal(count(sql,'sace_evidence'),2);
- assert.equal(count(sql,'sace_evidence_receipts'),3);
+ assert.equal(count(sql,'sace_evidence_receipts'),2);
  await ingest(DB,raw('GV Cota (cm) GOES',250,'17:00',true),stamp(0));
  assert.equal(count(sql,'sace_measurement_revisions'),2);
+});
+
+test('janela DWR com hash alterado e medições idênticas não grava recibos nem projeções',async()=>{
+ const {sql,DB}=openDb();
+ sql.exec(`CREATE TABLE p2_write_audit(kind TEXT NOT NULL);
+ CREATE TRIGGER p2_receipt_audit AFTER INSERT ON sace_evidence_receipts
+ BEGIN INSERT INTO p2_write_audit(kind) VALUES('receipt'); END;
+ CREATE TRIGGER p2_projection_insert_audit AFTER INSERT ON sace_station_published
+ BEGIN INSERT INTO p2_write_audit(kind) VALUES('projection_insert'); END;
+ CREATE TRIGGER p2_projection_update_audit AFTER UPDATE ON sace_station_published
+ BEGIN INSERT INTO p2_write_audit(kind) VALUES('projection_update'); END;`);
+ await ingest(DB,raw('GV Cota (cm) GOES',250,'17:00',true));
+ assert.equal(count(sql,'sace_evidence_receipts'),2);
+ sql.exec('DELETE FROM p2_write_audit');
+ // Mesmas duas medições, somente a ordem das colunas e o hash bruto mudaram.
+ await ingest(DB,raw('GV Cota (cm) GOES',250,'17:00',true,true),stamp(0));
+ await ingest(DB,raw('GV Cota (cm) GOES',250,'17:00',true,true),stamp(0));
+ assert.equal(count(sql,'p2_write_audit'),0);
+ assert.equal(count(sql,'sace_measurement_revisions'),2);
+ assert.equal(count(sql,'sace_evidence_receipts'),2);
+ assert.equal(count(sql,'sace_station_published'),2);
+ // D1 ainda armazena o corpo bruto; migração ao mestre Drive permanece pendente.
+ assert.equal(count(sql,'sace_evidence'),2);
+});
+
+test('correção retroativa causa apenas um novo recibo e uma projeção delta',async()=>{
+ const {sql,DB}=openDb();
+ await ingest(DB,raw('GV Cota (cm) GOES',250,'17:00',true,false,200));
+ const before=sql.prepare('SELECT COUNT(*) AS n FROM sace_evidence_receipts').get().n;
+ await ingest(DB,raw('GV Cota (cm) GOES',250,'17:00',true,false,201),stamp(0));
+ assert.equal(count(sql,'sace_evidence_receipts')-before,1);
+ assert.equal(sql.prepare("SELECT level_cm FROM sace_station_published WHERE observed_at='2026-11-19T16:00:00-03:00'").get().level_cm,201);
 });
 
 test('correção antiga dentro da janela SACE vira revisão mesmo sem mudar a última leitura',async()=>{

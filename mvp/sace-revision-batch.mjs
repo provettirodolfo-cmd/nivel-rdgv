@@ -34,7 +34,9 @@ const projectionUpsert='ON CONFLICT(station_id,source,observed_at) DO UPDATE SET
  'checked_at=excluded.checked_at,evidence_sha256=excluded.evidence_sha256,'+
  'evidence_ref=excluded.evidence_ref,source_sensor=excluded.source_sensor,'+
  'warnings_json=excluded.warnings_json,ingested_at=excluded.ingested_at '+
- 'WHERE excluded.checked_at>=sace_station_published.checked_at';
+ 'WHERE excluded.checked_at>=sace_station_published.checked_at '+
+ 'AND (excluded.level_cm!=sace_station_published.level_cm OR '+
+      'excluded.source_sensor!=sace_station_published.source_sensor)';
 
 /** Build all writes for one attested DWR response; do not run them separately. */
 export async function buildSaceRevisionBatch(db,r,report,checkedAt,ingestedAt){
@@ -79,17 +81,31 @@ export async function buildSaceRevisionBatch(db,r,report,checkedAt,ingestedAt){
  for(const row of entries){
   const key=keyOf(row),old=last.get(key);
   const revision_no=old?.level_cm===row.level_cm?old.revision_no:(old?.revision_no??0)+1;
-  if(!old||old.level_cm!==row.level_cm)revisions.push({...row,revision_no});
-  receipts.push({...row,revision_no,first_checked_at:checkedAt});
+  if(!old||old.level_cm!==row.level_cm){
+   revisions.push({...row,revision_no});
+   // A moving DWR hash is provenance, not a new measurement receipt.
+   receipts.push({...row,revision_no,first_checked_at:checkedAt});
+  }
   const k=dataKey(row);
   if(!byTime.has(k))byTime.set(k,[]);
   byTime.get(k).push(row);
  }
+ // The query timestamp lives in sace_station_checks; do not rewrite unchanged history.
+ const existingProjection=await db.prepare(
+  'SELECT observed_at,source_sensor,level_cm,checked_at '+
+  'FROM sace_station_published WHERE station_id=? AND source=? '+
+  'AND observed_at>=? AND observed_at<=?')
+  .bind(r.station_id,SOURCE,oldest,newest).all();
+ const existingByTime=new Map((existingProjection.results??[]).map(row=>[row.observed_at,row]));
  const projected=[];
  for(const group of byTime.values()){
   // Never pick an arbitrary sensor when contemporaneous cotas disagree.
   if(new Set(group.map(row=>row.level_cm)).size!==1)continue;
-  projected.push(group.find(row=>row.source_sensor===r.source_sensor)??group[0]);
+  const selected=group.find(row=>row.source_sensor===r.source_sensor)??group[0];
+  const old=existingByTime.get(selected.observed_at);
+  if(old&&old.level_cm===selected.level_cm&&old.source_sensor===selected.source_sensor)continue;
+  if(old&&Date.parse(old.checked_at)>Date.parse(selected.checked_at))continue;
+  projected.push(selected);
  }
  const statements=[];
  const revisionInsert=insertJson(db,'sace_measurement_revisions',revisionFields,revisions);
