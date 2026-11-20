@@ -19,17 +19,17 @@ Data: 19/11/2026. Estado: desenho e implementação de ingestão em branch isola
 ## Banco mestre consolidado no Google Drive, proposta de sincronização
 - Local institucional existente: `Meu Drive/GPT/NIVEL RDGV`. Os registros históricos mestres deverão ser materializados de forma reprodutível e versionada em arquivos/datasets sob a estrutura habitual do projeto, com manifesto (source, station, sensor, UTC/local, revision, SHA, bytes, schema_version, captured_at, exported_at, origem D1, checksum).
 - O Drive atua como arquivo mestre auditável e de longa duração após existir exportador/reconciliador implementado, testado e monitorado. Hoje o programa publica D1; **não existe neste PR sincronização automática Drive-D1**.
-- O Cloudflare D1 continua espelho operacional consultado pelo site e base de coleta em tempo real: não bloquear o cron por indisponibilidade do Drive. Exportações incrementais autenticadas, idempotentes, com checkpoint e readback, sem credenciais em arquivos públicos.
+- O Cloudflare D1 continua espelho operacional consultado pelo site e base de coleta em tempo real: não bloquear o cron operacional vigente por indisponibilidade do Drive. Exportações incrementais autenticadas, idempotentes, com checkpoint e readback, sem credenciais em arquivos públicos.
 - Na reconciliação, chave primária (fonte, estação, sensor, horário, revisão); comparar SHA da evidência bruta para integridade; divergência de valor deve virar revisão documentada, nunca substituição destrutiva no mestre. Dados de outras fontes (SAAE/Defesa Civil/ANA) terão identidades e referenciais separados, sem fusão implícita de datums.
 - Proposta de contratos para fase do sincronizador: `nivel-rdgv.observation-version.v1` e `nivel-rdgv.raw-evidence.v1`; exigir testes de reprocessamento histórico, checkpoints, cópia completa, custo e limites, antes de ativar.
 
 ## Ordem para entrega segura
 1. CI/testes Node de novas revisões + replay DWR real 8/8; `git diff --check`.
 2. Testar migração 0003 contra cópia D1, contagem e readback antes/depois; **não aplicar remotamente enquanto o Worker atual não for compatível**.
-3. Deploy coordenado: backup remoto, migração D1, publicação do Worker compatível, verificação de leituras e cron de 15 minutos, rollback somente de código (dados aditivos ficam).
+3. Deploy coordenado: backup remoto, migração D1, publicação do Worker compatível, verificação de leituras e do intervalo do cron operacional vigente (5 min na branch PR #7, conferir trigger remoto antes do deploy), rollback somente de código (dados aditivos ficam).
 4. Implementar exportação incremental ao Drive e conferência Drive x D1 em tarefa distinta, sem alterar site/cron enquanto ainda não estiver testada.
 
 ## Estado verificável em 19/11/2026
 - Implementação e migração em branch isolada `feat/p2-sace-revisoes-20261119`.
-- Evidência inicial: 55/55 testes Node PASS, 0 FAIL, incluindo provas reais de oito estações. Não significa que 0003 ou o sincronizador tenham sido implantados.
-- Projeto vivo P0 publicado com cron e histórico; P1/R01 (regra SAI e interface histórica) é prioridade independente, não será sobrescrito por este trabalho P2.
+- Evidência após integração com a HEAD atual PR #7: 59/59 testes Node PASS, 0 FAIL, incluindo provas reais de oito estações. Merge local 9d9c80f. Não significa que 0003 ou o sincronizador tenham sido implantados.
+- Projeto vivo P0 publicado com cron e histórico; P1/R01 (regra SAI e interface histórica) é prioridade independente, não será sobrescrito por este trabalho P2. A mudança PR #7 para slot lógico de 5 minutos foi preservada; não afirmar que foi aplicada ao remoto sem readback.
