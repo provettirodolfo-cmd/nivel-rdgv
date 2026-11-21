@@ -3,6 +3,7 @@
 import {STATIONS} from './stations.mjs';
 import {CONTRACT,SOURCE_URL,GEOJSON_URL,REPORT_URL,parseDwrHtml,parseReport,decideReading} from './sace-core.mjs';
 import {evidenceDigest,ingestOfficialReadings} from './sace-ingest.mjs';
+import {stageSaceCloudMaster,loadSaceCloudMaster} from './sace-cloud-master.mjs';
 export const SLOT_MS=15*60*1000;
 export const slotAt=time=>new Date(Math.floor(time/SLOT_MS)*SLOT_MS).toISOString();
 const delay=ms=>new Promise(resolve=>setTimeout(resolve,ms));
@@ -85,14 +86,32 @@ export async function runSaceCycle(env,{clock=Date.now,slotTime=null,fetchImpl=f
  const slot=slotAt(slotTime??clock());
  const reserve=await env.DB.prepare("INSERT OR IGNORE INTO sace_cycle_runs(cycle_slot,started_at,status) VALUES(?,?,'STARTED')")
   .bind(slot,clockISO(clock)).run();
- if(reserve.meta.changes!==1)return {status:'ALREADY_RESERVED',slot,requests:0};
+ let retryErrorSlot=false;
+ if(reserve.meta.changes!==1){
+  // Only a cloud-backed ERROR slot can be reopened. Completed or active slots
+  // remain idempotently reserved. No rewriting history in legacy mode.
+  if(env.GDRIVE_MASTER_ENABLED!=='true')return {status:'ALREADY_RESERVED',slot,requests:0};
+  const retry=await env.DB.prepare(
+   "UPDATE sace_cycle_runs SET status='STARTED',started_at=?,finished_at=NULL "+
+   "WHERE cycle_slot=? AND status='ERROR'").bind(clockISO(clock),slot).run();
+  if(retry.meta.changes!==1)return {status:'ALREADY_RESERVED',slot,requests:0};
+  retryErrorSlot=true;
+ }
  try{
-  const {contract,rawByStation}=await collectBackendCycle({clock,fetchImpl,pauseMs});
-  const outcome=await ingestOfficialReadings(env.DB,contract,{rawByStation,now:clock(),cycleSlot:slot});
+  // On recovery, replay the exact verified Drive journal instead of fetching
+  // a different SACE response and colliding with an immutable slot.
+  const recovered=retryErrorSlot?await loadSaceCloudMaster(env,{slot,fetchImpl,now:clock()}):null;
+  const collected=recovered??await collectBackendCycle({clock,fetchImpl,pauseMs});
+  const {contract,rawByStation}=collected;
+  // Fail closed: the cloud master must durably read back before D1 is touched.
+  const staged=recovered??(env.GDRIVE_MASTER_ENABLED==='true'?
+   await stageSaceCloudMaster(env,{slot,contract,rawByStation,fetchImpl,now:clock()}):null);
+  const outcome=await ingestOfficialReadings(env.DB,staged?.contract??contract,
+   {rawByStation,now:clock(),cycleSlot:slot,mirrorOnly:Boolean(staged)});
   const status=outcome.ok?(outcome.stations.every(s=>s.status==='published')?'FINISHED':'PARTIAL'):'ERROR';
   await env.DB.prepare('UPDATE sace_cycle_runs SET status=?,finished_at=? WHERE cycle_slot=?')
    .bind(status,clockISO(clock),slot).run();
-  return {status,slot,ingestion:outcome};
+  return {status,slot,ingestion:outcome,...(staged?{master:staged.master}:{})};
  }catch(e){
   await env.DB.prepare('UPDATE sace_cycle_runs SET status=?,finished_at=? WHERE cycle_slot=?')
    .bind('ERROR',clockISO(clock),slot).run();

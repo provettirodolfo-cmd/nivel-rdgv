@@ -76,7 +76,7 @@ const checkQuery=()=>('INSERT INTO sace_station_checks(station_id,checked_at,sta
  'error_detail=excluded.error_detail,evidence_sha256=excluded.evidence_sha256,cycle_slot=excluded.cycle_slot '+
  'WHERE excluded.checked_at>=sace_station_checks.checked_at');
 /** rawByStation: Map(id => {bytes:Uint8Array,httpStatus:200}); obrigatório para publicar. */
-export async function ingestOfficialReadings(db,contract,{rawByStation=new Map(),now=Date.now(),cycleSlot=null}={}){
+export async function ingestOfficialReadings(db,contract,{rawByStation=new Map(),now=Date.now(),cycleSlot=null,mirrorOnly=false}={}){
  const head=validateOfficialContract(contract,now);
  if(!head.valid) return {ok:false,reason:head.reason,stations:[]};
  const result=[];
@@ -99,9 +99,11 @@ export async function ingestOfficialReadings(db,contract,{rawByStation=new Map()
   try{
    const statements=[];
    if(effectiveStatus==='published'){
-    const delta=await buildSaceRevisionBatch(db,r,attested.report,checkedAt,new Date(now).toISOString());
+    const delta=await buildSaceRevisionBatch(db,r,attested.report,checkedAt,new Date(now).toISOString(),{mirrorOnly});
     statements.push(...delta.statements);
-    statements.push(db.prepare('INSERT OR IGNORE INTO sace_evidence(evidence_sha256,station_id,checked_at,body) VALUES(?,?,?,?)')
+    // Cloud master has the verified raw DWR and immutable cycle journal.
+    // D1 remains a public projection only; legacy mode retains old behavior.
+    if(!mirrorOnly)statements.push(db.prepare('INSERT OR IGNORE INTO sace_evidence(evidence_sha256,station_id,checked_at,body) VALUES(?,?,?,?)')
       .bind(r.evidence_sha256,st.id,checkedAt,new TextDecoder().decode(attested.bytes)));
    }
    statements.push(db.prepare(checkQuery()).bind(...checks));

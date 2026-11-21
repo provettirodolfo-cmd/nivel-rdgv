@@ -39,7 +39,7 @@ const projectionUpsert='ON CONFLICT(station_id,source,observed_at) DO UPDATE SET
       'excluded.source_sensor!=sace_station_published.source_sensor)';
 
 /** Build all writes for one attested DWR response; do not run them separately. */
-export async function buildSaceRevisionBatch(db,r,report,checkedAt,ingestedAt){
+export async function buildSaceRevisionBatch(db,r,report,checkedAt,ingestedAt,{mirrorOnly=false}={}){
  const unique=new Map(),ambiguous=new Set();
  for(const item of report.readings){
   const observed_at=item.observed_at_local+'-03:00';
@@ -67,7 +67,7 @@ export async function buildSaceRevisionBatch(db,r,report,checkedAt,ingestedAt){
  const entries=[...unique.values()].sort((a,b)=>a.observed_at.localeCompare(b.observed_at)||
   a.source_sensor.localeCompare(b.source_sensor));
  const oldest=entries[0].observed_at,newest=entries.at(-1).observed_at;
- const prior=await db.prepare('SELECT source_sensor,observed_at,revision_no,level_cm '+
+ const prior=mirrorOnly?{results:[]}:await db.prepare('SELECT source_sensor,observed_at,revision_no,level_cm '+
   'FROM sace_measurement_revisions WHERE station_id=? AND source=? '+
   'AND observed_at>=? AND observed_at<=? '+
   'ORDER BY source_sensor,observed_at,revision_no DESC')
@@ -111,8 +111,8 @@ export async function buildSaceRevisionBatch(db,r,report,checkedAt,ingestedAt){
  const revisionInsert=insertJson(db,'sace_measurement_revisions',revisionFields,revisions);
  const receiptInsert=insertJson(db,'sace_evidence_receipts',receiptFields,receipts,'IGNORE');
  const projectionInsert=insertJson(db,'sace_station_published',publishedFields,projected,projectionUpsert);
- if(revisionInsert)statements.push(revisionInsert);
- if(receiptInsert)statements.push(receiptInsert);
+ if(!mirrorOnly&&revisionInsert)statements.push(revisionInsert);
+ if(!mirrorOnly&&receiptInsert)statements.push(receiptInsert);
  if(projectionInsert)statements.push(projectionInsert);
  return {statements,accepted:entries.length,revisions:revisions.length,
   ambiguous:ambiguous.size,projected:projected.length};
