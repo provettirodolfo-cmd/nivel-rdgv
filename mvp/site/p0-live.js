@@ -27,10 +27,10 @@ function isValidSnapshot(data){
 }
 function refFor(levelCm){
  if(!Number.isFinite(levelCm)||levelCm<338||levelCm>365)
-  return {hero:'Sem estimativa',card:'—',type:'Sem estimativa válida fora da faixa R01',method:'Sem leitura local integrada. R01 exploratória só se aplica entre 3,38 m e 3,65 m CPRM. Não extrapolamos.'};
+  return {hero:'Sem estimativa',card:'—',type:'Sem estimativa válida fora da faixa R01',method:'Referencial SAI / SAAE: sem leitura local integrada. Regra exploratória R01 (CPRM/SGB − 1,44 m) somente entre 3,38 m e 3,65 m CPRM. Fora dessa faixa, sem estimativa. Não é conversão oficial.'};
  return {hero:'≈ '+meters(levelCm-144),card:'≈ '+meters(levelCm-144),
-  type:'Estimativa NIVEL RDGV R01, não oficial',
-  method:'Estimativa exploratória R01: CPRM − 1,44 m, somente para CPRM de 3,38 a 3,65 m, baseada em equivalências publicadas em janeiro/2026. Não é leitura SAAE nem calibração oficial.'};
+  type:'Referencial SAI / SAAE estimado R01, não oficial',
+  method:'Referencial SAI / SAAE estimado (R01) ≈ CPRM/SGB medido − 1,44 m, somente para CPRM de 3,38 m a 3,65 m, conforme equivalências de janeiro/2026. É estimativa NIVEL RDGV, não leitura SAAE nem conversão oficial homologada.'};
 }
 function updateRefs(levelCm){
  const r=refFor(levelCm);
