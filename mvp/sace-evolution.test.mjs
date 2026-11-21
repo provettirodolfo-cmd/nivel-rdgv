@@ -62,9 +62,9 @@ async function add(DB,body,when=stamp(-60000)){
  const result=await ingestOfficialReadings(DB,await packet(body,when),{now:NOW});
  return result;
 }
-async function ingest(DB,body,when=stamp(-60000)){
+async function ingest(DB,body,when=stamp(-60000),now=NOW){
  const {contract,rawByStation}=await packet(body,when);
- const result=await ingestOfficialReadings(DB,contract,{rawByStation,now:NOW});
+ const result=await ingestOfficialReadings(DB,contract,{rawByStation,now});
  assert.equal(result.ok,true,JSON.stringify(result));
  assert.equal(result.stations.find(r=>r.station_id===50).status,'published',JSON.stringify(result));
  return result;
@@ -97,7 +97,10 @@ test('janela DWR com hash alterado e medições idênticas não grava recibos ne
  sql.exec('DELETE FROM p2_write_audit');
  // Mesmas duas medições, somente a ordem das colunas e o hash bruto mudaram.
  // Simula 96 slots consecutivos de 15 min com medidas oficiais idênticas.
- for(let i=0;i<96;i++)await ingest(DB,raw('GV Cota (cm) GOES',250,'17:00',true,true),stamp(0));
+ for(let i=0;i<96;i++){
+  const at=stamp(i*15*60*1000);
+  await ingest(DB,raw('GV Cota (cm) GOES',250,'17:00',true,true),at,Date.parse(at));
+ }
  assert.equal(count(sql,'p2_write_audit'),0);
  assert.equal(count(sql,'sace_measurement_revisions'),2);
  assert.equal(count(sql,'sace_evidence_receipts'),2);
