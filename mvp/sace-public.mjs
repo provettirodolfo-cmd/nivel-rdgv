@@ -76,7 +76,10 @@ export async function publicSaceSnapshot(env,now=Date.now()){
  };
  const candidate={
   schema:'nivel-rdgv.publication.v1',station_code:'56850000',source:'SGB/SACE',
-  source_url:SOURCE_URL,status:'published',checked_at:r.checked_at,
+  source_url:SOURCE_URL,status:'published',
+  // Query time advances on each successful poll without rewriting unchanged history.
+  checked_at:gv.last_query?.checked_at&&
+    Date.parse(gv.last_query.checked_at)>=Date.parse(r.checked_at)?gv.last_query.checked_at:r.checked_at,
   reading,last_query:gv.last_query
  };
  return {configured,snapshot:visibleSnapshot(candidate,now)};

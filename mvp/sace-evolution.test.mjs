@@ -109,6 +109,22 @@ test('janela DWR com hash alterado e medições idênticas não grava recibos ne
  assert.equal(count(sql,'sace_evidence'),2);
 });
 
+test('última consulta avança no snapshot sem regravar a medição oficial',async()=>{
+ const {sql,DB}=openDb();
+ const record=raw('GV Cota (cm) GOES',250,'17:00',true);
+ await ingest(DB,record,stamp(-60000));
+ const old=await publicSaceSnapshot({DB},NOW);
+ const before=sql.prepare('SELECT checked_at FROM sace_station_published WHERE station_id=50 ORDER BY observed_at DESC LIMIT 1').get().checked_at;
+ await ingest(DB,record,stamp(0));
+ const current=await publicSaceSnapshot({DB},NOW);
+ assert.equal(current.snapshot.checked_at,stamp(0));
+ assert.equal(current.snapshot.last_query.checked_at,stamp(0));
+ assert.equal(current.snapshot.reading.level_cm,250);
+ assert.equal(current.snapshot.reading.observed_at,old.snapshot.reading.observed_at);
+ assert.equal(sql.prepare('SELECT checked_at FROM sace_station_published WHERE station_id=50 ORDER BY observed_at DESC LIMIT 1').get().checked_at,before);
+ assert.equal(count(sql,'sace_measurement_revisions'),2);
+});
+
 test('correção retroativa causa apenas um novo recibo e uma projeção delta',async()=>{
  const {sql,DB}=openDb();
  await ingest(DB,raw('GV Cota (cm) GOES',250,'17:00',true,false,200));
