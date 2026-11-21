@@ -29,3 +29,15 @@ O armazenamento integral durável pertence ao Google Drive. D1 é apenas espelho
 5. Só então proceder a retenção reduzida no D1, sem apagar evidência antes de prova de recuperação integral via Drive.
 
 Proibição: sem nova arquitetura paralela, sem colocar máquina local como executor permanente, sem plano pago, sem inventar medição, sem alterar P0 aprovado, sem sobrescrever worktree IA00 modificada.
+
+## Adendo de reconciliação incremental após retomada, 20/11/2026
+- O primeiro cron pós-reset (21h BRT, slot 2026-11-21T00:00:00Z) terminou FINISHED com started_at 00:00:44.917Z e finished_at 00:01:16.803Z.
+- A API voltou de 233 cm (medição 09h15) para 227 cm (medição oficial 20h15), confirmada em coleta direta SGB/SACE de oito estações com 8/8 publicadas.
+- Comparação D1 antes/depois: ciclos 123->124; raw evidence 400->408 (+8); receipts 27.261->27.609 (+348); revisões 1.032->1.380 (+348); projeções 1.032->1.380 (+348). Incremento inclui backlog de 11h, não é custo do ciclo regular de 15min.
+- Export remoto posterior: `G:\Meu Drive\GPT\NIVEL RDGV\evidencias\D1_P2_POSTHOTFIX_20261120_210202.sql`, 23.306.528 bytes, SHA-256 `79ABABB553DDCCB92CEB6455C073275EE55C28F2A746E325DD8FE6093FE883ED`.
+- `mvp/d1-drive-increment.mjs` produziu, a partir do snapshot mestre anterior e do D1 posterior, somente 1.053 novas linhas e oito atualizações de checks, sem copiar novamente a tabela integral de recibos, em 41 partições JSONL e novo manifesto imutável. Readback reconstituiu integralmente o SQL posterior em SQLite isolado, com hashes e contagens equivalentes.
+- Incremento Drive real: `G:\Meu Drive\GPT\NIVEL RDGV\originais\BANCO_MESTRE_SACE\D1_INCREMENT_5583296be321_79ababb553ddccb9`.
+- URL cloud: https://drive.google.com/drive/folders/1QRME0hmBzu7CUvpcJDKYD393P7GIx313. Conector Drive confirmou manifesto e 41 partições no cloud.
+- SHA-256 manifesto delta: `2fd221d94e55341ec2115d0a0605cd4b2c03d8eb230bb70fb2909064369ed5fb`.
+- Teste do incremento: duplicar o mesmo input gera reused=true, sem escrita; alterações ao histórico anterior bloqueadas; adulteração de partição rejeitada.
+- Isso prova conciliação incremental manual pontual e recuperação, mas a coleta/gravação mestre Drive independente de computador local segue pendente por ausência de autenticação OAuth em nuvem. A produção D1 ainda armazena o histórico bruto; não pode ser reduzida até cloud end-to-end comprovado.
