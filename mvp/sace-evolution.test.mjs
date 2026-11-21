@@ -96,8 +96,8 @@ test('janela DWR com hash alterado e medições idênticas não grava recibos ne
  assert.equal(count(sql,'sace_evidence_receipts'),2);
  sql.exec('DELETE FROM p2_write_audit');
  // Mesmas duas medições, somente a ordem das colunas e o hash bruto mudaram.
- await ingest(DB,raw('GV Cota (cm) GOES',250,'17:00',true,true),stamp(0));
- await ingest(DB,raw('GV Cota (cm) GOES',250,'17:00',true,true),stamp(0));
+ // Simula 96 slots consecutivos de 15 min com medidas oficiais idênticas.
+ for(let i=0;i<96;i++)await ingest(DB,raw('GV Cota (cm) GOES',250,'17:00',true,true),stamp(0));
  assert.equal(count(sql,'p2_write_audit'),0);
  assert.equal(count(sql,'sace_measurement_revisions'),2);
  assert.equal(count(sql,'sace_evidence_receipts'),2);
