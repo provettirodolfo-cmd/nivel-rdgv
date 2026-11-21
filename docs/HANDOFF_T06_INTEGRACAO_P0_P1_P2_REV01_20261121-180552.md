@@ -7,6 +7,7 @@ GOVERNANTE: RIZOMA
 MACROATIVIDADE: T06, prompt técnico principal ÚNICO, incluindo P0 + P1 + P2.
 STATUS: PARTIAL, INCREMENTO DE CÓDIGO CONFIRMADO; SEM MERGE OU DEPLOY T06.
 DOCUMENTAÇÃO OFICIAL: Meu Drive / GPT / NIVEL RDGV / docs
+URL READBACK CLOUD: https://docs.google.com/document/d/11aXKm5CTKGoWhxe78bC1zx5Oxe9JSOAM/edit
 REPOSITÓRIO: https://github.com/provettirodolfo-cmd/nivel-rdgv
 
 ## 1. Fontes e diagnóstico inicial
@@ -60,7 +61,7 @@ TESTES: Node 24, 74 testes totais, 65 PASS, 0 FAIL, 9 SKIP; 6 testes diretamente
 | GitHub | PASS | Branch real, commits e push verificados; 10 PRs antigas preservadas |
 | Cloudflare | PARTIAL | Version ID e data/100% confirmados; correspondência SHA e Deployment ID NOT_VERIFIED |
 | Operação | PARTIAL | D1 consulta recente read-only; dois ciclos completos Drive cloud e quota diária ainda não comprovados |
-| Documentação | PASS LOCAL / READBACK DRIVE EM VERIFICAÇÃO | Arquivo gravado e relido no caminho oficial G:, com SHA-256 em manifesto .sha256 adjacente; confirmar também sincronização Drive web |
+| Documentação | PASS | Handoff gravado e relido no G:, localizado e recuperado pelo conector Google Drive sob ID 11aXKm5CTKGoWhxe78bC1zx5Oxe9JSOAM; SHA-256 em manifesto adjacente e espelho GitHub |
 
 ## 5. Limites e próximos passos dentro da mesma T06
 - Não há PASS integral da T06. Não autorizar T07 automaticamente.
