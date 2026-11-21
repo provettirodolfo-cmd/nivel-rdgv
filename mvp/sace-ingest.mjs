@@ -1,6 +1,7 @@
 // MVP01-B: fronteira de confiança entre contrato P-A01 e D1 de ENSAIO.
 import {STATIONS,SOURCE_URL} from './stations.mjs';
 import {CONTRACT,REPORT_URL,parseDwrHtml,parseReport,decideReading} from './sace-core.mjs';
+import {buildSaceRevisionBatch} from './sace-revision-batch.mjs';
 export const MAX_LEVEL_CM=2000; // interseção dos limites originais 0..2000 e 0..10000
 const BY_ID=new Map(STATIONS.map(s=>[s.id,s]));
 const HEX=/^[a-f0-9]{64}$/i;
@@ -58,25 +59,22 @@ async function replay(r,proof){
  if(bytes.byteLength<1||bytes.byteLength>524288)return error('RAW_EVIDENCE_SIZE');
  if(proof.httpStatus!==200)return error('HTTP_NOT_200');
  if(await evidenceDigest(bytes)!==r.evidence_sha256.toLowerCase())return error('EVIDENCE_SHA256_MISMATCH');
+ let report;
  try{
-  const report=parseReport(parseDwrHtml(new TextDecoder('utf-8',{fatal:true}).decode(bytes)));
+  report=parseReport(parseDwrHtml(new TextDecoder('utf-8',{fatal:true}).decode(bytes)));
   const checked=decideReading(report,'GMT-3',r.checked_at);
   if(checked.status!=='published'||checked.level_cm!==r.level_cm||
      checked.observed_at!==r.observed_at||checked.observed_at_raw!==r.observed_at_raw||
      checked.source_sensor!==r.source_sensor||checked.time_basis!==r.time_basis||
      JSON.stringify(checked.warnings??[])!==JSON.stringify(r.warnings??[]))return error('RAW_REPLAY_MISMATCH');
  }catch{return error('RAW_REPLAY_INVALID')}
- return {valid:true,bytes};
+ return {valid:true,bytes,report};
 }
 const checkQuery=()=>('INSERT INTO sace_station_checks(station_id,checked_at,status,error_code,error_detail,evidence_sha256,cycle_slot) '+
  'VALUES(?,?,?,?,?,?,?) ON CONFLICT(station_id) DO UPDATE SET '+
  'checked_at=excluded.checked_at,status=excluded.status,error_code=excluded.error_code,'+
  'error_detail=excluded.error_detail,evidence_sha256=excluded.evidence_sha256,cycle_slot=excluded.cycle_slot '+
  'WHERE excluded.checked_at>=sace_station_checks.checked_at');
-const insertQuery=()=>('INSERT OR IGNORE INTO sace_station_published '+
- '(station_id,source,observed_at,level_cm,observed_at_raw,checked_at,source_url,publication_url,'+
- 'evidence_sha256,evidence_ref,source_sensor,time_basis,station_name,station_code,warnings_json,ingested_at) '+
- 'VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)');
 /** rawByStation: Map(id => {bytes:Uint8Array,httpStatus:200}); obrigatório para publicar. */
 export async function ingestOfficialReadings(db,contract,{rawByStation=new Map(),now=Date.now(),cycleSlot=null}={}){
  const head=validateOfficialContract(contract,now);
@@ -92,13 +90,7 @@ export async function ingestOfficialReadings(db,contract,{rawByStation=new Map()
    attested=await replay(r,proof);
    if(!attested.valid)issue=attested.reason;
   }
-  if(!issue&&r.status==='published'){
-   try{
-    const old=await db.prepare('SELECT level_cm,evidence_sha256 FROM sace_station_published WHERE station_id=? AND source=? AND observed_at=?')
-     .bind(st.id,'SGB/SACE',r.observed_at).first();
-    if(old&&(old.level_cm!==r.level_cm||old.evidence_sha256!==r.evidence_sha256))issue='CONFLICTING_REPUBLICATION';
-   }catch{issue='D1_READ_ERROR'}
-  }
+  // Validated report readings are deduplicated and versioned by source, station, sensor and time.
   const effectiveStatus=issue?'invalid':r.status;
   const checkedAt=ISO(r?.checked_at)&&Date.parse(r.checked_at)<=now+300000?
    new Date(r.checked_at).toISOString():new Date(now).toISOString();
@@ -107,10 +99,8 @@ export async function ingestOfficialReadings(db,contract,{rawByStation=new Map()
   try{
    const statements=[];
    if(effectiveStatus==='published'){
-    statements.push(db.prepare(insertQuery()).bind(st.id,'SGB/SACE',r.observed_at,r.level_cm,
-      r.observed_at_raw,checkedAt,r.source_url,r.publication_url,r.evidence_sha256,
-      r.evidence_ref??null,r.source_sensor,r.time_basis,r.station_name,r.station_code,
-      JSON.stringify(r.warnings??[]),new Date(now).toISOString()));
+    const delta=await buildSaceRevisionBatch(db,r,attested.report,checkedAt,new Date(now).toISOString());
+    statements.push(...delta.statements);
     statements.push(db.prepare('INSERT OR IGNORE INTO sace_evidence(evidence_sha256,station_id,checked_at,body) VALUES(?,?,?,?)')
       .bind(r.evidence_sha256,st.id,checkedAt,new TextDecoder().decode(attested.bytes)));
    }

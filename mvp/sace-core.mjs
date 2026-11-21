@@ -20,13 +20,16 @@ export function parseReport(html){
  const rows=[...html.matchAll(/<tr\b[^>]*>([\s\S]*?)<\/tr>/gi)]
   .map(m=>[...m[1].matchAll(/<td\b[^>]*>([\s\S]*?)<\/td>/gi)].map(c=>strip(c[1])))
   .filter(c=>c.length>=3);
- const header=rows.findIndex(r=>r[0]?.toLowerCase()==='data'&&r[1]?.toLowerCase()==='hora');
+ const header=rows.findIndex(r=>r.some(c=>c.toLowerCase()==='data')&&
+   r.some(c=>c.toLowerCase()==='hora'));
  if(header<0)throw Error('TABLE_HEADER_MISSING');
+ const dateColumn=rows[header].findIndex(c=>c.toLowerCase()==='data');
+ const hourColumn=rows[header].findIndex(c=>c.toLowerCase()==='hora');
  const columns=rows[header].map((v,i)=>/\bcota\s*\(cm\)/i.test(v)?i:-1).filter(i=>i>=0);
  if(!columns.length)throw Error('COTA_CM_COLUMN_MISSING');
  const readings=[];let badTimes=0,partialRows=0;
  for(const cells of rows.slice(header+1)){
-  const date=(cells[0]||'').trim(),hour=(cells[1]||'').trim();
+  const date=(cells[dateColumn]||'').trim(),hour=(cells[hourColumn]||'').trim();
   if(!/^\d{2}\/\d{2}\/\d{4}$/.test(date)||!/^\d{2}:\d{2}$/.test(hour))continue;
   const instant=parseLocalClock(date,hour);
   if(!instant){badTimes++;continue}
