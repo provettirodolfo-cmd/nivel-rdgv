@@ -1,3 +1,11 @@
+# NIVEL RDGV | PLANO DE ATIVIDADES | ADENDO REV02 | 20/11/2026
+
+**DECISÃO POSTERIOR, ESCOPO EXTRAORDINÁRIO:** Rods determinou execução imediata de P2 para corrigir consumo Cloudflare D1 e migrar a persistência integral ao Google Drive, com D1 apenas espelho do site. Esta ordem técnica posterior prevalece sobre a fila P0/P1/P2 **para contenção do incidente de D1 e migração do armazenamento**, sem considerar P0 visual aprovado para nova publicação e sem iniciar P1 prematuramente. Preservar as outras prioridades da tabela REV01 abaixo.
+
+P2, subetapas materiais: (a) corrigir recibos/projeções redundantes; (b) guardar no Google Drive baseline histórico com SHA e provar restore; (c) conciliar novos dados por incrementos idempotentes; (d) ativar OAuth Google seguro, agendamento cloud sem PC e mestre Drive a cada 15 minutos; (e) ativar espelho Drive→D1 exclusivamente dos dados públicos; (f) homologar falhas, restart, duas janelas de cron e métricas de gravação gratuitas; (g) handoff real com próximo prompt. Estado 20/11/2026: **(a), (b), (c) concluídos em código e evidência**, primeiro ciclo real pós-reset FINISHED, site voltou a atualizar 2,27 m; **(d), (e), (f) ainda pendentes**, sem credenciais OAuth configuradas nem desativação do armazenamento integral legado em D1. Referências: `docs/P2_DRIVE_MASTER_BOOTSTRAP_RUNBOOK_REV01.md`, commits `f294269`, `600ccac`, `e9d5f93`, `a0049dc`; handoffs REV03/REV04 na pasta habitual. Não duplicar executor, verificar Mostrar mais, manter IA00 intacta.
+
+---
+
 # NIVEL RDGV | ORDEM CANÔNICA DE ENTREGA | REV01 | 19/11/2026
 
 > **Instrução vigente de Rods, prevalente sobre o REV00 abaixo e sobre handoffs antigos.** A tabela REV00 é histórico documental, **não** é a fila executiva atual da Porrada. Não reiniciar frentes antigas ao concluir uma prioridade.

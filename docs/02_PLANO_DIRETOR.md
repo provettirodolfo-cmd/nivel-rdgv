@@ -1,3 +1,11 @@
+# 02 | PLANO DIRETOR | NIVEL RDGV | ADENDO REV01 | 20/11/2026
+
+**Mandato posterior de Rods:** reter a história integral rastreável em Google Drive, preservar o D1 como espelho **reduzido** dos dados públicos e manter coleta SGB/SACE automática a cada 15 minutos em Cloudflare, independente de notebook, dentro do custo zero. A transição exige hashes, snapshots e incrementos imutáveis, revisão oficial preservada, teste de restauração, continuidade sob falhas de Google/D1 e duas execuções consecutivas reais; não é satisfatória uma cópia de backup isolada. O hotfix D1 já foi publicado e o primeiro ciclo pós-reset terminou FINISHED; o OAuth cloud e o espelhamento permanente Drive→D1 ainda não foram habilitados.
+
+A atividade extraordinária P2 de contenção de consumo foi ordenada diretamente em 20/11/2026 e pode avançar tecnicamente sem ultrapassar o bloqueio independente P0 da interface visual. O layout público previamente aprovado não pode ser substituído sem o aceite próprio, e notificações permanecem desativadas. Fontes: `docs/P2_DRIVE_MASTER_BOOTSTRAP_RUNBOOK_REV01.md` e handoff P2 REV03/REV04 em `Meu Drive/GPT/NIVEL RDGV/docs`.
+
+---
+
 # 02 | PLANO DIRETOR | NIVEL RDGV | REV00
 
 Data 18/11/2026. Mandato: informações comunitárias, gratuitas, auditáveis e compreensíveis para o Rio Doce em GV.

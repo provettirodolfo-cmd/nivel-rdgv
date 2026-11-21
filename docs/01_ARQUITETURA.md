@@ -1,3 +1,11 @@
+# 01 | ARQUITETURA | NIVEL RDGV | ADENDO REV01 | 20/11/2026
+
+**DECISÃO SUPERVENIENTE DE RODS, VIGENTE.** O armazenamento integral oficial do produto é o Google Drive institucional `Meu Drive/GPT/NIVEL RDGV`, contendo medições, evidências brutas, revisões oficiais, versões e proveniência. O Cloudflare D1 é apenas espelho operacional reduzido do site, com publicações/estações e janelas 24h, 48h, 7d e 30d. A passagem mestre Drive → D1 deve ser incremental, idempotente e reversível. O modelo candidato REV00 abaixo que chama D1 de banco de histórico integral fica superado **somente nesse componente**.
+
+A coleta SGB/SACE permanece a cada 15 minutos pelo serviço cloud, sem dependência de computador pessoal, com custo financeiro zero. Nunca perder último valor válido, não apagar histórico enquanto o Drive não restaurar integralmente, e jamais versionar segredo. OAuth Google renovável ainda está **NOT_CONFIGURED** no Worker, por isso o mestre completo é hoje bootstrap + incremento manual verificáveis, e não uma sincronização cloud já ativa. O hotfix de redução de gravações está publicado no Worker `7a72de1c-bdf0-48c0-aa6c-0babbdc38e68`; não confundir deploy do hotfix com migração completa. Fontes e provas: `docs/P2_DRIVE_MASTER_BOOTSTRAP_RUNBOOK_REV01.md`; https://drive.google.com/drive/folders/1J1Y6nzy53y1FBttHjB9LGKxuOujvLNWs e https://drive.google.com/drive/folders/1QRME0hmBzu7CUvpcJDKYD393P7GIx313. Preservar os demais componentes e limites desta arquitetura.
+
+---
+
 # 01 | ARQUITETURA | NIVEL RDGV | REV00
 
 Data: 18/11/2026. Status: arquitetura candidata, não homologada para produção.
