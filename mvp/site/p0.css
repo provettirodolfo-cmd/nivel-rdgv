@@ -46,3 +46,6 @@
  .hero-bottom{margin:12px 15px 0;gap:7px}
 }
 @media(max-width:375px){.header{flex-wrap:wrap}.stamp{order:3;flex-basis:100%}.hero{height:300px}}
+
+/* T06: a curva real substitui o estado vazio sem alterar o layout aprovado. */
+.chart-empty[hidden]{display:none!important}
