@@ -80,7 +80,7 @@ DATA E HORA REAIS DE CRIAÇÃO: 21/11/2026, 18:05:52, America/Sao_Paulo
 PROJETO: NIVEL RDGV
 GOVERNANTE: RIZOMA
 MACROATIVIDADE: T06 (a mesma, sem T06-A/T06-B e sem novo prompt principal).
-CHAT EXECUTOR EXATO EXISTENTE: Raio X do projeto. Procurar no projeto NIVEL RDGV inclusive Mostrar mais; reutilizar chat técnico P2 existente se já estiver executando a mesma operação, sem concorrência. Preservar títulos.
+CHAT EXECUTOR EXATO EXISTENTE: Raio X do projeto. Procurar no projeto NIVEL RDGV inclusive Mostrar mais; recuperar o contexto e evidências do executor técnico P2 existente apenas como fonte, SEM ENVIAR PROMPT PRINCIPAL OU DESPACHO INDEPENDENTE PARA P0, P1 OU P2. Não abrir conversa concorrente. Preservar títulos.
 QUANDO ENVIAR: após readback do handoff T06 REV01, para continuação técnica da mesma T06; a etapa autenticada cloud depende da conexão OAuth que for legitimamente autorizada, sem pedir segredos em chat.
 OBJETIVO: concluir em uma entrega integrada P0 (visual/R01), P1 (gráfico real quatro janelas) e P2 (mestre histórico Drive vivo, D1 espelho mínimo e coleta cron 15min).
 DEPENDÊNCIAS: Handoff T06 REV01 no Meu Drive/GPT/NIVEL RDGV/docs; GitHub https://github.com/provettirodolfo-cmd/nivel-rdgv; branch feat/t06-integracao-p0-p1-p2-20261121 HEAD 67f8466bb6d0d76a3d1b95ce97cfd1477da351b9; branch operacional P2 fix/p2-d1-write-safe-20261120; PR #10 canônica; P0 REV06, P2 REV04, Plano de Atividades REV02 e evidências oficiais SGB/SACE.
