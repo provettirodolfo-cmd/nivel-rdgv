@@ -26,11 +26,11 @@ function isValidSnapshot(data){
  validatedReading(data.reading,data.checked_at);
 }
 function refFor(levelCm){
- if(!Number.isFinite(levelCm)||levelCm<338||levelCm>365)
-  return {hero:'Sem estimativa',card:'—',type:'Sem estimativa válida fora da faixa R01',method:'Sem leitura local integrada. R01 exploratória só se aplica entre 3,38 m e 3,65 m CPRM. Não extrapolamos.'};
- return {hero:'≈ '+meters(levelCm-144),card:'≈ '+meters(levelCm-144),
-  type:'Estimativa NIVEL RDGV R01, não oficial',
-  method:'Estimativa exploratória R01: CPRM − 1,44 m, somente para CPRM de 3,38 a 3,65 m, baseada em equivalências publicadas em janeiro/2026. Não é leitura SAAE nem calibração oficial.'};
+ const method='Régua calculada: cota CPRM menos 1,44 m. O desnível foi estimado a partir de equivalências publicadas em janeiro/2026.';
+ if(!Number.isFinite(levelCm))
+  return {hero:'Sem estimativa',card:'—',type:'Cota CPRM indisponível',method};
+ const equivalent='≈ '+meters(levelCm-144);
+ return {hero:equivalent,card:equivalent,type:'Estimativa pela régua matemática',method};
 }
 function updateRefs(levelCm){
  const r=refFor(levelCm);
