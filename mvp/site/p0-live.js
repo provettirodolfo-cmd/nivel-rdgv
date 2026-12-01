@@ -1,5 +1,5 @@
 /* P0 · Integração do mockup programável aprovado com dados oficiais SGB/SACE.
- * Não calcula risco, tendência nem histórico. P1 permanece preservado no app.js.
+ * Histórico oficial somente leitura; não calcula risco nem tendência.
  * Prévia offline lê exclusivamente os snapshots embutidos pelo gerador.
  */
 (()=>{
@@ -131,15 +131,45 @@ async function refresh(){
    :'Painel consultado em '+format(new Date().toISOString())+' · medição original pode ser anterior.';
  running=false;
 }
-// O filtro P0 muda apenas a janela visual. O histórico real só é conectado em P1.
-for(const b of document.querySelectorAll('[data-period]')){
- b.addEventListener('click',()=>{
-  for(const x of document.querySelectorAll('[data-period]'))x.setAttribute('aria-pressed',String(x===b));
-  $('summary-title').textContent='Resumo do período ('+b.dataset.period+')';
-  $('period-note').textContent='Janela visual selecionada: '+b.dataset.period+'. Histórico oficial será integrado em P1.';
- });
+const windows={'24 h':24,'48 h':48,'7 dias':168,'30 dias':720};
+let period='30 dias',requestId=0;
+function svgNode(tag,attrs={},label){
+ const el=document.createElementNS('http://www.w3.org/2000/svg',tag);
+ for(const [k,v] of Object.entries(attrs))el.setAttribute(k,String(v));
+ if(label!==undefined)el.textContent=label;
+ return el;
 }
-$('refresh').addEventListener('click',refresh);
+function summary(values=[]){document.querySelectorAll('.history .summary-row b').forEach((el,i)=>el.textContent=values[i]??'—')}
+function message(text){const p=document.createElement('p');p.textContent=text;$('history-chart').replaceChildren(p);summary()}
+function renderHistory(data,hours,now){
+ if(data?.schema!=='nivel-rdgv.history.v1'||data.source!=='SGB/SACE'||data.source_url!==SRC||data.station_code!=='56850000'||data.window_hours!==hours||!Array.isArray(data.points))throw Error('Contrato histórico inválido');
+ const points=data.points.filter(p=>goodTime(p.observed_at)&&goodTime(p.checked_at)&&Date.parse(p.observed_at)>=now-hours*HOUR&&Date.parse(p.observed_at)<=now+300000&&Date.parse(p.observed_at)<=Date.parse(p.checked_at)&&Date.parse(p.checked_at)<=now+300000&&Number.isFinite(p.level_cm)&&p.level_cm>=0&&p.level_cm<=2000&&/^[a-f0-9]{64}$/i.test(p.evidence_sha256||'')).sort((a,b)=>Date.parse(a.observed_at)-Date.parse(b.observed_at));
+ if(!points.length){message('Nenhuma medição oficial disponível.');$('period-note').textContent='SGB/SACE · sem medições válidas nesta janela.';return}
+ const first=points[0],last=points.at(-1),levels=points.map(p=>p.level_cm),min=Math.min(...levels),max=Math.max(...levels);
+ const low=Math.max(0,min-10),high=max+10,t0=Date.parse(first.observed_at),t1=Math.max(t0+1,Date.parse(last.observed_at));
+ const L=64,R=655,T=22,B=235,X=p=>L+(Date.parse(p.observed_at)-t0)/(t1-t0)*(R-L),Y=p=>B-(p.level_cm-low)/(high-low)*(B-T);
+ const svg=svgNode('svg',{viewBox:'0 0 680 286',role:'img','aria-label':'Cotas SACE em metros, '+points.length+' medições, de '+format(first.observed_at)+' a '+format(last.observed_at)+'; lacunas preservadas.'});
+ svg.appendChild(svgNode('text',{x:10,y:12,class:'chart-label'},'Nível (m)'));
+ for(let i=0;i<=4;i++){const y=T+(B-T)*i/4;svg.appendChild(svgNode('line',{x1:L,y1:y,x2:R,y2:y,class:'chart-light'}));svg.appendChild(svgNode('text',{x:L-8,y:y+4,'text-anchor':'end',class:'chart-label'},((high-(high-low)*i/4)/100).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})))}
+ for(let i=0;i<=(points.length===1?0:3);i++){const t=t0+(t1-t0)*i/3,x=L+(R-L)*i/3;svg.appendChild(svgNode('text',{x,y:258,'text-anchor':i===0?'start':i===3?'end':'middle',class:'chart-label'},format(t)))}
+ let segment=[],previous=null;
+ function flush(){if(segment.length>1)svg.appendChild(svgNode('polyline',{points:segment.join(' '),fill:'none',stroke:'#0865b9','stroke-width':2,'stroke-linejoin':'round'}));segment=[]}
+ for(const p of points){if(previous&&Date.parse(p.observed_at)-Date.parse(previous.observed_at)>45*60000)flush();segment.push(X(p).toFixed(2)+','+Y(p).toFixed(2));const dot=svgNode('circle',{cx:X(p),cy:Y(p),r:points.length>200?1.3:2.5,fill:'#0865b9','data-observed-at':p.observed_at,'data-level-cm':p.level_cm});dot.appendChild(svgNode('title',{},format(p.observed_at)+' · '+meters(p.level_cm)));svg.appendChild(dot);previous=p}
+ flush();$('history-chart').replaceChildren(svg);
+ summary([points.length>1?meters(last.level_cm-first.level_cm):'—',meters(max),meters(min),meters(levels.reduce((a,b)=>a+b,0)/levels.length)]);
+ $('period-note').textContent='SGB/SACE · '+points.length+' medições · '+format(first.observed_at)+' a '+format(last.observed_at)+' (Brasília) · cobertura disponível; lacunas não interpoladas.';
+}
+async function loadHistory(next=period){
+ period=next;const id=++requestId,hours=windows[period];
+ for(const b of document.querySelectorAll('[data-period]'))b.setAttribute('aria-pressed',String(b.dataset.period===period));
+ $('summary-title').textContent='Resumo do período ('+period+')';$('period-note').textContent='Consultando histórico oficial SGB/SACE…';message('Consultando histórico oficial…');
+ try{if(window.__P0_OFFLINE)throw Error('Offline');const data=await readJSON('/api/history?hours='+hours);if(id===requestId)renderHistory(data,hours,Date.now())}
+ catch{if(id===requestId){message('Histórico temporariamente indisponível.');$('period-note').textContent='SGB/SACE · histórico indisponível; nenhuma leitura estimada.'}}
+}
+for(const b of document.querySelectorAll('[data-period]'))b.addEventListener('click',()=>loadHistory(b.dataset.period));
+if(!window.__P0_OFFLINE)loadHistory();
+else{message('Histórico não incluído na prévia offline.');$('period-note').textContent='Prévia offline · sem histórico integrado.'}
+$('refresh').addEventListener('click',()=>{refresh();if(!window.__P0_OFFLINE)loadHistory()});
 clearHero();clearStations();refresh();
 if(!window.__P0_OFFLINE){
  // A coleta oficial segue independente no Worker. A página sincroniza quando volta ao foco.
@@ -149,6 +179,6 @@ if(!window.__P0_OFFLINE){
  document.addEventListener('visibilitychange',checkOnReturn);
  window.addEventListener('focus',checkOnReturn);
  window.addEventListener('pageshow',event=>{if(event.persisted)checkOnReturn()});
- setInterval(()=>{if(document.visibilityState==='visible')refresh()},5*60*1000);
+ setInterval(()=>{if(document.visibilityState==='visible'){refresh();loadHistory()}},5*60*1000);
 }
 })();
