@@ -26,10 +26,10 @@ function isValidSnapshot(data){
  validatedReading(data.reading,data.checked_at);
 }
 function refFor(levelCm){
- const method='Régua calculada: cota CPRM menos 1,44 m. O desnível foi estimado a partir de equivalências publicadas em janeiro/2026.';
+ const method='Régua calculada: cota CPRM menos 1,23 m. Equivalência confirmada em cinco registros de 02/12/2026 (05:15–11:15); ainda não validada em cheias.';
  if(!Number.isFinite(levelCm))
   return {hero:'Sem estimativa',card:'—',type:'Cota CPRM indisponível',method};
- const equivalent='≈ '+meters(levelCm-144);
+ const equivalent='≈ '+meters(levelCm-123);
  return {hero:equivalent,card:equivalent,type:'Estimativa pela régua matemática',method};
 }
 function updateRefs(levelCm){
