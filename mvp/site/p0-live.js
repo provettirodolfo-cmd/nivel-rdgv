@@ -155,18 +155,41 @@ function renderHistory(data,hours,now){
  const low=Math.max(0,min-10),high=max+10,t0=Date.parse(first.observed_at),t1=Math.max(t0+1,Date.parse(last.observed_at));
  const chart=$('history-chart');
  const W=Math.max(240,Math.floor(chart.clientWidth||680)),H=Math.max(180,Math.floor(chart.clientHeight||286));
- const L=94,R=W-8,T=42,B=H-30,X=p=>L+(Date.parse(p.observed_at)-t0)/(t1-t0)*(R-L),Y=p=>B-(p.level_cm-low)/(high-low)*(B-T);
+ const stackedDates=W<600;
+ const L=94,R=W-8,T=42,B=H-(stackedDates?43:30),X=p=>L+(Date.parse(p.observed_at)-t0)/(t1-t0)*(R-L),Y=p=>B-(p.level_cm-low)/(high-low)*(B-T);
  const svg=svgNode('svg',{viewBox:'0 0 '+W+' '+H,role:'img','aria-label':'Cotas SACE em metros e escala SAAE estimada (CPRM menos 1,23 m), '+points.length+' medições, de '+format(first.observed_at)+' a '+format(last.observed_at)+'; lacunas preservadas.'});
  svg.appendChild(svgNode('text',{x:4,y:12,class:'chart-label'},'Nível (m)'));
  svg.appendChild(svgNode('text',{x:23,y:29,'text-anchor':'middle',class:'chart-label chart-cprm chart-axis-title'},'CPRM'));
  svg.appendChild(svgNode('text',{x:68,y:29,'text-anchor':'middle',class:'chart-label chart-saae chart-axis-title'},'SAAE'));
  for(let i=0;i<=4;i++){const y=T+(B-T)*i/4,cm=Math.round(high-(high-low)*i/4);svg.appendChild(svgNode('line',{x1:L,y1:y,x2:R,y2:y,class:'chart-light'}));svg.appendChild(svgNode('text',{x:23,y:y+4,'text-anchor':'middle',class:'chart-label chart-cprm chart-axis-value'},axisMeters(cm)));svg.appendChild(svgNode('text',{x:68,y:y+4,'text-anchor':'middle',class:'chart-label chart-saae chart-axis-value'},axisMeters(saaeCm(cm))))}
- const ticks=points.length===1?0:Math.max(1,Math.min(3,Math.floor((R-L)/95)));
- for(let i=0;i<=ticks;i++){const f=ticks?i/ticks:0,t=t0+(t1-t0)*f,x=L+(R-L)*f;svg.appendChild(svgNode('text',{x,y:B+19,'text-anchor':i===0?'start':i===ticks?'end':'middle',class:'chart-label'},format(t)))}
+ const tickGroup=svgNode('g',{class:'chart-time-axis'});
+ svg.appendChild(tickGroup);
+ const dateFmt=new Intl.DateTimeFormat('pt-BR',{timeZone:TIMEZONE,day:'2-digit',month:'2-digit'});
+ const timeFmt=new Intl.DateTimeFormat('pt-BR',{timeZone:TIMEZONE,hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
+ function paintTicks(count){
+  tickGroup.replaceChildren();
+  for(let i=0;i<=count;i++){
+   const f=count?i/count:0,t=t0+(t1-t0)*f,x=L+(R-L)*f;
+   const label=svgNode('text',{x,y:B+17,'text-anchor':i===0?'start':i===count?'end':'middle',class:'chart-label chart-time-tick','data-timestamp':new Date(t).toISOString()});
+   if(stackedDates){
+    label.appendChild(svgNode('tspan',{x,dy:0},dateFmt.format(t)));
+    label.appendChild(svgNode('tspan',{x,dy:14},timeFmt.format(t)));
+   }else label.textContent=format(t);
+   tickGroup.appendChild(label);
+  }
+ }
+ let ticks=points.length===1?0:Math.max(1,Math.min(3,Math.floor((R-L)/(stackedDates?58:150))));
+ paintTicks(ticks);
  let segment=[],previous=null;
  function flush(){if(segment.length>1)svg.appendChild(svgNode('polyline',{points:segment.join(' '),fill:'none',stroke:'#0865b9','stroke-width':2,'stroke-linejoin':'round'}));segment=[]}
  for(const p of points){if(previous&&Date.parse(p.observed_at)-Date.parse(previous.observed_at)>45*60000)flush();segment.push(X(p).toFixed(2)+','+Y(p).toFixed(2));const dot=svgNode('circle',{cx:X(p),cy:Y(p),r:points.length>200?1.3:2.5,fill:'#0865b9','data-observed-at':p.observed_at,'data-level-cm':p.level_cm});dot.appendChild(svgNode('title',{},format(p.observed_at)+' · CPRM '+meters(p.level_cm)+' · SAAE estimado '+meters(saaeCm(p.level_cm))));svg.appendChild(dot);previous=p}
  flush();$('history-chart').replaceChildren(svg);
+ // Measure rendered SVG labels, not estimated character widths.
+ function labelsFit(){
+  const boxes=[...tickGroup.children].map(el=>el.getBBox());
+  return boxes.every((b,i)=>b.x>=0&&b.x+b.width<=W&&(!i||b.x>=boxes[i-1].x+boxes[i-1].width+5));
+ }
+ while(ticks>1&&!labelsFit())paintTicks(--ticks);
  summary([points.length>1?meters(last.level_cm-first.level_cm):'—',meters(max),meters(min),meters(levels.reduce((a,b)=>a+b,0)/levels.length)]);
  $('period-note').textContent='SGB/SACE · '+points.length+' medições · '+format(first.observed_at)+' a '+format(last.observed_at)+' (Brasília) · cobertura disponível; lacunas não interpoladas.';
 }
