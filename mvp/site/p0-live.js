@@ -181,8 +181,8 @@ function renderHistory(data,hours,now){
  let ticks=points.length===1?0:Math.max(1,Math.min(3,Math.floor((R-L)/(stackedDates?58:150))));
  paintTicks(ticks);
  let segment=[],previous=null;
- function flush(){if(segment.length>1)svg.appendChild(svgNode('polyline',{points:segment.join(' '),fill:'none',stroke:'#0865b9','stroke-width':2,'stroke-linejoin':'round'}));segment=[]}
- for(const p of points){if(previous&&Date.parse(p.observed_at)-Date.parse(previous.observed_at)>45*60000)flush();segment.push(X(p).toFixed(2)+','+Y(p).toFixed(2));const dot=svgNode('circle',{cx:X(p),cy:Y(p),r:points.length>200?1.3:2.5,fill:'#0865b9','data-observed-at':p.observed_at,'data-level-cm':p.level_cm});dot.appendChild(svgNode('title',{},format(p.observed_at)+' · CPRM '+meters(p.level_cm)+' · SAAE estimado '+meters(saaeCm(p.level_cm))));svg.appendChild(dot);previous=p}
+ function flush(){if(segment.length>1)svg.appendChild(svgNode('polyline',{points:segment.join(' '),fill:'none',stroke:'#0865b9','stroke-width':1.2,'stroke-linejoin':'round'}));segment=[]}
+ for(const p of points){if(previous&&Date.parse(p.observed_at)-Date.parse(previous.observed_at)>45*60000)flush();segment.push(X(p).toFixed(2)+','+Y(p).toFixed(2));const dot=svgNode('circle',{cx:X(p),cy:Y(p),r:points.length>200?0.55:1.5,fill:'#0865b9','data-observed-at':p.observed_at,'data-level-cm':p.level_cm});dot.appendChild(svgNode('title',{},format(p.observed_at)+' · CPRM '+meters(p.level_cm)+' · SAAE estimado '+meters(saaeCm(p.level_cm))));svg.appendChild(dot);previous=p}
  flush();$('history-chart').replaceChildren(svg);
  // Measure rendered SVG labels, not estimated character widths.
  function labelsFit(){
