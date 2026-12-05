@@ -10,6 +10,9 @@ const DWR=SRC+'dwr/call/plaincall/RelatorioService.gerarRelatorioVerDados.dwr';
 const IDS=[102,8501,153,151,152,8551,150,50];
 const TIMEZONE='America/Sao_Paulo';
 const HOUR=60*60*1000;
+const SAAE_OFFSET_CM=123;
+const saaeCm=cm=>cm-SAAE_OFFSET_CM;
+const axisMeters=cm=>(cm/100).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
 const format=v=>new Intl.DateTimeFormat('pt-BR',{timeZone:TIMEZONE,day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}).format(new Date(v));
 const meters=cm=>(cm/100).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})+' m';
 const goodTime=t=>typeof t==='string'&&Number.isFinite(Date.parse(t));
@@ -29,15 +32,17 @@ function refFor(levelCm){
  const method='Régua calculada: cota CPRM menos 1,23 m. Equivalência confirmada em cinco registros de 02/12/2026 (05:15–11:15); ainda não validada em cheias.';
  if(!Number.isFinite(levelCm))
   return {hero:'Sem estimativa',card:'—',type:'Cota CPRM indisponível',method};
- const equivalent='≈ '+meters(levelCm-123);
+ const equivalent='≈ '+meters(saaeCm(levelCm));
  return {hero:equivalent,card:equivalent,type:'Estimativa pela régua matemática',method};
 }
 function updateRefs(levelCm){
  const r=refFor(levelCm);
  $('reference-saae-level').textContent=r.hero;
+ $('reference-saae-level').classList.toggle('unavailable',!Number.isFinite(levelCm));
  $('saae-card-level').textContent=r.card;
  $('saae-card-type').textContent=r.type;
  $('reference-saae-method').textContent=r.method;
+ $('mobile-saae-method').textContent=r.method;
 }
 function clearHero(){
  $('current-level').textContent='Indisponível';
@@ -132,7 +137,7 @@ async function refresh(){
  running=false;
 }
 const windows={'24 h':24,'48 h':48,'7 dias':168,'30 dias':720};
-let period='30 dias',requestId=0;
+let period='30 dias',requestId=0,lastHistory=null;
 function svgNode(tag,attrs={},label){
  const el=document.createElementNS('http://www.w3.org/2000/svg',tag);
  for(const [k,v] of Object.entries(attrs))el.setAttribute(k,String(v));
@@ -145,28 +150,39 @@ function renderHistory(data,hours,now){
  if(data?.schema!=='nivel-rdgv.history.v1'||data.source!=='SGB/SACE'||data.source_url!==SRC||data.station_code!=='56850000'||data.window_hours!==hours||!Array.isArray(data.points))throw Error('Contrato histórico inválido');
  const points=data.points.filter(p=>goodTime(p.observed_at)&&goodTime(p.checked_at)&&Date.parse(p.observed_at)>=now-hours*HOUR&&Date.parse(p.observed_at)<=now+300000&&Date.parse(p.observed_at)<=Date.parse(p.checked_at)&&Date.parse(p.checked_at)<=now+300000&&Number.isFinite(p.level_cm)&&p.level_cm>=0&&p.level_cm<=2000&&/^[a-f0-9]{64}$/i.test(p.evidence_sha256||'')).sort((a,b)=>Date.parse(a.observed_at)-Date.parse(b.observed_at));
  if(!points.length){message('Nenhuma medição oficial disponível.');$('period-note').textContent='SGB/SACE · sem medições válidas nesta janela.';return}
+ lastHistory={data,hours,now};
  const first=points[0],last=points.at(-1),levels=points.map(p=>p.level_cm),min=Math.min(...levels),max=Math.max(...levels);
  const low=Math.max(0,min-10),high=max+10,t0=Date.parse(first.observed_at),t1=Math.max(t0+1,Date.parse(last.observed_at));
- const L=64,R=655,T=22,B=235,X=p=>L+(Date.parse(p.observed_at)-t0)/(t1-t0)*(R-L),Y=p=>B-(p.level_cm-low)/(high-low)*(B-T);
- const svg=svgNode('svg',{viewBox:'0 0 680 286',role:'img','aria-label':'Cotas SACE em metros, '+points.length+' medições, de '+format(first.observed_at)+' a '+format(last.observed_at)+'; lacunas preservadas.'});
- svg.appendChild(svgNode('text',{x:10,y:12,class:'chart-label'},'Nível (m)'));
- for(let i=0;i<=4;i++){const y=T+(B-T)*i/4;svg.appendChild(svgNode('line',{x1:L,y1:y,x2:R,y2:y,class:'chart-light'}));svg.appendChild(svgNode('text',{x:L-8,y:y+4,'text-anchor':'end',class:'chart-label'},((high-(high-low)*i/4)/100).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})))}
- for(let i=0;i<=(points.length===1?0:3);i++){const t=t0+(t1-t0)*i/3,x=L+(R-L)*i/3;svg.appendChild(svgNode('text',{x,y:258,'text-anchor':i===0?'start':i===3?'end':'middle',class:'chart-label'},format(t)))}
+ const chart=$('history-chart');
+ const W=Math.max(240,Math.floor(chart.clientWidth||680)),H=Math.max(180,Math.floor(chart.clientHeight||286));
+ const L=94,R=W-8,T=42,B=H-30,X=p=>L+(Date.parse(p.observed_at)-t0)/(t1-t0)*(R-L),Y=p=>B-(p.level_cm-low)/(high-low)*(B-T);
+ const svg=svgNode('svg',{viewBox:'0 0 '+W+' '+H,role:'img','aria-label':'Cotas SACE em metros e escala SAAE estimada (CPRM menos 1,23 m), '+points.length+' medições, de '+format(first.observed_at)+' a '+format(last.observed_at)+'; lacunas preservadas.'});
+ svg.appendChild(svgNode('text',{x:4,y:12,class:'chart-label'},'Nível (m)'));
+ svg.appendChild(svgNode('text',{x:23,y:29,'text-anchor':'middle',class:'chart-label chart-cprm chart-axis-title'},'CPRM'));
+ svg.appendChild(svgNode('text',{x:68,y:29,'text-anchor':'middle',class:'chart-label chart-saae chart-axis-title'},'SAAE'));
+ for(let i=0;i<=4;i++){const y=T+(B-T)*i/4,cm=Math.round(high-(high-low)*i/4);svg.appendChild(svgNode('line',{x1:L,y1:y,x2:R,y2:y,class:'chart-light'}));svg.appendChild(svgNode('text',{x:23,y:y+4,'text-anchor':'middle',class:'chart-label chart-cprm chart-axis-value'},axisMeters(cm)));svg.appendChild(svgNode('text',{x:68,y:y+4,'text-anchor':'middle',class:'chart-label chart-saae chart-axis-value'},axisMeters(saaeCm(cm))))}
+ const ticks=points.length===1?0:Math.max(1,Math.min(3,Math.floor((R-L)/95)));
+ for(let i=0;i<=ticks;i++){const f=ticks?i/ticks:0,t=t0+(t1-t0)*f,x=L+(R-L)*f;svg.appendChild(svgNode('text',{x,y:B+19,'text-anchor':i===0?'start':i===ticks?'end':'middle',class:'chart-label'},format(t)))}
  let segment=[],previous=null;
  function flush(){if(segment.length>1)svg.appendChild(svgNode('polyline',{points:segment.join(' '),fill:'none',stroke:'#0865b9','stroke-width':2,'stroke-linejoin':'round'}));segment=[]}
- for(const p of points){if(previous&&Date.parse(p.observed_at)-Date.parse(previous.observed_at)>45*60000)flush();segment.push(X(p).toFixed(2)+','+Y(p).toFixed(2));const dot=svgNode('circle',{cx:X(p),cy:Y(p),r:points.length>200?1.3:2.5,fill:'#0865b9','data-observed-at':p.observed_at,'data-level-cm':p.level_cm});dot.appendChild(svgNode('title',{},format(p.observed_at)+' · '+meters(p.level_cm)));svg.appendChild(dot);previous=p}
+ for(const p of points){if(previous&&Date.parse(p.observed_at)-Date.parse(previous.observed_at)>45*60000)flush();segment.push(X(p).toFixed(2)+','+Y(p).toFixed(2));const dot=svgNode('circle',{cx:X(p),cy:Y(p),r:points.length>200?1.3:2.5,fill:'#0865b9','data-observed-at':p.observed_at,'data-level-cm':p.level_cm});dot.appendChild(svgNode('title',{},format(p.observed_at)+' · CPRM '+meters(p.level_cm)+' · SAAE estimado '+meters(saaeCm(p.level_cm))));svg.appendChild(dot);previous=p}
  flush();$('history-chart').replaceChildren(svg);
  summary([points.length>1?meters(last.level_cm-first.level_cm):'—',meters(max),meters(min),meters(levels.reduce((a,b)=>a+b,0)/levels.length)]);
  $('period-note').textContent='SGB/SACE · '+points.length+' medições · '+format(first.observed_at)+' a '+format(last.observed_at)+' (Brasília) · cobertura disponível; lacunas não interpoladas.';
 }
 async function loadHistory(next=period){
- period=next;const id=++requestId,hours=windows[period];
+ period=next;lastHistory=null;const id=++requestId,hours=windows[period];
  for(const b of document.querySelectorAll('[data-period]'))b.setAttribute('aria-pressed',String(b.dataset.period===period));
  $('summary-title').textContent='Resumo do período ('+period+')';$('period-note').textContent='Consultando histórico oficial SGB/SACE…';message('Consultando histórico oficial…');
  try{if(window.__P0_OFFLINE)throw Error('Offline');const data=await readJSON('/api/history?hours='+hours);if(id===requestId)renderHistory(data,hours,Date.now())}
  catch{if(id===requestId){message('Histórico temporariamente indisponível.');$('period-note').textContent='SGB/SACE · histórico indisponível; nenhuma leitura estimada.'}}
 }
-for(const b of document.querySelectorAll('[data-period]'))b.addEventListener('click',()=>loadHistory(b.dataset.period));
+const layoutQuery=window.matchMedia('(max-width: 690px)');
+ const historySection=document.querySelector('.history'),left=document.querySelector('.left'),right=document.querySelector('.right'),hero=document.querySelector('.hero');
+ function layoutHistory(){if(layoutQuery.matches)hero.after(historySection);else right.appendChild(historySection)}
+ layoutHistory();layoutQuery.addEventListener('change',layoutHistory);
+ if(window.ResizeObserver){let previousSize='';new ResizeObserver(()=>{const c=$('history-chart'),size=c.clientWidth+'x'+c.clientHeight;if(size===previousSize)return;previousSize=size;if(lastHistory)renderHistory(lastHistory.data,lastHistory.hours,lastHistory.now)}).observe($('history-chart'));}
+ for(const b of document.querySelectorAll('[data-period]'))b.addEventListener('click',()=>loadHistory(b.dataset.period));
 if(!window.__P0_OFFLINE)loadHistory();
 else{message('Histórico não incluído na prévia offline.');$('period-note').textContent='Prévia offline · sem histórico integrado.'}
 $('refresh').addEventListener('click',()=>{refresh();if(!window.__P0_OFFLINE)loadHistory()});

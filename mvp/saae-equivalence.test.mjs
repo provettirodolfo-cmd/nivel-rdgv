@@ -5,7 +5,7 @@ import {runInNewContext} from 'node:vm';
 const source=readFileSync(new URL('./site/p0-live.js',import.meta.url),'utf8');
 const html=readFileSync(new URL('./site/index.html',import.meta.url),'utf8');
 const fn=source.match(/function refFor\(levelCm\)\{[\s\S]*?\n\}/)[0];
-const ref=runInNewContext(fn+';refFor',{meters:cm=>`${(cm/100).toFixed(2)} m`});
+const ref=runInNewContext(source.match(/const SAAE_OFFSET_CM=.*?;/)[0]+source.match(/const saaeCm=.*?;/)[0]+fn+';refFor',{meters:cm=>`${(cm/100).toFixed(2)} m`});
 // SACE GOES 56850000, 02/12/2026 05:15, 06:15, 08:15, 09:15, 11:15.
 // Municipal app screenshots paired with official HTTP 200 DWR report.
 // Response text SHA256 08de43420ae139be5d95c825fdca8a52f553326ccd0590de65285dce56b508f2.
