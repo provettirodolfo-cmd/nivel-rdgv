@@ -84,7 +84,9 @@ with sync_playwright() as pw:
    for w in (320,390,1440):validate(page,w,cm,band)
   state.update(cm=360,stale=True)
   page.reload(wait_until='domcontentloaded')
-  page.wait_for_function("document.querySelector('#status-pill').textContent==='Medição antiga'")
+  page.wait_for_function("document.querySelector('#status-pill').textContent==='Leitura publicada'")
+  assert 'antiga' not in page.locator('.hero').inner_text().lower()
+  assert 'publicada em' in page.locator('#current-message').inner_text()
   r=validate(page,390,360,'alert');assert 'inundação' in r['official']
   state.update(invalid=True)
   page.reload(wait_until='domcontentloaded')

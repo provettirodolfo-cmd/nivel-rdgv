@@ -21,7 +21,7 @@ function paintBand(cm){
  if(!Number.isFinite(cm)){hero.removeAttribute('data-band');label.textContent='Faixa estimada indisponível';official.textContent='Sem leitura válida para comparar cotas.';return}
  const b=bandFor(cm);
  hero.dataset.band=b.key;
- label.textContent='Faixa estimada (2024): '+b.label;
+ label.textContent='Faixa estimada da leitura (2024): '+b.label;
  const sgb=cm>=360?'cota de inundação atingida':cm>=320?'cota de alerta atingida':cm>=300?'cota de atenção atingida':'abaixo das cotas de referência';
  official.textContent='SGB: '+sgb+' na leitura. Não é alerta oficial.';
 }
@@ -73,12 +73,11 @@ function clearHero(){
 function paintHero(data){
  if(!isValidSnapshot(data)){clearHero();return false}
  const r=data.reading;
- const stale=(Date.now()-Date.parse(r.observed_at))>HOUR;
  $('current-level').textContent=meters(r.level_cm);
  $('current-level').classList.remove('unavailable');
  $('reference-cprm-level').textContent=meters(r.level_cm);
- $('current-message').textContent='Medição oficial publicada em '+format(r.observed_at)+(stale?' · leitura antiga.':' · última publicação válida.');
- $('status-pill').textContent=stale?'Medição antiga':'Leitura publicada';
+ $('current-message').textContent='Medição oficial publicada em '+format(r.observed_at)+'.';
+ $('status-pill').textContent='Leitura publicada';
  $('measured-at').textContent=format(r.observed_at);
  $('source-name').textContent='SGB/SACE';
  const q=data.last_query;
