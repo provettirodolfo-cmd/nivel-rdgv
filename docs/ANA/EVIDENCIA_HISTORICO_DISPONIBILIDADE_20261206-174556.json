@@ -1,0 +1,1786 @@
+{
+  "source_files": 323,
+  "hash_mismatch": [],
+  "event_count": 323,
+  "episodes": [
+    {
+      "failure": null,
+      "pause_seconds": null,
+      "reason": null,
+      "product": null,
+      "first_valid": "2026-12-01T15:58:22.9009274-03:00",
+      "confirmed": "2026-12-01T15:59:29.6483478-03:00",
+      "probes": [
+        {
+          "at": "2026-12-01T15:58:22.9009274-03:00",
+          "http": 200,
+          "valid": true
+        },
+        {
+          "at": "2026-12-01T15:59:26.9805739-03:00",
+          "http": 200,
+          "valid": true
+        }
+      ],
+      "start_source": "UNKNOWN",
+      "first_return_seconds": null,
+      "confirmed_seconds": null
+    },
+    {
+      "failure": null,
+      "pause_seconds": null,
+      "reason": null,
+      "product": null,
+      "first_valid": "2026-12-01T16:03:53.3878160-03:00",
+      "confirmed": "2026-12-01T16:04:58.9322680-03:00",
+      "probes": [
+        {
+          "at": "2026-12-01T16:03:53.3878160-03:00",
+          "http": 200,
+          "valid": true
+        },
+        {
+          "at": "2026-12-01T16:04:56.2840725-03:00",
+          "http": 200,
+          "valid": true
+        }
+      ],
+      "start_source": "UNKNOWN",
+      "first_return_seconds": null,
+      "confirmed_seconds": null
+    },
+    {
+      "failure": null,
+      "pause_seconds": null,
+      "reason": null,
+      "product": null,
+      "first_valid": "2026-12-01T16:18:41.7881669-03:00",
+      "confirmed": "2026-12-01T16:19:48.6036487-03:00",
+      "probes": [
+        {
+          "at": "2026-12-01T16:18:41.7881669-03:00",
+          "http": 200,
+          "valid": true
+        },
+        {
+          "at": "2026-12-01T16:19:45.9566676-03:00",
+          "http": 200,
+          "valid": true
+        }
+      ],
+      "start_source": "UNKNOWN",
+      "first_return_seconds": null,
+      "confirmed_seconds": null
+    },
+    {
+      "failure": null,
+      "pause_seconds": null,
+      "reason": null,
+      "product": null,
+      "first_valid": "2026-12-01T16:56:31.6268769-03:00",
+      "confirmed": "2026-12-01T16:57:37.4940204-03:00",
+      "probes": [
+        {
+          "at": "2026-12-01T16:56:31.6268769-03:00",
+          "http": 200,
+          "valid": true
+        },
+        {
+          "at": "2026-12-01T16:57:34.6949747-03:00",
+          "http": 200,
+          "valid": true
+        }
+      ],
+      "start_source": "UNKNOWN",
+      "first_return_seconds": null,
+      "confirmed_seconds": null
+    },
+    {
+      "failure": null,
+      "pause_seconds": null,
+      "reason": null,
+      "product": null,
+      "first_valid": "2026-12-01T17:13:48.3345651-03:00",
+      "confirmed": "2026-12-01T17:14:56.3462615-03:00",
+      "probes": [
+        {
+          "at": "2026-12-01T17:13:48.3345651-03:00",
+          "http": 200,
+          "valid": true
+        },
+        {
+          "at": "2026-12-01T17:14:53.7490771-03:00",
+          "http": 200,
+          "valid": true
+        }
+      ],
+      "start_source": "UNKNOWN",
+      "first_return_seconds": null,
+      "confirmed_seconds": null
+    },
+    {
+      "failure": null,
+      "pause_seconds": null,
+      "reason": null,
+      "product": null,
+      "first_valid": "2026-12-01T17:26:20.6697527-03:00",
+      "confirmed": "2026-12-01T17:27:26.4795325-03:00",
+      "probes": [
+        {
+          "at": "2026-12-01T17:26:20.6697527-03:00",
+          "http": 200,
+          "valid": true
+        },
+        {
+          "at": "2026-12-01T17:27:23.8639935-03:00",
+          "http": 200,
+          "valid": true
+        }
+      ],
+      "start_source": "UNKNOWN",
+      "first_return_seconds": null,
+      "confirmed_seconds": null
+    },
+    {
+      "failure": "2026-12-01T18:13:10.3525547-03:00",
+      "pause_seconds": 30,
+      "reason": "NETWORK_FAILURE",
+      "product": "HidroSerieVazao",
+      "first_valid": "2026-12-01T18:33:18.4088955-03:00",
+      "confirmed": "2026-12-01T18:34:24.7617099-03:00",
+      "probes": [
+        {
+          "at": "2026-12-01T18:18:13.3952523-03:00",
+          "http": 401,
+          "valid": false
+        },
+        {
+          "at": "2026-12-01T18:33:18.4088955-03:00",
+          "http": 200,
+          "valid": true
+        },
+        {
+          "at": "2026-12-01T18:34:22.0444101-03:00",
+          "http": 200,
+          "valid": true
+        }
+      ],
+      "start_source": "PACE_ROLLBACK",
+      "first_return_seconds": 1208.056341,
+      "confirmed_seconds": 1274.409155
+    },
+    {
+      "failure": "2026-12-01T18:51:47.3502647-03:00",
+      "pause_seconds": 60,
+      "reason": "NETWORK_FAILURE",
+      "product": "HidroSerieResumoDescarga",
+      "first_valid": "2026-12-01T18:56:51.0540547-03:00",
+      "confirmed": "2026-12-01T18:57:57.0973056-03:00",
+      "probes": [
+        {
+          "at": "2026-12-01T18:56:51.0540547-03:00",
+          "http": 200,
+          "valid": true
+        },
+        {
+          "at": "2026-12-01T18:57:54.4086983-03:00",
+          "http": 200,
+          "valid": true
+        }
+      ],
+      "start_source": "PACE_ROLLBACK",
+      "first_return_seconds": 303.70379,
+      "confirmed_seconds": 369.747041
+    },
+    {
+      "failure": "2026-12-01T19:01:55.2264931-03:00",
+      "pause_seconds": 60,
+      "reason": "NETWORK_FAILURE",
+      "product": "HidroSerieVazao",
+      "first_valid": "2026-12-01T19:18:19.5515253-03:00",
+      "confirmed": "2026-12-01T19:19:25.3882286-03:00",
+      "probes": [
+        {
+          "at": "2026-12-01T19:07:28.1028972-03:00",
+          "http": 0,
+          "valid": false
+        },
+        {
+          "at": "2026-12-01T19:13:01.6183745-03:00",
+          "http": 0,
+          "valid": false
+        },
+        {
+          "at": "2026-12-01T19:18:19.5515253-03:00",
+          "http": 200,
+          "valid": true
+        },
+        {
+          "at": "2026-12-01T19:19:22.5633926-03:00",
+          "http": 200,
+          "valid": true
+        }
+      ],
+      "start_source": "PACE_ROLLBACK",
+      "first_return_seconds": 984.325032,
+      "confirmed_seconds": 1050.161735
+    },
+    {
+      "failure": null,
+      "pause_seconds": null,
+      "reason": null,
+      "product": null,
+      "first_valid": "2026-12-01T19:49:10.1002422-03:00",
+      "confirmed": "2026-12-01T19:50:21.5252419-03:00",
+      "probes": [
+        {
+          "at": "2026-12-01T19:49:10.1002422-03:00",
+          "http": 200,
+          "valid": true
+        },
+        {
+          "at": "2026-12-01T19:50:18.8529289-03:00",
+          "http": 200,
+          "valid": true
+        }
+      ],
+      "start_source": "UNKNOWN",
+      "first_return_seconds": null,
+      "confirmed_seconds": null
+    },
+    {
+      "failure": "2026-12-01T19:51:54.1402531-03:00",
+      "pause_seconds": 60,
+      "reason": "NETWORK_FAILURE",
+      "product": "HidroSerieResumoDescarga",
+      "first_valid": "2026-12-01T19:56:58.0049796-03:00",
+      "confirmed": "2026-12-01T19:58:04.0955169-03:00",
+      "probes": [
+        {
+          "at": "2026-12-01T19:56:58.0049796-03:00",
+          "http": 200,
+          "valid": true
+        },
+        {
+          "at": "2026-12-01T19:58:01.5101653-03:00",
+          "http": 200,
+          "valid": true
+        }
+      ],
+      "start_source": "PACE_ROLLBACK",
+      "first_return_seconds": 303.864726,
+      "confirmed_seconds": 369.955263
+    },
+    {
+      "failure": "2026-12-01T20:02:08.5892288-03:00",
+      "pause_seconds": 60,
+      "reason": "NETWORK_FAILURE",
+      "product": "HidroSerieResumoDescarga",
+      "first_valid": "2026-12-01T20:07:15.6146960-03:00",
+      "confirmed": "2026-12-01T20:08:28.4457405-03:00",
+      "probes": [
+        {
+          "at": "2026-12-01T20:07:15.6146960-03:00",
+          "http": 200,
+          "valid": true
+        },
+        {
+          "at": "2026-12-01T20:08:25.3979286-03:00",
+          "http": 200,
+          "valid": true
+        }
+      ],
+      "start_source": "PACE_ROLLBACK",
+      "first_return_seconds": 307.025468,
+      "confirmed_seconds": 379.856512
+    },
+    {
+      "failure": "2026-12-01T20:16:12.8389371-03:00",
+      "pause_seconds": 60,
+      "reason": "NETWORK_FAILURE",
+      "product": "HidroSerieVazao",
+      "first_valid": "2026-12-01T20:21:18.8534664-03:00",
+      "confirmed": "2026-12-01T20:22:26.0389346-03:00",
+      "probes": [
+        {
+          "at": "2026-12-01T20:21:18.8534664-03:00",
+          "http": 200,
+          "valid": true
+        },
+        {
+          "at": "2026-12-01T20:22:23.4983864-03:00",
+          "http": 200,
+          "valid": true
+        }
+      ],
+      "start_source": "PACE_ROLLBACK",
+      "first_return_seconds": 306.014529,
+      "confirmed_seconds": 373.199997
+    },
+    {
+      "failure": "2026-12-01T20:25:11.4861485-03:00",
+      "pause_seconds": 60,
+      "reason": "NETWORK_FAILURE",
+      "product": "HidroSerieResumoDescarga",
+      "first_valid": "2026-12-01T20:30:20.9080271-03:00",
+      "confirmed": "2026-12-01T20:38:08.7167347-03:00",
+      "probes": [
+        {
+          "at": "2026-12-01T20:30:20.9080271-03:00",
+          "http": 200,
+          "valid": true
+        },
+        {
+          "at": "2026-12-01T20:31:53.7162362-03:00",
+          "http": 0,
+          "valid": false
+        },
+        {
+          "at": "2026-12-01T20:37:00.2988589-03:00",
+          "http": 200,
+          "valid": true
+        },
+        {
+          "at": "2026-12-01T20:38:06.1148293-03:00",
+          "http": 200,
+          "valid": true
+        }
+      ],
+      "start_source": "PACE_ROLLBACK",
+      "first_return_seconds": 309.421879,
+      "confirmed_seconds": 777.230586
+    },
+    {
+      "failure": "2026-12-01T20:43:01.4224627-03:00",
+      "pause_seconds": 60,
+      "reason": "NETWORK_FAILURE",
+      "product": "HidroSerieVazao",
+      "first_valid": "2026-12-01T20:48:05.1180909-03:00",
+      "confirmed": "2026-12-01T20:49:11.0381725-03:00",
+      "probes": [
+        {
+          "at": "2026-12-01T20:48:05.1180909-03:00",
+          "http": 200,
+          "valid": true
+        },
+        {
+          "at": "2026-12-01T20:49:08.4290790-03:00",
+          "http": 200,
+          "valid": true
+        }
+      ],
+      "start_source": "PACE_ROLLBACK",
+      "first_return_seconds": 303.695628,
+      "confirmed_seconds": 369.61571
+    },
+    {
+      "failure": null,
+      "pause_seconds": null,
+      "reason": null,
+      "product": null,
+      "first_valid": "2026-12-01T21:05:24.0051000-03:00",
+      "confirmed": "2026-12-01T21:06:30.8412708-03:00",
+      "probes": [
+        {
+          "at": "2026-12-01T21:05:24.0051000-03:00",
+          "http": 200,
+          "valid": true
+        },
+        {
+          "at": "2026-12-01T21:06:28.2378104-03:00",
+          "http": 200,
+          "valid": true
+        }
+      ],
+      "start_source": "UNKNOWN",
+      "first_return_seconds": null,
+      "confirmed_seconds": null
+    },
+    {
+      "failure": "2026-12-01T21:11:42.9005855-03:00",
+      "pause_seconds": 60,
+      "reason": "NETWORK_FAILURE",
+      "product": "HidroSerieResumoDescarga",
+      "first_valid": "2026-12-01T21:16:46.1833248-03:00",
+      "confirmed": "2026-12-01T21:17:52.0887065-03:00",
+      "probes": [
+        {
+          "at": "2026-12-01T21:16:46.1833248-03:00",
+          "http": 200,
+          "valid": true
+        },
+        {
+          "at": "2026-12-01T21:17:49.5023407-03:00",
+          "http": 200,
+          "valid": true
+        }
+      ],
+      "start_source": "PACE_ROLLBACK",
+      "first_return_seconds": 303.282739,
+      "confirmed_seconds": 369.188121
+    },
+    {
+      "failure": "2026-12-01T21:31:36.6207724-03:00",
+      "pause_seconds": 60,
+      "reason": "NETWORK_FAILURE",
+      "product": "HidroSerieCotas",
+      "first_valid": "2026-12-01T21:36:39.7965476-03:00",
+      "confirmed": "2026-12-01T21:37:46.0432814-03:00",
+      "probes": [
+        {
+          "at": "2026-12-01T21:36:39.7965476-03:00",
+          "http": 200,
+          "valid": true
+        },
+        {
+          "at": "2026-12-01T21:37:43.3928546-03:00",
+          "http": 200,
+          "valid": true
+        }
+      ],
+      "start_source": "PACE_ROLLBACK",
+      "first_return_seconds": 303.175775,
+      "confirmed_seconds": 369.422509
+    },
+    {
+      "failure": "2026-12-01T21:41:41.9750084-03:00",
+      "pause_seconds": 60,
+      "reason": "NETWORK_FAILURE",
+      "product": "HidroSerieResumoDescarga",
+      "first_valid": "2026-12-01T21:46:47.0281206-03:00",
+      "confirmed": "2026-12-01T21:47:52.8851270-03:00",
+      "probes": [
+        {
+          "at": "2026-12-01T21:46:47.0281206-03:00",
+          "http": 200,
+          "valid": true
+        },
+        {
+          "at": "2026-12-01T21:47:50.1015621-03:00",
+          "http": 200,
+          "valid": true
+        }
+      ],
+      "start_source": "PACE_ROLLBACK",
+      "first_return_seconds": 305.053112,
+      "confirmed_seconds": 370.910119
+    },
+    {
+      "failure": "2026-12-01T21:51:48.1099949-03:00",
+      "pause_seconds": 60,
+      "reason": "NETWORK_FAILURE",
+      "product": "HidroSerieVazao",
+      "first_valid": "2026-12-01T21:56:51.8183158-03:00",
+      "confirmed": "2026-12-01T21:57:57.8660914-03:00",
+      "probes": [
+        {
+          "at": "2026-12-01T21:56:51.8183158-03:00",
+          "http": 200,
+          "valid": true
+        },
+        {
+          "at": "2026-12-01T21:57:55.1583419-03:00",
+          "http": 200,
+          "valid": true
+        }
+      ],
+      "start_source": "PACE_ROLLBACK",
+      "first_return_seconds": 303.708321,
+      "confirmed_seconds": 369.756097
+    },
+    {
+      "failure": "2026-12-01T22:03:08.2364315-03:00",
+      "pause_seconds": 60,
+      "reason": "NETWORK_FAILURE",
+      "product": "HidroSerieVazao",
+      "first_valid": "2026-12-01T22:23:16.3207823-03:00",
+      "confirmed": "2026-12-01T22:24:22.2406926-03:00",
+      "probes": [
+        {
+          "at": "2026-12-01T22:08:11.9801470-03:00",
+          "http": 401,
+          "valid": false
+        },
+        {
+          "at": "2026-12-01T22:23:16.3207823-03:00",
+          "http": 200,
+          "valid": true
+        },
+        {
+          "at": "2026-12-01T22:24:19.7048604-03:00",
+          "http": 200,
+          "valid": true
+        }
+      ],
+      "start_source": "PACE_ROLLBACK",
+      "first_return_seconds": 1208.084351,
+      "confirmed_seconds": 1274.004261
+    },
+    {
+      "failure": "2026-12-01T22:31:56.6468386-03:00",
+      "pause_seconds": 60,
+      "reason": "NETWORK_FAILURE",
+      "product": "HidroSerieCotas",
+      "first_valid": "2026-12-01T22:37:00.0519055-03:00",
+      "confirmed": "2026-12-01T22:38:06.5687420-03:00",
+      "probes": [
+        {
+          "at": "2026-12-01T22:37:00.0519055-03:00",
+          "http": 200,
+          "valid": true
+        },
+        {
+          "at": "2026-12-01T22:38:03.8532164-03:00",
+          "http": 200,
+          "valid": true
+        }
+      ],
+      "start_source": "PACE_ROLLBACK",
+      "first_return_seconds": 303.405067,
+      "confirmed_seconds": 369.921904
+    },
+    {
+      "failure": "2026-12-01T22:51:57.4245913-03:00",
+      "pause_seconds": 60,
+      "reason": "NETWORK_FAILURE",
+      "product": "HidroSerieVazao",
+      "first_valid": "2026-12-01T22:57:00.9785724-03:00",
+      "confirmed": "2026-12-01T22:58:06.7748431-03:00",
+      "probes": [
+        {
+          "at": "2026-12-01T22:57:00.9785724-03:00",
+          "http": 200,
+          "valid": true
+        },
+        {
+          "at": "2026-12-01T22:58:04.1783335-03:00",
+          "http": 200,
+          "valid": true
+        }
+      ],
+      "start_source": "PACE_ROLLBACK",
+      "first_return_seconds": 303.553981,
+      "confirmed_seconds": 369.350252
+    },
+    {
+      "failure": "2026-12-01T23:02:02.3683317-03:00",
+      "pause_seconds": 60,
+      "reason": "NETWORK_FAILURE",
+      "product": "HidroSerieCotas",
+      "first_valid": "2026-12-01T23:07:06.2936056-03:00",
+      "confirmed": "2026-12-01T23:08:13.5085752-03:00",
+      "probes": [
+        {
+          "at": "2026-12-01T23:07:06.2936056-03:00",
+          "http": 200,
+          "valid": true
+        },
+        {
+          "at": "2026-12-01T23:08:10.8098814-03:00",
+          "http": 200,
+          "valid": true
+        }
+      ],
+      "start_source": "PACE_ROLLBACK",
+      "first_return_seconds": 303.925274,
+      "confirmed_seconds": 371.140244
+    },
+    {
+      "failure": "2026-12-01T23:12:11.1827752-03:00",
+      "pause_seconds": 60,
+      "reason": "NETWORK_FAILURE",
+      "product": "HidroSerieResumoDescarga",
+      "first_valid": "2026-12-01T23:17:15.7197711-03:00",
+      "confirmed": "2026-12-01T23:18:22.1963711-03:00",
+      "probes": [
+        {
+          "at": "2026-12-01T23:17:15.7197711-03:00",
+          "http": 200,
+          "valid": true
+        },
+        {
+          "at": "2026-12-01T23:18:19.3958118-03:00",
+          "http": 200,
+          "valid": true
+        }
+      ],
+      "start_source": "PACE_ROLLBACK",
+      "first_return_seconds": 304.536996,
+      "confirmed_seconds": 371.013596
+    },
+    {
+      "failure": null,
+      "pause_seconds": null,
+      "reason": null,
+      "product": null,
+      "first_valid": "2026-12-01T23:39:37.9664131-03:00",
+      "confirmed": "2026-12-01T23:40:45.3827278-03:00",
+      "probes": [
+        {
+          "at": "2026-12-01T23:39:37.9664131-03:00",
+          "http": 200,
+          "valid": true
+        },
+        {
+          "at": "2026-12-01T23:40:42.7355227-03:00",
+          "http": 200,
+          "valid": true
+        }
+      ],
+      "start_source": "UNKNOWN",
+      "first_return_seconds": null,
+      "confirmed_seconds": null
+    },
+    {
+      "failure": "2026-12-01T23:42:18.1282125-03:00",
+      "pause_seconds": 60,
+      "reason": "NETWORK_FAILURE",
+      "product": "HidroSerieResumoDescarga",
+      "first_valid": "2026-12-01T23:57:57.3396269-03:00",
+      "confirmed": "2026-12-01T23:59:03.3346256-03:00",
+      "probes": [
+        {
+          "at": "2026-12-01T23:47:21.0830660-03:00",
+          "http": 503,
+          "valid": false
+        },
+        {
+          "at": "2026-12-01T23:52:53.9602889-03:00",
+          "http": 0,
+          "valid": false
+        },
+        {
+          "at": "2026-12-01T23:57:57.3396269-03:00",
+          "http": 200,
+          "valid": true
+        },
+        {
+          "at": "2026-12-01T23:59:00.7348481-03:00",
+          "http": 200,
+          "valid": true
+        }
+      ],
+      "start_source": "PACE_ROLLBACK",
+      "first_return_seconds": 939.211414,
+      "confirmed_seconds": 1005.206413
+    },
+    {
+      "failure": "2026-12-02T00:01:57.3157634-03:00",
+      "pause_seconds": 60,
+      "reason": "NETWORK_FAILURE",
+      "product": "HidroSerieResumoDescarga",
+      "first_valid": "2026-12-02T00:07:01.7653105-03:00",
+      "confirmed": "2026-12-02T00:08:08.5087825-03:00",
+      "probes": [
+        {
+          "at": "2026-12-02T00:07:01.7653105-03:00",
+          "http": 200,
+          "valid": true
+        },
+        {
+          "at": "2026-12-02T00:08:05.8023444-03:00",
+          "http": 200,
+          "valid": true
+        }
+      ],
+      "start_source": "PACE_ROLLBACK",
+      "first_return_seconds": 304.449547,
+      "confirmed_seconds": 371.193019
+    },
+    {
+      "failure": "2026-12-02T12:31:15.5197099-03:00",
+      "pause_seconds": 30,
+      "reason": "NETWORK_FAILURE",
+      "product": "HidroSerieResumoDescarga",
+      "first_valid": "2026-12-02T12:36:22.9136650-03:00",
+      "confirmed": "2026-12-02T12:37:32.1564852-03:00",
+      "probes": [
+        {
+          "at": "2026-12-02T12:36:22.9136650-03:00",
+          "http": 200,
+          "valid": true
+        },
+        {
+          "at": "2026-12-02T12:37:29.3728795-03:00",
+          "http": 200,
+          "valid": true
+        }
+      ],
+      "start_source": "PACE_ROLLBACK",
+      "first_return_seconds": 307.393956,
+      "confirmed_seconds": 376.636776
+    },
+    {
+      "failure": "2026-12-02T12:49:52.1681812-03:00",
+      "pause_seconds": 60,
+      "reason": "NETWORK_FAILURE",
+      "product": "HidroSerieChuva",
+      "first_valid": "2026-12-02T12:54:57.0769840-03:00",
+      "confirmed": "2026-12-02T12:56:10.8052840-03:00",
+      "probes": [
+        {
+          "at": "2026-12-02T12:54:57.0769840-03:00",
+          "http": 200,
+          "valid": true
+        },
+        {
+          "at": "2026-12-02T12:56:08.0799122-03:00",
+          "http": 200,
+          "valid": true
+        }
+      ],
+      "start_source": "PACE_ROLLBACK",
+      "first_return_seconds": 304.908803,
+      "confirmed_seconds": 378.637103
+    },
+    {
+      "failure": "2026-12-02T13:01:21.3114876-03:00",
+      "pause_seconds": 60,
+      "reason": "NETWORK_FAILURE",
+      "product": "HidroSerieChuva",
+      "first_valid": "2026-12-02T13:06:33.0759552-03:00",
+      "confirmed": "2026-12-02T13:07:47.1155523-03:00",
+      "probes": [
+        {
+          "at": "2026-12-02T13:06:33.0759552-03:00",
+          "http": 200,
+          "valid": true
+        },
+        {
+          "at": "2026-12-02T13:07:44.4821216-03:00",
+          "http": 200,
+          "valid": true
+        }
+      ],
+      "start_source": "PACE_ROLLBACK",
+      "first_return_seconds": 311.764468,
+      "confirmed_seconds": 385.804065
+    },
+    {
+      "failure": "2026-12-02T13:13:15.9624854-03:00",
+      "pause_seconds": 60,
+      "reason": "HTTP_OR_RETRY_AFTER",
+      "product": "HidroSerieChuva",
+      "first_valid": "2026-12-02T13:18:19.7796650-03:00",
+      "confirmed": "2026-12-02T13:41:21.2593455-03:00",
+      "probes": [
+        {
+          "at": "2026-12-02T13:18:19.7796650-03:00",
+          "http": 200,
+          "valid": true
+        },
+        {
+          "at": "2026-12-02T13:19:53.3363632-03:00",
+          "http": 0,
+          "valid": false
+        },
+        {
+          "at": "2026-12-02T13:39:58.0502191-03:00",
+          "http": 200,
+          "valid": true
+        },
+        {
+          "at": "2026-12-02T13:41:18.4617956-03:00",
+          "http": 200,
+          "valid": true
+        }
+      ],
+      "start_source": "PACE_ROLLBACK",
+      "first_return_seconds": 303.81718,
+      "confirmed_seconds": 1685.29686
+    },
+    {
+      "failure": "2026-12-02T14:02:28.0779698-03:00",
+      "pause_seconds": 60,
+      "reason": "NETWORK_FAILURE",
+      "product": "HidroSerieChuva",
+      "first_valid": "2026-12-02T14:07:32.0182338-03:00",
+      "confirmed": "2026-12-02T14:08:38.1961523-03:00",
+      "probes": [
+        {
+          "at": "2026-12-02T14:07:32.0182338-03:00",
+          "http": 200,
+          "valid": true
+        },
+        {
+          "at": "2026-12-02T14:08:35.4393227-03:00",
+          "http": 200,
+          "valid": true
+        }
+      ],
+      "start_source": "PACE_ROLLBACK",
+      "first_return_seconds": 303.940264,
+      "confirmed_seconds": 370.118183
+    },
+    {
+      "failure": "2026-12-02T14:12:38.0492367-03:00",
+      "pause_seconds": 60,
+      "reason": "NETWORK_FAILURE",
+      "product": "HidroSerieChuva",
+      "first_valid": "2026-12-02T14:17:43.3555988-03:00",
+      "confirmed": "2026-12-02T14:18:50.0077222-03:00",
+      "probes": [
+        {
+          "at": "2026-12-02T14:17:43.3555988-03:00",
+          "http": 200,
+          "valid": true
+        },
+        {
+          "at": "2026-12-02T14:18:47.3562510-03:00",
+          "http": 200,
+          "valid": true
+        }
+      ],
+      "start_source": "PACE_ROLLBACK",
+      "first_return_seconds": 305.306362,
+      "confirmed_seconds": 371.958486
+    },
+    {
+      "failure": "2026-12-02T14:21:38.2238666-03:00",
+      "pause_seconds": 60,
+      "reason": "NETWORK_FAILURE",
+      "product": "HidroSerieChuva",
+      "first_valid": "2026-12-02T14:26:41.3506117-03:00",
+      "confirmed": "2026-12-02T14:27:47.5392038-03:00",
+      "probes": [
+        {
+          "at": "2026-12-02T14:26:41.3506117-03:00",
+          "http": 200,
+          "valid": true
+        },
+        {
+          "at": "2026-12-02T14:27:44.7655314-03:00",
+          "http": 200,
+          "valid": true
+        }
+      ],
+      "start_source": "PACE_ROLLBACK",
+      "first_return_seconds": 303.126745,
+      "confirmed_seconds": 369.315337
+    },
+    {
+      "failure": "2026-12-02T14:32:42.5782240-03:00",
+      "pause_seconds": 60,
+      "reason": "HTTP_OR_RETRY_AFTER",
+      "product": "HidroSerieChuva",
+      "first_valid": "2026-12-02T14:58:08.9463638-03:00",
+      "confirmed": "2026-12-02T14:59:27.4719791-03:00",
+      "probes": [
+        {
+          "at": "2026-12-02T14:37:45.5307947-03:00",
+          "http": 503,
+          "valid": false
+        },
+        {
+          "at": "2026-12-02T14:42:48.9611592-03:00",
+          "http": 401,
+          "valid": false
+        },
+        {
+          "at": "2026-12-02T14:58:08.9463638-03:00",
+          "http": 200,
+          "valid": true
+        },
+        {
+          "at": "2026-12-02T14:59:24.5972848-03:00",
+          "http": 200,
+          "valid": true
+        }
+      ],
+      "start_source": "PACE_ROLLBACK",
+      "first_return_seconds": 1526.368139,
+      "confirmed_seconds": 1604.893755
+    },
+    {
+      "failure": "2026-12-02T15:00:34.6143498-03:00",
+      "pause_seconds": 60,
+      "reason": "HTTP_OR_RETRY_AFTER",
+      "product": "HidroSerieChuva",
+      "first_valid": "2026-12-02T15:10:46.4504512-03:00",
+      "confirmed": "2026-12-02T15:18:09.4094526-03:00",
+      "probes": [
+        {
+          "at": "2026-12-02T15:05:37.4446491-03:00",
+          "http": 503,
+          "valid": false
+        },
+        {
+          "at": "2026-12-02T15:10:46.4504512-03:00",
+          "http": 200,
+          "valid": true
+        },
+        {
+          "at": "2026-12-02T15:11:49.5413891-03:00",
+          "http": 503,
+          "valid": false
+        },
+        {
+          "at": "2026-12-02T15:16:55.2992736-03:00",
+          "http": 200,
+          "valid": true
+        },
+        {
+          "at": "2026-12-02T15:18:06.6724213-03:00",
+          "http": 200,
+          "valid": true
+        }
+      ],
+      "start_source": "PACE_ROLLBACK",
+      "first_return_seconds": 611.836102,
+      "confirmed_seconds": 1054.795103
+    },
+    {
+      "failure": "2026-12-02T15:22:44.7866350-03:00",
+      "pause_seconds": 60,
+      "reason": "NETWORK_FAILURE",
+      "product": "HidroSerieChuva",
+      "first_valid": "2026-12-02T15:28:05.1937080-03:00",
+      "confirmed": "2026-12-02T15:41:00.0968386-03:00",
+      "probes": [
+        {
+          "at": "2026-12-02T15:28:05.1937080-03:00",
+          "http": 200,
+          "valid": true
+        },
+        {
+          "at": "2026-12-02T15:29:38.2727100-03:00",
+          "http": 0,
+          "valid": false
+        },
+        {
+          "at": "2026-12-02T15:34:41.2173255-03:00",
+          "http": 503,
+          "valid": false
+        },
+        {
+          "at": "2026-12-02T15:39:45.6530636-03:00",
+          "http": 200,
+          "valid": true
+        },
+        {
+          "at": "2026-12-02T15:40:57.3997100-03:00",
+          "http": 200,
+          "valid": true
+        }
+      ],
+      "start_source": "PACE_ROLLBACK",
+      "first_return_seconds": 320.407073,
+      "confirmed_seconds": 1095.310203
+    },
+    {
+      "failure": "2026-12-02T15:43:38.2308261-03:00",
+      "pause_seconds": 60,
+      "reason": "HTTP_OR_RETRY_AFTER",
+      "product": "HidroSerieChuva",
+      "first_valid": "2026-12-02T15:48:46.6226305-03:00",
+      "confirmed": "2026-12-02T15:50:05.8028688-03:00",
+      "probes": [
+        {
+          "at": "2026-12-02T15:48:46.6226305-03:00",
+          "http": 200,
+          "valid": true
+        },
+        {
+          "at": "2026-12-02T15:50:03.1947826-03:00",
+          "http": 200,
+          "valid": true
+        }
+      ],
+      "start_source": "PACE_ROLLBACK",
+      "first_return_seconds": 308.391804,
+      "confirmed_seconds": 387.572042
+    },
+    {
+      "failure": "2026-12-02T15:52:56.5645688-03:00",
+      "pause_seconds": 60,
+      "reason": "NETWORK_FAILURE",
+      "product": "HidroSerieChuva",
+      "first_valid": "2026-12-02T16:13:33.6317000-03:00",
+      "confirmed": "2026-12-02T16:14:54.4827083-03:00",
+      "probes": [
+        {
+          "at": "2026-12-02T15:58:10.2709795-03:00",
+          "http": 401,
+          "valid": false
+        },
+        {
+          "at": "2026-12-02T16:13:33.6317000-03:00",
+          "http": 200,
+          "valid": true
+        },
+        {
+          "at": "2026-12-02T16:14:51.5928656-03:00",
+          "http": 200,
+          "valid": true
+        }
+      ],
+      "start_source": "PACE_ROLLBACK",
+      "first_return_seconds": 1237.067132,
+      "confirmed_seconds": 1317.91814
+    },
+    {
+      "failure": "2026-12-02T16:21:41.1085600-03:00",
+      "pause_seconds": 60,
+      "reason": "HTTP_OR_RETRY_AFTER",
+      "product": "HidroSerieChuva",
+      "first_valid": "2026-12-02T16:26:48.1900368-03:00",
+      "confirmed": "2026-12-02T16:34:11.5965947-03:00",
+      "probes": [
+        {
+          "at": "2026-12-02T16:26:48.1900368-03:00",
+          "http": 200,
+          "valid": true
+        },
+        {
+          "at": "2026-12-02T16:27:51.2002154-03:00",
+          "http": 503,
+          "valid": false
+        },
+        {
+          "at": "2026-12-02T16:32:57.3756069-03:00",
+          "http": 200,
+          "valid": true
+        },
+        {
+          "at": "2026-12-02T16:34:08.8397387-03:00",
+          "http": 200,
+          "valid": true
+        }
+      ],
+      "start_source": "PACE_ROLLBACK",
+      "first_return_seconds": 307.081476,
+      "confirmed_seconds": 750.488034
+    },
+    {
+      "failure": "2026-12-02T16:49:19.0914769-03:00",
+      "pause_seconds": 60,
+      "reason": "NETWORK_FAILURE",
+      "product": "HidroSerieChuva",
+      "first_valid": "2026-12-02T16:54:40.8701468-03:00",
+      "confirmed": "2026-12-02T17:30:41.6050821-03:00",
+      "probes": [
+        {
+          "at": "2026-12-02T16:54:40.8701468-03:00",
+          "http": 200,
+          "valid": true
+        },
+        {
+          "at": "2026-12-02T16:55:44.0342884-03:00",
+          "http": 503,
+          "valid": false
+        },
+        {
+          "at": "2026-12-02T17:01:06.4005478-03:00",
+          "http": 200,
+          "valid": true
+        },
+        {
+          "at": "2026-12-02T17:02:23.3184368-03:00",
+          "http": 502,
+          "valid": false
+        },
+        {
+          "at": "2026-12-02T17:07:59.6286919-03:00",
+          "http": 200,
+          "valid": true
+        },
+        {
+          "at": "2026-12-02T17:09:02.5086153-03:00",
+          "http": 503,
+          "valid": false
+        },
+        {
+          "at": "2026-12-02T17:14:06.2093594-03:00",
+          "http": 401,
+          "valid": false
+        },
+        {
+          "at": "2026-12-02T17:29:14.0045578-03:00",
+          "http": 200,
+          "valid": true
+        },
+        {
+          "at": "2026-12-02T17:30:38.9535092-03:00",
+          "http": 200,
+          "valid": true
+        }
+      ],
+      "start_source": "PACE_ROLLBACK",
+      "first_return_seconds": 321.77867,
+      "confirmed_seconds": 2482.513606
+    },
+    {
+      "failure": "2026-12-02T17:31:49.7988825-03:00",
+      "pause_seconds": 60,
+      "reason": "HTTP_OR_RETRY_AFTER",
+      "product": "HidroSerieChuva",
+      "first_valid": "2026-12-02T17:37:01.0796416-03:00",
+      "confirmed": "2026-12-02T17:38:24.0148172-03:00",
+      "probes": [
+        {
+          "at": "2026-12-02T17:37:01.0796416-03:00",
+          "http": 200,
+          "valid": true
+        },
+        {
+          "at": "2026-12-02T17:38:21.1948761-03:00",
+          "http": 200,
+          "valid": true
+        }
+      ],
+      "start_source": "PACE_ROLLBACK",
+      "first_return_seconds": 311.280759,
+      "confirmed_seconds": 394.215935
+    },
+    {
+      "failure": "2026-12-02T17:39:34.5553335-03:00",
+      "pause_seconds": 60,
+      "reason": "HTTP_OR_RETRY_AFTER",
+      "product": "HidroSerieChuva",
+      "first_valid": "2026-12-02T17:49:43.0257213-03:00",
+      "confirmed": "2026-12-02T17:50:59.4740531-03:00",
+      "probes": [
+        {
+          "at": "2026-12-02T17:44:38.7302191-03:00",
+          "http": 503,
+          "valid": false
+        },
+        {
+          "at": "2026-12-02T17:49:43.0257213-03:00",
+          "http": 200,
+          "valid": true
+        },
+        {
+          "at": "2026-12-02T17:50:56.7665158-03:00",
+          "http": 200,
+          "valid": true
+        }
+      ],
+      "start_source": "PACE_ROLLBACK",
+      "first_return_seconds": 608.470388,
+      "confirmed_seconds": 684.91872
+    },
+    {
+      "failure": "2026-12-02T17:52:32.3684030-03:00",
+      "pause_seconds": 60,
+      "reason": "NETWORK_FAILURE",
+      "product": "HidroSerieChuva",
+      "first_valid": "2026-12-02T17:57:52.0864058-03:00",
+      "confirmed": "2026-12-02T17:59:02.4714540-03:00",
+      "probes": [
+        {
+          "at": "2026-12-02T17:57:52.0864058-03:00",
+          "http": 200,
+          "valid": true
+        },
+        {
+          "at": "2026-12-02T17:58:59.6402485-03:00",
+          "http": 200,
+          "valid": true
+        }
+      ],
+      "start_source": "PACE_ROLLBACK",
+      "first_return_seconds": 319.718002,
+      "confirmed_seconds": 390.103051
+    },
+    {
+      "failure": "2026-12-02T18:05:52.1504945-03:00",
+      "pause_seconds": 60,
+      "reason": "HTTP_OR_RETRY_AFTER",
+      "product": "HidroSerieChuva",
+      "first_valid": "2026-12-02T18:16:17.9494773-03:00",
+      "confirmed": "2026-12-02T18:23:55.6755792-03:00",
+      "probes": [
+        {
+          "at": "2026-12-02T18:10:55.3203340-03:00",
+          "http": 503,
+          "valid": false
+        },
+        {
+          "at": "2026-12-02T18:16:17.9494773-03:00",
+          "http": 200,
+          "valid": true
+        },
+        {
+          "at": "2026-12-02T18:17:21.0330467-03:00",
+          "http": 503,
+          "valid": false
+        },
+        {
+          "at": "2026-12-02T18:22:34.3584846-03:00",
+          "http": 200,
+          "valid": true
+        },
+        {
+          "at": "2026-12-02T18:23:52.8561652-03:00",
+          "http": 200,
+          "valid": true
+        }
+      ],
+      "start_source": "PACE_ROLLBACK",
+      "first_return_seconds": 625.798983,
+      "confirmed_seconds": 1083.525085
+    },
+    {
+      "failure": "2026-12-02T18:25:22.3195256-03:00",
+      "pause_seconds": 60,
+      "reason": "HTTP_OR_RETRY_AFTER",
+      "product": "HidroSerieChuva",
+      "first_valid": "2026-12-02T19:42:39.4394506-03:00",
+      "confirmed": "2026-12-02T19:44:03.6213430-03:00",
+      "probes": [
+        {
+          "at": "2026-12-02T18:30:25.6587673-03:00",
+          "http": 401,
+          "valid": false
+        },
+        {
+          "at": "2026-12-02T18:45:50.3288288-03:00",
+          "http": 503,
+          "valid": false
+        },
+        {
+          "at": "2026-12-02T18:51:23.3949226-03:00",
+          "http": 0,
+          "valid": false
+        },
+        {
+          "at": "2026-12-02T18:56:26.6359514-03:00",
+          "http": 503,
+          "valid": false
+        },
+        {
+          "at": "2026-12-02T19:11:59.7901775-03:00",
+          "http": 0,
+          "valid": false
+        },
+        {
+          "at": "2026-12-02T19:27:20.4217478-03:00",
+          "http": 503,
+          "valid": false
+        },
+        {
+          "at": "2026-12-02T19:42:39.4394506-03:00",
+          "http": 200,
+          "valid": true
+        },
+        {
+          "at": "2026-12-02T19:44:00.9170705-03:00",
+          "http": 200,
+          "valid": true
+        }
+      ],
+      "start_source": "PACE_ROLLBACK",
+      "first_return_seconds": 4637.119925,
+      "confirmed_seconds": 4721.301818
+    },
+    {
+      "failure": "2026-12-02T19:45:14.0586139-03:00",
+      "pause_seconds": 60,
+      "reason": "HTTP_OR_RETRY_AFTER",
+      "product": "HidroSerieChuva",
+      "first_valid": "2026-12-02T20:16:00.9614199-03:00",
+      "confirmed": "2026-12-02T20:33:38.9883288-03:00",
+      "probes": [
+        {
+          "at": "2026-12-02T19:50:16.8094269-03:00",
+          "http": 503,
+          "valid": false
+        },
+        {
+          "at": "2026-12-02T19:55:20.2182378-03:00",
+          "http": 503,
+          "valid": false
+        },
+        {
+          "at": "2026-12-02T20:00:23.4458548-03:00",
+          "http": 401,
+          "valid": false
+        },
+        {
+          "at": "2026-12-02T20:16:00.9614199-03:00",
+          "http": 200,
+          "valid": true
+        },
+        {
+          "at": "2026-12-02T20:17:04.3785765-03:00",
+          "http": 503,
+          "valid": false
+        },
+        {
+          "at": "2026-12-02T20:32:16.8029083-03:00",
+          "http": 200,
+          "valid": true
+        },
+        {
+          "at": "2026-12-02T20:33:36.2982295-03:00",
+          "http": 200,
+          "valid": true
+        }
+      ],
+      "start_source": "PACE_ROLLBACK",
+      "first_return_seconds": 1846.902806,
+      "confirmed_seconds": 2904.929715
+    },
+    {
+      "failure": "2026-12-02T20:34:46.3449726-03:00",
+      "pause_seconds": 60,
+      "reason": "HTTP_OR_RETRY_AFTER",
+      "product": "HidroSerieChuva",
+      "first_valid": "2026-12-02T20:39:50.0909106-03:00",
+      "confirmed": "2026-12-02T20:41:06.2019715-03:00",
+      "probes": [
+        {
+          "at": "2026-12-02T20:39:50.0909106-03:00",
+          "http": 200,
+          "valid": true
+        },
+        {
+          "at": "2026-12-02T20:41:03.5405647-03:00",
+          "http": 200,
+          "valid": true
+        }
+      ],
+      "start_source": "PACE_ROLLBACK",
+      "first_return_seconds": 303.745938,
+      "confirmed_seconds": 379.856999
+    },
+    {
+      "failure": "2026-12-02T20:42:41.5531454-03:00",
+      "pause_seconds": 60,
+      "reason": "NETWORK_FAILURE",
+      "product": "HidroSerieChuva",
+      "first_valid": "2026-12-02T21:08:24.7065404-03:00",
+      "confirmed": "2026-12-02T21:09:46.9161650-03:00",
+      "probes": [
+        {
+          "at": "2026-12-02T20:47:44.4167853-03:00",
+          "http": 503,
+          "valid": false
+        },
+        {
+          "at": "2026-12-02T20:52:47.4799326-03:00",
+          "http": 503,
+          "valid": false
+        },
+        {
+          "at": "2026-12-02T20:57:50.4820051-03:00",
+          "http": 503,
+          "valid": false
+        },
+        {
+          "at": "2026-12-02T21:02:53.6951700-03:00",
+          "http": 503,
+          "valid": false
+        },
+        {
+          "at": "2026-12-02T21:08:24.7065404-03:00",
+          "http": 200,
+          "valid": true
+        },
+        {
+          "at": "2026-12-02T21:09:44.1956266-03:00",
+          "http": 200,
+          "valid": true
+        }
+      ],
+      "start_source": "PACE_ROLLBACK",
+      "first_return_seconds": 1543.153395,
+      "confirmed_seconds": 1625.36302
+    },
+    {
+      "failure": "2026-12-02T21:11:19.7943860-03:00",
+      "pause_seconds": 60,
+      "reason": "NETWORK_FAILURE",
+      "product": "HidroSerieChuva",
+      "first_valid": "2026-12-02T21:42:13.1480835-03:00",
+      "confirmed": "2026-12-02T21:43:34.5528692-03:00",
+      "probes": [
+        {
+          "at": "2026-12-02T21:16:22.7467285-03:00",
+          "http": 503,
+          "valid": false
+        },
+        {
+          "at": "2026-12-02T21:21:32.8398865-03:00",
+          "http": 401,
+          "valid": false
+        },
+        {
+          "at": "2026-12-02T21:36:42.1768384-03:00",
+          "http": 503,
+          "valid": false
+        },
+        {
+          "at": "2026-12-02T21:42:13.1480835-03:00",
+          "http": 200,
+          "valid": true
+        },
+        {
+          "at": "2026-12-02T21:43:30.9867680-03:00",
+          "http": 200,
+          "valid": true
+        }
+      ],
+      "start_source": "PACE_ROLLBACK",
+      "first_return_seconds": 1853.353697,
+      "confirmed_seconds": 1934.758483
+    },
+    {
+      "failure": "2026-12-02T21:51:23.6240567-03:00",
+      "pause_seconds": 60,
+      "reason": "HTTP_OR_RETRY_AFTER",
+      "product": "HidroSerieChuva",
+      "first_valid": "2026-12-02T21:56:43.8984826-03:00",
+      "confirmed": "2026-12-02T21:58:26.0003059-03:00",
+      "probes": [
+        {
+          "at": "2026-12-02T21:56:43.8984826-03:00",
+          "http": 200,
+          "valid": true
+        },
+        {
+          "at": "2026-12-02T21:57:59.9425226-03:00",
+          "http": 200,
+          "valid": true
+        }
+      ],
+      "start_source": "PACE_ROLLBACK",
+      "first_return_seconds": 320.274426,
+      "confirmed_seconds": 422.376249
+    },
+    {
+      "failure": "2026-12-02T22:02:14.1296706-03:00",
+      "pause_seconds": 60,
+      "reason": "HTTP_OR_RETRY_AFTER",
+      "product": "HidroSerieChuva",
+      "first_valid": "2026-12-02T22:18:13.2724470-03:00",
+      "confirmed": "2026-12-02T22:19:41.9402545-03:00",
+      "probes": [
+        {
+          "at": "2026-12-02T22:07:38.0272185-03:00",
+          "http": 503,
+          "valid": false
+        },
+        {
+          "at": "2026-12-02T22:12:41.9608242-03:00",
+          "http": 503,
+          "valid": false
+        },
+        {
+          "at": "2026-12-02T22:18:13.2724470-03:00",
+          "http": 200,
+          "valid": true
+        },
+        {
+          "at": "2026-12-02T22:19:38.0632893-03:00",
+          "http": 200,
+          "valid": true
+        }
+      ],
+      "start_source": "PACE_ROLLBACK",
+      "first_return_seconds": 959.142777,
+      "confirmed_seconds": 1047.810584
+    },
+    {
+      "failure": "2026-12-02T22:20:54.9067050-03:00",
+      "pause_seconds": 60,
+      "reason": "HTTP_OR_RETRY_AFTER",
+      "product": "HidroSerieChuva",
+      "first_valid": "2026-12-02T22:26:05.2266271-03:00",
+      "confirmed": "2026-12-02T22:27:19.9598855-03:00",
+      "probes": [
+        {
+          "at": "2026-12-02T22:26:05.2266271-03:00",
+          "http": 200,
+          "valid": true
+        },
+        {
+          "at": "2026-12-02T22:27:16.8745969-03:00",
+          "http": 200,
+          "valid": true
+        }
+      ],
+      "start_source": "PACE_ROLLBACK",
+      "first_return_seconds": 310.319922,
+      "confirmed_seconds": 385.05318
+    },
+    {
+      "failure": "2026-12-02T22:31:50.7083485-03:00",
+      "pause_seconds": 60,
+      "reason": "NETWORK_FAILURE",
+      "product": "HidroSerieChuva",
+      "first_valid": "2026-12-02T22:57:51.6120179-03:00",
+      "confirmed": "2026-12-02T23:20:32.4199718-03:00",
+      "probes": [
+        {
+          "at": "2026-12-02T22:36:54.3918423-03:00",
+          "http": 503,
+          "valid": false
+        },
+        {
+          "at": "2026-12-02T22:42:11.7434473-03:00",
+          "http": 401,
+          "valid": false
+        },
+        {
+          "at": "2026-12-02T22:57:51.6120179-03:00",
+          "http": 200,
+          "valid": true
+        },
+        {
+          "at": "2026-12-02T22:58:54.6790838-03:00",
+          "http": 503,
+          "valid": false
+        },
+        {
+          "at": "2026-12-02T23:03:57.5846009-03:00",
+          "http": 503,
+          "valid": false
+        },
+        {
+          "at": "2026-12-02T23:19:06.1699659-03:00",
+          "http": 200,
+          "valid": true
+        },
+        {
+          "at": "2026-12-02T23:20:29.7234898-03:00",
+          "http": 200,
+          "valid": true
+        }
+      ],
+      "start_source": "PACE_ROLLBACK",
+      "first_return_seconds": 1560.903669,
+      "confirmed_seconds": 2921.711623
+    },
+    {
+      "failure": "2026-12-02T23:24:39.7344620-03:00",
+      "pause_seconds": 60,
+      "reason": "NETWORK_FAILURE",
+      "product": "HidroSerieChuva",
+      "first_valid": "2026-12-02T23:29:44.2184131-03:00",
+      "confirmed": "2026-12-02T23:37:51.0555452-03:00",
+      "probes": [
+        {
+          "at": "2026-12-02T23:29:44.2184131-03:00",
+          "http": 200,
+          "valid": true
+        },
+        {
+          "at": "2026-12-02T23:31:17.1327106-03:00",
+          "http": 0,
+          "valid": false
+        },
+        {
+          "at": "2026-12-02T23:36:35.1271233-03:00",
+          "http": 200,
+          "valid": true
+        },
+        {
+          "at": "2026-12-02T23:37:48.3240510-03:00",
+          "http": 200,
+          "valid": true
+        }
+      ],
+      "start_source": "PACE_ROLLBACK",
+      "first_return_seconds": 304.483951,
+      "confirmed_seconds": 791.321083
+    },
+    {
+      "failure": "2026-12-02T23:41:43.4540950-03:00",
+      "pause_seconds": 60,
+      "reason": "HTTP_OR_RETRY_AFTER",
+      "product": "HidroSerieChuva",
+      "first_valid": "2026-12-02T23:47:04.9814366-03:00",
+      "confirmed": "2026-12-03T00:04:40.2717721-03:00",
+      "probes": [
+        {
+          "at": "2026-12-02T23:47:04.9814366-03:00",
+          "http": 200,
+          "valid": true
+        },
+        {
+          "at": "2026-12-03T00:03:25.2428683-03:00",
+          "http": 200,
+          "valid": true
+        },
+        {
+          "at": "2026-12-03T00:04:37.4835361-03:00",
+          "http": 200,
+          "valid": true
+        }
+      ],
+      "start_source": "PACE_ROLLBACK",
+      "first_return_seconds": 321.527341,
+      "confirmed_seconds": 1376.817677
+    },
+    {
+      "failure": "2026-12-03T00:12:03.9954322-03:00",
+      "pause_seconds": 60,
+      "reason": "NETWORK_FAILURE",
+      "product": "HidroSerieChuva",
+      "first_valid": "2026-12-03T00:17:28.6233817-03:00",
+      "confirmed": "2026-12-03T00:18:41.3421159-03:00",
+      "probes": [
+        {
+          "at": "2026-12-03T00:17:28.6233817-03:00",
+          "http": 200,
+          "valid": true
+        },
+        {
+          "at": "2026-12-03T00:18:38.6813385-03:00",
+          "http": 200,
+          "valid": true
+        }
+      ],
+      "start_source": "PACE_ROLLBACK",
+      "first_return_seconds": 324.627949,
+      "confirmed_seconds": 397.346683
+    },
+    {
+      "failure": "2026-12-03T00:21:46.5723686-03:00",
+      "pause_seconds": 60,
+      "reason": "NETWORK_FAILURE",
+      "product": "HidroSerieChuva",
+      "first_valid": "2026-12-03T00:26:53.4167047-03:00",
+      "confirmed": "2026-12-03T00:28:07.9293938-03:00",
+      "probes": [
+        {
+          "at": "2026-12-03T00:26:53.4167047-03:00",
+          "http": 200,
+          "valid": true
+        },
+        {
+          "at": "2026-12-03T00:28:05.3438049-03:00",
+          "http": 200,
+          "valid": true
+        }
+      ],
+      "start_source": "PACE_ROLLBACK",
+      "first_return_seconds": 306.844336,
+      "confirmed_seconds": 381.357025
+    },
+    {
+      "failure": "2026-12-03T00:32:17.9577246-03:00",
+      "pause_seconds": 60,
+      "reason": "NETWORK_FAILURE",
+      "product": "HidroSerieChuva",
+      "first_valid": "2026-12-03T00:37:28.5846704-03:00",
+      "confirmed": "2026-12-03T00:38:52.0934119-03:00",
+      "probes": [
+        {
+          "at": "2026-12-03T00:37:28.5846704-03:00",
+          "http": 200,
+          "valid": true
+        },
+        {
+          "at": "2026-12-03T00:38:49.5646136-03:00",
+          "http": 200,
+          "valid": true
+        }
+      ],
+      "start_source": "PACE_ROLLBACK",
+      "first_return_seconds": 310.626946,
+      "confirmed_seconds": 394.135687
+    },
+    {
+      "failure": "2026-12-03T00:43:15.1479453-03:00",
+      "pause_seconds": 60,
+      "reason": "NETWORK_FAILURE",
+      "product": "HidroSerieChuva",
+      "first_valid": "2026-12-03T00:59:29.9520177-03:00",
+      "confirmed": "2026-12-03T01:38:06.5126486-03:00",
+      "probes": [
+        {
+          "at": "2026-12-03T00:48:18.0437600-03:00",
+          "http": 503,
+          "valid": false
+        },
+        {
+          "at": "2026-12-03T00:53:50.9170163-03:00",
+          "http": 0,
+          "valid": false
+        },
+        {
+          "at": "2026-12-03T00:59:29.9520177-03:00",
+          "http": 200,
+          "valid": true
+        },
+        {
+          "at": "2026-12-03T01:00:32.8626453-03:00",
+          "http": 503,
+          "valid": false
+        },
+        {
+          "at": "2026-12-03T01:05:50.1924536-03:00",
+          "http": 401,
+          "valid": false
+        },
+        {
+          "at": "2026-12-03T01:36:36.9015963-03:00",
+          "http": 200,
+          "valid": true
+        },
+        {
+          "at": "2026-12-03T01:38:03.9149614-03:00",
+          "http": 200,
+          "valid": true
+        }
+      ],
+      "start_source": "PACE_ROLLBACK",
+      "first_return_seconds": 974.804072,
+      "confirmed_seconds": 3291.364703
+    },
+    {
+      "failure": "2026-12-03T01:42:02.0236924-03:00",
+      "pause_seconds": 60,
+      "reason": "HTTP_OR_RETRY_AFTER",
+      "product": "HidroSerieChuva",
+      "first_valid": "2026-12-03T01:47:09.3647607-03:00",
+      "confirmed": "2026-12-03T01:48:21.8834184-03:00",
+      "probes": [
+        {
+          "at": "2026-12-03T01:47:09.3647607-03:00",
+          "http": 200,
+          "valid": true
+        },
+        {
+          "at": "2026-12-03T01:48:19.1221490-03:00",
+          "http": 200,
+          "valid": true
+        }
+      ],
+      "start_source": "PACE_ROLLBACK",
+      "first_return_seconds": 307.341068,
+      "confirmed_seconds": 379.859726
+    },
+    {
+      "failure": "2026-12-03T01:51:12.5805030-03:00",
+      "pause_seconds": 60,
+      "reason": "NETWORK_FAILURE",
+      "product": "HidroSerieChuva",
+      "first_valid": "2026-12-03T01:56:16.2948460-03:00",
+      "confirmed": "2026-12-03T01:57:27.3919671-03:00",
+      "probes": [
+        {
+          "at": "2026-12-03T01:56:16.2948460-03:00",
+          "http": 200,
+          "valid": true
+        },
+        {
+          "at": "2026-12-03T01:57:24.7506896-03:00",
+          "http": 200,
+          "valid": true
+        }
+      ],
+      "start_source": "PACE_ROLLBACK",
+      "first_return_seconds": 303.714343,
+      "confirmed_seconds": 374.811464
+    }
+  ],
+  "complete_count": 54,
+  "median_confirmed_seconds": 392.119369,
+  "causality": "NOT_VERIFIED",
+  "actual_interval": "NOT_VERIFIED",
+  "network_requests": 0
+}

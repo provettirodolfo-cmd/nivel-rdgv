@@ -1,0 +1,20 @@
+﻿{
+    "at":  "2026-12-06T17:46:56.6542639-03:00",
+    "activity":  "ANA-09",
+    "result":  "PASS_OFFLINE",
+    "orchestrator_tests":  7,
+    "history_test":  "PASS",
+    "historical_files":  323,
+    "historical_complete_episodes":  54,
+    "network_requests":  0,
+    "production":  false,
+    "checkpoint":  "RECONCILE_REQUIRED",
+    "online":  "NOT_VERIFIED",
+    "hashes":  {
+                   "ANA_STUDY_PREFLIGHT_09.py":  "f9d0096b4f2fedee55e6a48917320ae0b88195635af03f12788e29b12a05faaa",
+                   "ANA_STUDY_ORCHESTRATOR_09.py":  "21b99f6d57a73583491837b31d8e5244602cfae526d9d99354fc9c4c6f4ffbcf",
+                   "ANA_STUDY_HISTORY_09.py":  "0987c96e4208a7b06110e55299c455421d3d2c48667efd8024ed0fea1184e33e",
+                   "EVIDENCIA_HISTORICO_DISPONIBILIDADE_20261206-174556.json":  "fabe916c25ed6da588f7bd90bc9e4914deae0a952380f0372ff354d03ad7fbe0",
+                   "METODOLOGIA_ESTUDO_DISPONIBILIDADE_ANA09.md":  "fabcdb3ab64866a15d7e952cd6b281150cae2c49cb452f804598c9a9269f69ae"
+               }
+}
