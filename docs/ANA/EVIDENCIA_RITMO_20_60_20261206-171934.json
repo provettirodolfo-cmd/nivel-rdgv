@@ -1,0 +1,23 @@
+﻿{
+    "at":  "2026-12-06T17:19:34.3707676-03:00",
+    "activity":  "ANA-09",
+    "policy":  "NORMAL_20_60_20261206",
+    "reason":  "Rods: normal range 20 to 60 seconds; maximize sustainable collection without overload",
+    "initial_seconds":  60,
+    "experimental_reductions":  [
+                                    50,
+                                    40,
+                                    30,
+                                    20
+                                ],
+    "minimum_seconds":  20,
+    "normal_maximum_seconds":  60,
+    "exception_backoff":  "65s exponential and Retry-After",
+    "persistent_ceiling":  true,
+    "early_latency_trend":  true,
+    "offline_tests":  10,
+    "network_requests":  0,
+    "production":  false,
+    "throughput_gate":  "NOT_IMPLEMENTED",
+    "sha256":  "0618513a555dfcb90aff54a67b5fe3d6eb2535a23da3fcb903c80c8666c987d0"
+}
