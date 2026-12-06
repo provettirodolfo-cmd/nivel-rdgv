@@ -77,6 +77,8 @@ def main():
                 def invoke(action):
                     # Preserve spacing even across arm/round transitions.
                     previous=[load(path(x,y),y)['last_start'] for x,y in entries if path(x,y).exists()]
+                    precheck=STATE/'study_PRECHECK_REV10_40.json'
+                    if precheck.exists():previous.append(load(precheck,40)['last_start'])
                     last=max((t for t in previous if t is not None),default=0)
                     if not read()['events']:time.sleep(max(0,last+60-time.time()))
                     script='ANA_RECOVERY_GV_STUDY_09_CANDIDATE.py' if action=='PROBE' else 'ANA_COORDINATOR_GV_STUDY_09_CANDIDATE.py'

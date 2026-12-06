@@ -38,7 +38,7 @@ $paceState=Join-Path $env:LOCALAPPDATA ('NRDGV_ANA09_REV06\study_'+$StudyId+'_'+
 $tokenPath=Join-Path $env:LOCALAPPDATA 'NRDGV_ANA09_REV06\token_candidate.dpapi'
 function Start-AnaPaced([string]$Kind){
  $opts=@('before','--state',$paceState,'--arm',[string]$Arm,'--kind',$Kind,'--job',$job.job_id)
- if($Kind -ne 'AUTH' -and $null -ne $script:tokenAge){$opts+=@('--token-age',$script:tokenAge.ToString('R',[Globalization.CultureInfo]::InvariantCulture))}
+ if($Kind -ne 'AUTH' -and $null -ne $script:tokenAge){$opts+=@('--token-age',([double]$script:tokenAge).ToString('R',[Globalization.CultureInfo]::InvariantCulture))}
  & python -B (Join-Path $d 'ANA_STUDY_09_CANDIDATE.py') @opts | Out-Null
  if($LASTEXITCODE -ne 0){throw 'PACE_BEGIN_FAILED'}
 }

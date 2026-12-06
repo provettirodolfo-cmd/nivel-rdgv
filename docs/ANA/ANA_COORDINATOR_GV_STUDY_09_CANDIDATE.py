@@ -93,9 +93,9 @@ def main():
                     if args.validate_only:
                         exhausted.add(p);continue
                     if ev['result'].startswith('NO_GO') or ev.get('http') in (401,403,429,503,504):
-                        print(json.dumps({'stop':'RECOVERY_OR_HTTP_GATE','product':p}),flush=True);break
+                        print(json.dumps({'stop':'RECOVERY_OR_HTTP_GATE','product':p}),flush=True);return 2
                     if p==DETAIL and n>7:
-                        print(json.dumps({'stop':'NEW_DETAIL_RANGE_SEMANTICS_REVIEW','product':p,'days':n,'calendar_matches':ev.get('calendar_matches'),'observed_dates':ev.get('observed_dates')}),flush=True);break
+                        print(json.dumps({'stop':'NEW_DETAIL_RANGE_SEMANTICS_REVIEW','product':p,'days':n,'calendar_matches':ev.get('calendar_matches'),'observed_dates':ev.get('observed_dates')}),flush=True);return 3
                     if ev.get('classification')!='USEFUL':
                         exhausted.add(p)
                     if not args.validate_only:
@@ -104,4 +104,4 @@ def main():
                         if st['phase']!='COLLECT':break
             finally:q.close()
         finally:lock.seek(0);msvcrt.locking(lock.fileno(),msvcrt.LK_UNLCK,1)
-if __name__=='__main__':main()
+if __name__=='__main__':raise SystemExit(main())

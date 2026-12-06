@@ -32,8 +32,11 @@ def main():
                 w=t/'ANA_WORKER_09_STUDY_CANDIDATE.ps1';w.write_bytes((D/w.name).read_bytes())
                 cmd=['powershell.exe','-NoProfile','-NonInteractive','-File',str(w),'-JobFile',str(f),'-RecoveryProbe','-Arm',str(a.arm),'-StudyId',a.study_id]
                 result=subprocess.run(cmd+(['-ValidateOnly'] if a.validate_only else []),capture_output=True,timeout=600)
-                if result.returncode!=0 and a.validate_only:
-                    print(result.stdout.decode(errors='replace').strip());print(result.stderr.decode(errors='replace').strip())
+                if result.returncode!=0:
+                    try:
+                        safe=json.loads(result.stdout);print(json.dumps({k:safe.get(k) for k in ('stage','auth_status','exception_type','inner_type','line','result')}),flush=True)
+                    except (ValueError,TypeError):print('WORKER_DIAGNOSTIC_UNAVAILABLE',flush=True)
+                    if a.validate_only:print(result.stderr.decode(errors='replace').strip())
                 assert result.returncode==0,'PROBE_EXECUTION_FAILED'
                 print(result.stdout.decode(errors='replace').strip())
             if not a.validate_only:print(json.dumps(report(load(sp,a.arm),time.time())))

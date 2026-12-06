@@ -1,0 +1,66 @@
+{
+  "at": "2026-12-06T17:55:36.935754-03:00",
+  "job_id": "2cc43b554cb188da427c7034a50adaf5963b69bc4f5a1dbed2ceb29ad89c8601",
+  "no_data_request": true,
+  "no_manifest": true,
+  "released_attempt": 2,
+  "control_job": "ee2fd0c58bff557284abea9045c03a0997d014bd9f7729fa69091279886a9af4",
+  "probes": [
+    {
+      "arm": 40,
+      "bytes": 25939,
+      "end": 1796590448.6198797,
+      "interval": 60.00105857849121,
+      "job": "ee2fd0c58bff557284abea9045c03a0997d014bd9f7729fa69091279886a9af4",
+      "kind": "PROBE:/EstacoesTelemetricas/HidroinfoanaSerieTelemetricaAdotada/v2",
+      "latency": 0.4725082,
+      "prior_calls": {
+        "1800": 1,
+        "300": 1,
+        "3600": 1,
+        "900": 1
+      },
+      "retry_after": "",
+      "start": 1796590447.86613,
+      "status": 200,
+      "token_age": 37.0,
+      "valid": true
+    },
+    {
+      "arm": 40,
+      "bytes": 25939,
+      "end": 1796590509.0338697,
+      "interval": 60.0005259513855,
+      "job": "ee2fd0c58bff557284abea9045c03a0997d014bd9f7729fa69091279886a9af4",
+      "kind": "PROBE:/EstacoesTelemetricas/HidroinfoanaSerieTelemetricaAdotada/v2",
+      "latency": 0.9076542,
+      "prior_calls": {
+        "1800": 2,
+        "300": 2,
+        "3600": 2,
+        "900": 2
+      },
+      "retry_after": "",
+      "start": 1796590507.866656,
+      "status": 200,
+      "token_age": 63.0,
+      "valid": true
+    }
+  ],
+  "source_logs": [
+    {
+      "path": "C:\\Users\\prove\\AppData\\Local\\NRDGV_ANA09_REV06\\REV09_2cc43b554cb1_20261206-121829\\stdout.json",
+      "sha256": "7a9a5f76186aad0cabd08caccef08365b4795d6b7c93c94dc46073536d60f118",
+      "status": 503,
+      "at": "2026-12-06T12:18:34.8177546-03:00"
+    },
+    {
+      "path": "C:\\Users\\prove\\AppData\\Local\\NRDGV_ANA09_REV06\\REV09_2cc43b554cb1_20261206-121940\\stdout.json",
+      "sha256": "6365439eca6373db6bfe1927eef4f01fd5bcae16894964a24cc7606e97edbaee",
+      "status": 504,
+      "at": "2026-12-06T12:20:15.8531023-03:00"
+    }
+  ],
+  "precheck_sha256": "9a6f950e28f2130c4d6e05ccf0ef794c4efadbb9e8a8a2a711954d2715df6387",
+  "historical_gap_unobserved": true
+}

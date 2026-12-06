@@ -67,8 +67,12 @@ def run(job,n,q,data,validate_only,arm=40,study_id="ROUND01"):
         if validate_only:return ev|{'result':'PASS_VALIDATE_ONLY','parameters':job['parameters']}
         q.add([job])
         row=q.db.execute('SELECT state,attempts FROM jobs WHERE id=?',(jid,)).fetchone()
-        assert row[0]=='REVIEW_DISCOVERY' and row[1] in (0,1),'PRIOR_ATTEMPT'
-        if row[1]:
+        assert row[0]=='REVIEW_DISCOVERY' and row[1] in (0,1,2),'PRIOR_ATTEMPT'
+        if row[1]==2:
+            proof=json.loads((D/('EVIDENCIA_AUTH_RECONCILE_STUDY_'+jid+'.json')).read_bytes())
+            assert proof['job_id']==jid and proof['no_data_request'] and proof['no_manifest'] and proof['released_attempt']==2
+            assert len(proof['probes'])==2 and all(e['status']==200 and e['valid'] for e in proof['probes'])
+        elif row[1]:
             prior=D/('EVIDENCIA_AUTH_RECONCILE_ANA09_REV09_'+jid+'.json')
             if not prior.exists():prior=D/'EVIDENCIA_AUTH_RECONCILE_ANA09_REV08.json'
             proof=json.loads(prior.read_bytes())
