@@ -2,11 +2,12 @@
 No network, credentials, or production activation. Call under existing exclusive lock.
 """
 import argparse, datetime as dt, email.utils, json, os, pathlib, statistics, tempfile, time
-STAGES=(30,20,15,10,5)
+STAGES=(120,90,60,50,40,30)
+POLICY='CONSERVATIVE_20261206'
 MIN_BACKOFF=65
 def initial():
-    return dict(stage=0, streak=0, failures=0, last_end=0, not_before=0,
-                inflight=None, samples={}, calls=0, auth_calls=0)
+    return dict(policy=POLICY, stage=2, ceiling=len(STAGES)-1, streak=0, failures=0, last_end=0, not_before=0,
+                inflight=None, samples={}, calls=0, auth_calls=0, setbacks=[])
 def wait_seconds(s, now):
     if s['inflight'] is not None:
         raise RuntimeError('INFLIGHT_REQUIRES_RECONCILIATION')
@@ -35,7 +36,11 @@ def finish(s,kind,status,latency,now,retry_after=''):
     baseline=statistics.median(samples) if len(samples)>=3 else None
     slow=baseline is not None and latency>max(baseline*1.5,baseline+2)
     if status!=200 or slow:
-        s['stage']=max(0,s['stage']-1);s['streak']=0
+        previous=s['stage']
+        s['stage']=max(0,previous-1);s['streak']=0
+        s['ceiling']=min(s['ceiling'],s['stage'])
+        s['setbacks'].append(dict(at=now,kind=kind,status=status,latency=latency,interval=STAGES[previous],reason='LATENCY' if slow and status==200 else 'HTTP'))
+        s['setbacks']=s['setbacks'][-200:]
         if status!=200:
             s['failures']+=1
             delay=min(3600,MIN_BACKOFF*2**min(s['failures']-1,6))
@@ -46,12 +51,12 @@ def finish(s,kind,status,latency,now,retry_after=''):
     if kind!='AUTH':
         s['streak']+=1
         if s['streak']>=20:
-            s['stage']=min(len(STAGES)-1,s['stage']+1)
+            s['stage']=min(s['ceiling'],s['stage']+1)
             s['streak']=0
 def load(p):
     if not p.exists():return initial()
     s=json.loads(p.read_text(encoding='utf-8'))
-    if set(s)!=set(initial()) or not 0<=s['stage']<len(STAGES):raise ValueError('INVALID_PACE_STATE')
+    if set(s)!=set(initial()) or s['policy']!=POLICY or not 0<=s['stage']<=s['ceiling']<len(STAGES):raise ValueError('INVALID_OR_LEGACY_PACE_STATE_REQUIRES_RECONCILIATION')
     return s
 def save(p,s):
     p.parent.mkdir(parents=True,exist_ok=True)
@@ -66,21 +71,25 @@ def selftest():
     s=initial();t=1000
     for i in range(20):
         t+=wait_seconds(s,t);begin(s,'DATA:TEST',t);t+=3;finish(s,'DATA:TEST',200,3,t)
-    assert s['stage']==1 and wait_seconds(s,t)==20
-    t+=20;begin(s,'DATA:TEST',t);t+=12;finish(s,'DATA:TEST',200,12,t)
-    assert s['stage']==0 and s['streak']==0
-    t+=30;begin(s,'AUTH',t);t+=2;finish(s,'AUTH',429,2,t,'180')
-    assert wait_seconds(s,t)==180
+    assert STAGES[s['stage']]==50 and wait_seconds(s,t)==50
+    t+=50;begin(s,'DATA:TEST',t);t+=12;finish(s,'DATA:TEST',200,12,t)
+    assert STAGES[s['stage']]==60 and s['ceiling']==s['stage'] and s['streak']==0
+    for i in range(20):
+        t+=wait_seconds(s,t);begin(s,'DATA:TEST',t);t+=3;finish(s,'DATA:TEST',200,3,t)
+    assert STAGES[s['stage']]==60 and len(s['setbacks'])==1
+    t+=60;begin(s,'AUTH',t);t+=2;finish(s,'AUTH',429,2,t,'180')
+    assert STAGES[s['stage']]==90 and wait_seconds(s,t)==180
     t+=180;begin(s,'AUTH',t);t+=2;finish(s,'AUTH',503,2,t)
-    assert wait_seconds(s,t)==130
+    assert STAGES[s['stage']]==120 and wait_seconds(s,t)==130
     t+=130;begin(s,'DATA:TEST',t)
     try:wait_seconds(s,t+1000)
     except RuntimeError:pass
     else:raise AssertionError('interrupted request not guarded')
-    assert s['calls']==24 and s['auth_calls']==2
+    assert s['calls']==44 and s['auth_calls']==2
+    assert min(STAGES)==30 and len(s['setbacks'])==3
     with tempfile.TemporaryDirectory(prefix='NRDGV_PACE_TEST_') as tmp:
         p=pathlib.Path(tmp)/'state.json';save(p,s);assert load(p)==s
-    print(json.dumps({'result':'PASS_OFFLINE','tests':['20_successes','latency_recession','retry_after','progressive_backoff','inflight_gate','atomic_state'],'network_requests':0}))
+    print(json.dumps({'result':'PASS_OFFLINE','tests':['20_successes','latency_recession','persistent_ceiling','30s_floor','retry_after','progressive_backoff','inflight_gate','atomic_state'],'network_requests':0}))
 def main():
     ap=argparse.ArgumentParser();ap.add_argument('action',choices=['before','after','selftest'])
     ap.add_argument('--state',type=pathlib.Path);ap.add_argument('--kind')

@@ -1,0 +1,23 @@
+﻿{
+    "at":  "2026-12-06T17:17:09.1273296-03:00",
+    "activity":  "ANA-09",
+    "policy":  "CONSERVATIVE_20261206",
+    "reason":  "Rods: no aggressive 5s or 10s; account for known instability",
+    "initial_seconds":  60,
+    "experimental_reductions":  [
+                                    50,
+                                    40,
+                                    30
+                                ],
+    "fallback_seconds":  [
+                             90,
+                             120
+                         ],
+    "minimum_seconds":  30,
+    "persistent_ceiling":  true,
+    "offline_tests":  8,
+    "network_requests":  0,
+    "production":  false,
+    "throughput_gate":  "NOT_IMPLEMENTED",
+    "sha256":  "6187b0017fb092d1322b5d38ea88996e17f6a8ffc815bda8f49fcbe70d10fb4a"
+}
