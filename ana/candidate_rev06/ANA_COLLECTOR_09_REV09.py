@@ -69,7 +69,8 @@ def run(job,n,q,data,validate_only):
         row=q.db.execute('SELECT state,attempts FROM jobs WHERE id=?',(jid,)).fetchone()
         assert row[0]=='REVIEW_DISCOVERY' and row[1] in (0,1),'PRIOR_ATTEMPT'
         if row[1]:
-            prior=D/'EVIDENCIA_AUTH_RECONCILE_ANA09_REV08.json'
+            prior=D/('EVIDENCIA_AUTH_RECONCILE_ANA09_REV09_'+jid+'.json')
+            if not prior.exists():prior=D/'EVIDENCIA_AUTH_RECONCILE_ANA09_REV08.json'
             proof=json.loads(prior.read_bytes())
             assert proof['job_id']==jid and proof['no_data_request'] and proof['no_manifest'] and proof['released_attempt']==1
         ev['attempt']=row[1]+1
@@ -92,6 +93,42 @@ def run(job,n,q,data,validate_only):
         ev.update(reconcile_window(q,data,job,m))
         ev['result']='PASS_MATERIAL_PROBE' if m['classification']=='USEFUL' and ev['exit_code']==0 else 'REVIEW_RESPONSE'
     return ev
+
+def retry_auth(ev,j,n,q,data):
+    # Retry only an authenticated pre-data failure, with verified absence of any commit.
+    import email.utils
+    jid=j['job_id']
+    if ev.get('result')!='NO_GO_NO_MANIFEST' or ev.get('attempt')!=1:return ev
+    log=pathlib.Path(ev['persistent_log'])
+    try: a=json.loads((log/'stdout.json').read_bytes())
+    except (OSError,ValueError):return ev
+    status=a.get('auth_status')
+    if status not in (401,429,503,504) or a.get('stage') not in ('AUTHENTICATION','RATE_LIMIT','UNAVAILABLE'):return ev
+    if verified_manifest(jid) or (O/'manifests'/jid).exists():return ev
+    row=q.db.execute('SELECT state,attempts FROM jobs WHERE id=?',(jid,)).fetchone()
+    if row!=('RECONCILE_REQUIRED',1):return ev
+    delay=65 if status in (429,503,504) else 2
+    header=a.get('auth_retry_after')
+    if header:
+        try:
+            delay=max(delay,int(header)) if str(header).isdigit() else max(delay,(email.utils.parsedate_to_datetime(header)-dt.datetime.now(dt.timezone.utc)).total_seconds())
+        except (ValueError,TypeError,OverflowError):return ev
+    # Do not blindly release a deferred retry when the delay exceeds this bounded homologation.
+    elapsed=(dt.datetime.now().astimezone()-dt.datetime.fromisoformat(a['at'])).total_seconds()
+    wait=max(0,delay-elapsed)
+    if wait>180:return ev|{'retry_deferred':True,'retry_after_seconds':wait}
+    time.sleep(wait)
+    if verified_manifest(jid) or (O/'manifests'/jid).exists():return ev
+    proof=dict(at=now(),job_id=jid,auth_status=status,stage=a['stage'],no_data_request=True,no_manifest=True,released_attempt=1,backoff_seconds=delay,source_log=str(log/'stdout.json'),original=ev)
+    record(D/('EVIDENCIA_AUTH_RECONCILE_ANA09_REV09_'+jid+'.json'),proof)
+    assert q.release_after_reconciliation(jid,True)
+    result=run(j,n,q,data,False)
+    result['recovery']=dict(auth_status=status,backoff_seconds=delay,previous_attempt=1,proof='EVIDENCIA_AUTH_RECONCILE_ANA09_REV09_'+jid+'.json')
+    return result
+def run_recoverable(j,n,q,data,validate_only):
+    ev=run(j,n,q,data,validate_only)
+    return ev if validate_only else retry_auth(ev,j,n,q,data)
+
 def main():
     validate_only='--validate-only' in sys.argv
     all_results=[]

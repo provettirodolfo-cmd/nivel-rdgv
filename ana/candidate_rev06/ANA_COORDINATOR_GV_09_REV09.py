@@ -2,7 +2,7 @@
 import argparse,datetime as dt,json,msvcrt,time,subprocess,sys
 from ANA_COLLECTOR_09_REV06 import D,O,STATE,DB,Checkpoint,verified_manifest,reconcile
 from ANA_COLLECTOR_09_REV07 import now,record
-from ANA_COLLECTOR_09_REV09 import latest_index,check_overlap,run,PRODUCT
+from ANA_COLLECTOR_09_REV09 import latest_index,check_overlap,run_recoverable as run,PRODUCT
 from ANA_ADAPTER_09_REV08 import adapter,catalog
 DAY=dt.timedelta(days=1)
 DETAIL='HidroinfoanaSerieTelemetricaDetalhada'
