@@ -1,0 +1,30 @@
+{
+  "at": "2026-12-06T15:40:18.850828-03:00",
+  "activity": "ANA-09",
+  "origin": "REV10 existing handoff; supplemental independent candidate",
+  "network_requests": 0,
+  "offline_rhythm_tests": "PASS 6",
+  "offline_synthetic_dpapi_tests": "PASS 5",
+  "worker_validate_only": "PASS 56850000 existing unresolved job",
+  "checkpoint": "read-only integrity ok; RECONCILE_REQUIRED attempts=2 preserved",
+  "runtime_activated": false,
+  "source_manual": "https://www.gov.br/ana/pt-br/assuntos/monitoramento-e-eventos-criticos/monitoramento-hidrologico/orientacoes-manuais/manuais/manual-hidrowebservice_publica.pdf",
+  "policy": "30/20/15/10/5 experimental; 20 successes per stage; per-route latency; exponential candidate backoff >=65; 55 minute DPAPI candidate TTL; not official rate limits",
+  "test_failures_corrected": [
+    "File.Replace required explicit backup path; synthetic test rerun PASS",
+    "RemoteSigned refused Drive path; local temporary copy as existing worker; policy unchanged"
+  ],
+  "files": {
+    "ANA_RHYTHM_09_CANDIDATE.py": "a1d6f31dc48b0184e8916e4c72339944e65f6a5dcadbcfa33ac38d9d00aa941c",
+    "ANA_TOKEN_09_CANDIDATE.ps1": "da955f417e602ead108ba103b7504414786b67887a358611e0c8e91ab46489c4",
+    "ANA_WORKER_09_RHYTHM_CANDIDATE.ps1": "7967a01435d2df6a0e6a090105913e33b1167c82508e6d795d58bc5b5b24a301"
+  },
+  "remaining": [
+    "coordinator integration and recovery after interruption",
+    "actual token field and pacing online validation",
+    "post-data atomic reconciliation and GV coverage",
+    "six additional stations",
+    "monitor live and production acceptance"
+  ],
+  "cleanup": "own synthetic token/test/temp dirs absent on inspection"
+}
