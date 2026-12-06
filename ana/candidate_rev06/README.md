@@ -1,0 +1,1 @@
+ANA-09 REV06 candidate only. Offline bounded integration on Avell; no production release. Requires verified REV04/05 dependencies, catalog, archive, quota provider and DPAPI on existing authorized host. No credentials, measurements or SQLite included. Coverage, live collection, runtime and full CI remain unverified.
