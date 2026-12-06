@@ -1,0 +1,106 @@
+{
+  "at": "2026-12-06T19:42:59.242045-03:00",
+  "rule": "HTTP417_DATA_DEFER_QUERY_CONTINUE",
+  "job": "99af49c87af1e8c93ebc5bc222bd2e04e9bf5892b4165f0ddf5ee0bc8cf92e77",
+  "prior_state_sha256": "1572945b6a0e8fbce9729bcc865939bc41df65ea92e6256408dc30b7f53d87b3",
+  "prior_outage": {
+    "arm": 40,
+    "attempts": [
+      {
+        "end": 1796591386.8219442,
+        "kind": "DATA:/EstacoesTelemetricas/HidroSerieGranulometria/v1",
+        "start": 1796591386.2608411,
+        "status": 417
+      }
+    ],
+    "confirmed": null,
+    "failed_start": 1796591386.2608411,
+    "first_failure": 1796591386.8219442,
+    "first_valid": null,
+    "last_good": 1796591347.0260053,
+    "status": 417
+  },
+  "prior_event": {
+    "arm": 40,
+    "bytes": 140,
+    "end": 1796591386.8219442,
+    "interval": 40.000609397888184,
+    "job": "99af49c87af1e8c93ebc5bc222bd2e04e9bf5892b4165f0ddf5ee0bc8cf92e77",
+    "kind": "DATA:/EstacoesTelemetricas/HidroSerieGranulometria/v1",
+    "latency": 0.3077494,
+    "prior_calls": {
+      "1800": 5,
+      "300": 3,
+      "3600": 5,
+      "900": 5
+    },
+    "retry_after": "",
+    "start": 1796591386.2608411,
+    "status": 417,
+    "token_age": 974.0,
+    "valid": false
+  },
+  "prior_phase": "REVIEW",
+  "active_seconds": 161.7882273197174,
+  "committed_rows": 11444,
+  "manifest": {
+    "activity": "ANA-09",
+    "ana_response_ms": 308,
+    "application_status": "EXPECTATION_FAILED",
+    "attempt": 1,
+    "captured_at": "2026-12-06T18:09:49.6744812-03:00",
+    "classification": "HTTP_417",
+    "coverage": "NOT_VERIFIED",
+    "coverage_status": "NOT_VERIFIED",
+    "end": "2026-12-05",
+    "filter": "DATA_LEITURA",
+    "http": 417,
+    "job_id": "99af49c87af1e8c93ebc5bc222bd2e04e9bf5892b4165f0ddf5ee0bc8cf92e77",
+    "kind": "PARAMETERIZED_HOMOLOGATION_RHYTHM_CANDIDATE",
+    "local_index_test": "PASS_LINEAGE_ONLY",
+    "namespace": "HIDRO",
+    "native_dates": [],
+    "native_items": 0,
+    "observed_calendar_dates": [],
+    "parameters": {
+      "C\u00f3digo da Esta\u00e7\u00e3o": "56850000",
+      "Data Final (yyyy-MM-dd)": "2026-12-05",
+      "Data Inicial (yyyy-MM-dd)": "2025-12-21",
+      "Hor\u00e1rio Final (23:59:59)": "23:59:59",
+      "Hor\u00e1rio Inicial (00:00:00)": "00:00:00",
+      "Tipo Filtro Data": "DATA_LEITURA"
+    },
+    "partitions": [],
+    "product": "HidroSerieGranulometria",
+    "quota": {
+      "available_at_observation": 712332169384,
+      "available_conservative_bytes": 711895559683,
+      "checked_at": "2026-12-06T21:09:49.653Z",
+      "committed_bytes": 460532434,
+      "committed_bytes_at_observation": 23922733,
+      "observed_at": "2026-12-06T11:42:26.545Z",
+      "remaining_project_budget_bytes": 99539467566,
+      "reused_observation": true,
+      "source": "Google Drive API about.get storageQuota"
+    },
+    "range_check": "NOT_APPLICABLE",
+    "raw": {
+      "bytes": 146,
+      "bytes_uncompressed": 140,
+      "path": "raw/9421a41ae70878aa7211075ee08f7c4c8990ca0ec628d6d68b246b2c27f31592.json.gz",
+      "sha256": "f2048e445d7ec0d93abafca16a95670028c7f5a443af9e363d6e1ad804ff9108",
+      "sha256_uncompressed": "9421a41ae70878aa7211075ee08f7c4c8990ca0ec628d6d68b246b2c27f31592"
+    },
+    "readback": true,
+    "restoration": true,
+    "retry_after": null,
+    "route": "/EstacoesTelemetricas/HidroSerieGranulometria/v1",
+    "start": "2025-12-21",
+    "station": "56850000",
+    "study_arm_seconds": 40,
+    "study_id": "AVAIL01_R01",
+    "time_end": "23:59:59",
+    "time_start": "00:00:00"
+  },
+  "local_idle_not_server_outage": true
+}

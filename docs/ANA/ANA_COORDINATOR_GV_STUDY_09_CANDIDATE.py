@@ -74,6 +74,13 @@ def main():
                 data=json.loads(latest_index().read_bytes())
                 products=[PRODUCT,DETAIL]+[p for p in data['stations'][0]['products'] if p.startswith('HidroSerie')]
                 i=0; exhausted=set()
+                if not args.validate_only:
+                    for e in load(sp,args.arm)['events']:
+                        if e.get('disposition')=='DEFER_QUERY_CONTINUE' and e.get('status')==417:
+                            m=verified_manifest(e['job'])
+                            if not m or m.get('http')!=417 or not m.get('readback') or not m.get('restoration'):raise RuntimeError('HTTP417_MANIFEST_NOT_VERIFIED')
+                            exhausted.add(m['product'])
+                            print(json.dumps({'event':'HTTP417_PRODUCT_DEFERRED_FOR_ARM','product':m['product'],'job':e['job']}),flush=True)
                 while len(exhausted)<len(products):
                     p=products[i%len(products)]; i+=1
                     if p in exhausted:continue
@@ -97,6 +104,11 @@ def main():
                             print(json.dumps({'event':'MONITOR_REFRESH_DEFERRED','error_type':type(exc).__name__}),flush=True)
                     if args.validate_only:
                         exhausted.add(p);continue
+                    if ev.get('http')==417:
+                        if not ev.get('manifest') or not ev.get('readback') or not ev.get('restoration') or ev.get('db_integrity')!='ok':raise RuntimeError('HTTP417_PERSISTENCE_GATE')
+                        exhausted.add(p)
+                        print(json.dumps({'event':'HTTP417_DEFER_QUERY_CONTINUE','product':p,'job':ev['job_id'],'manifest':ev['manifest']}),flush=True)
+                        continue
                     if ev['result'].startswith('NO_GO') or ev.get('http') in (401,403,429,503,504):
                         print(json.dumps({'stop':'RECOVERY_OR_HTTP_GATE','product':p}),flush=True);return 2
                     if p==DETAIL and n>7:

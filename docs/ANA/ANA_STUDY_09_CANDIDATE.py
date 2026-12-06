@@ -55,6 +55,10 @@ def finish(s,kind,status,latency,t,retry='',valid=False,received=0):
             if s['active']+t-s['segment_start']>=ACTIVE_TARGET:
                 s['active']+=t-s['segment_start'];s['segment_start']=None;s['phase']='COMPLETE'
         return
+    if status==417 and kind.startswith('DATA:') and s['phase']=='COLLECT':
+        e['disposition']='DEFER_QUERY_CONTINUE'
+        s['not_before']=max(s['not_before'],t+retry_after_seconds(retry,t))
+        return
     if s['outage'] is None:
         if s['segment_start'] is not None:s['active']+=max(0,e['start']-s['segment_start'])
         s['segment_start']=None
@@ -108,6 +112,12 @@ def selftest():
     begin(b,'DATA:x',2000);finish(b,'DATA:x',200,1,2001,valid=True)
     assert report(b,2001)['active_seconds']==2 and report(b,2001)['unclassified_seconds']==999
     c=initial();begin(c,'DATA:x',1000);finish(c,'DATA:x',200,1,1001,valid=False);assert c['phase']=='REVIEW'
+    d=initial();begin(d,'DATA:gran',1000,'g');finish(d,'DATA:gran',417,.3,1001)
+    assert d['phase']=='COLLECT' and d['outage'] is None and d['events'][-1]['disposition']=='DEFER_QUERY_CONTINUE'
+    assert wait(d,1001,'DATA:other')==39
+    begin(d,'DATA:other',1040,'other');finish(d,'DATA:other',200,1,1041,valid=True);assert d['phase']=='COLLECT'
+    e=initial();begin(e,'AUTH',1000);finish(e,'AUTH',417,1,1001);assert e['phase']=='REVIEW'
+    print('PASS_HTTP417_DATA_CONTINUATION_AND_AUTH_GATE')
     print(json.dumps({'result':'PASS_OFFLINE','tests':['start_to_start','fixed_arm','active_clock','failure_clock','two_probes','first_return','committed_rows','rate_limit_gate','atomic_restart','90min_gate','local_idle_excluded','invalid_envelope_review'],'network_requests':0}))
 def main():
     p=argparse.ArgumentParser();p.add_argument('action',choices=['before','after','commit','report','selftest'])
