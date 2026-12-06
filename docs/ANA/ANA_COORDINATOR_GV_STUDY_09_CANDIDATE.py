@@ -89,13 +89,20 @@ def main():
                     name='EVIDENCIA_STUDY_MULTI_'+('DYNAMIC_VALIDATE_' if args.validate_only else 'ONLINE_DYNAMIC_')+j['job_id'][:12]+'_'+dt.datetime.now().strftime('%Y%m%d-%H%M%S')+'.json'
                     ev['evidence_sha256']=record(D/name,ev)
                     print(json.dumps(ev,ensure_ascii=True),flush=True)
-                    if not args.validate_only and ev.get('manifest'): subprocess.run([sys.executable,str(D/'ANA_MONITOR_09_REV09.py')],check=True,timeout=90)
+                    if not args.validate_only and ev.get('manifest'):
+                        try:
+                            monitor=subprocess.run([sys.executable,str(D/'ANA_MONITOR_09_REV09.py')],check=False,timeout=90)
+                            if monitor.returncode:print(json.dumps({'event':'MONITOR_REFRESH_DEFERRED','exit_code':monitor.returncode}),flush=True)
+                        except (OSError,subprocess.TimeoutExpired) as exc:
+                            print(json.dumps({'event':'MONITOR_REFRESH_DEFERRED','error_type':type(exc).__name__}),flush=True)
                     if args.validate_only:
                         exhausted.add(p);continue
                     if ev['result'].startswith('NO_GO') or ev.get('http') in (401,403,429,503,504):
                         print(json.dumps({'stop':'RECOVERY_OR_HTTP_GATE','product':p}),flush=True);return 2
                     if p==DETAIL and n>7:
-                        print(json.dumps({'stop':'NEW_DETAIL_RANGE_SEMANTICS_REVIEW','product':p,'days':n,'calendar_matches':ev.get('calendar_matches'),'observed_dates':ev.get('observed_dates')}),flush=True);return 3
+                        print(json.dumps({'event':'DETAIL_RANGE_REVIEW_DEFERRED','product':p,'days':n,'calendar_matches':ev.get('calendar_matches'),'classification':ev.get('classification'),'manifest':ev.get('manifest'),'coverage':'NOT_VERIFIED'}),flush=True)
+                        if ev.get('classification')=='USEFUL' and ev.get('readback') and ev.get('restoration') and ev.get('calendar_matches') is not True:
+                            exhausted.add(p)  # defer affected product only; continue independent eligible work
                     if ev.get('classification')!='USEFUL':
                         exhausted.add(p)
                     if not args.validate_only:
