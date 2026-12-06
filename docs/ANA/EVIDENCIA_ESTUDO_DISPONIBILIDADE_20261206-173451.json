@@ -1,0 +1,21 @@
+﻿{
+    "at":  "2026-12-06T17:34:51.7076777-03:00",
+    "activity":  "ANA-09",
+    "result":  "PASS_OFFLINE_AND_CONTROL_VALIDATE_ONLY",
+    "tests":  12,
+    "control_job_id":  "ee2fd0c58bff557284abea9045c03a0997d014bd9f7729fa69091279886a9af4",
+    "network_requests":  0,
+    "production":  false,
+    "online":  "NOT_VERIFIED",
+    "checkpoint":  "UNCHANGED_UNRESOLVED_GATE_PRESERVED",
+    "hashes":  {
+                   "ANA_STUDY_09_CANDIDATE.py":  "e733df9b056bf17b93580b7c806e054680d254f19dea71ab1665c5d3d6b6d670",
+                   "ANA_WORKER_09_STUDY_CANDIDATE.ps1":  "f9f78e034940fc68fb9f1f691855b44e4cb6a4e8af2e28663309bb688d7de515",
+                   "ANA_TOKEN_09_CANDIDATE.ps1":  "f9414d61aadc3f0212a6641edefd628334a8f0a0ac31fe528c5b8496a2fb88d7",
+                   "ANA_COLLECTOR_GV_STUDY_09_CANDIDATE.py":  "7d4ef007d9f6123afc5b37e9d4643dad22887c2f313eab096055f5c2c753548d",
+                   "ANA_COORDINATOR_GV_STUDY_09_CANDIDATE.py":  "47b06daf338e72842a970696aebb90d9b2f0fe32371fc4f590039fcb071b618a",
+                   "ANA_RECOVERY_GV_STUDY_09_CANDIDATE.py":  "68f13d1a08882c9428c5af3924ad62ce735f0bf29e5959fe525f84984999605f",
+                   "ANA_VALIDATE_CONTROL_09_CANDIDATE.py":  "8b30942f9baa15a1a7c1d82453158366585e7f45f08a4e0e0686032720001d1e",
+                   "METODOLOGIA_ESTUDO_DISPONIBILIDADE_ANA09.md":  "48b0aa91f1721958e49e50edec5fc73322effe326f643267e334c71e2247797a"
+               }
+}

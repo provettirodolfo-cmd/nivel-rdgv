@@ -47,3 +47,12 @@ function Test-AnaTokenCache {
   '{"result":"PASS_OFFLINE","tests":["DPAPI","reuse","expiry","replace","invalidate"],"network_requests":0}'
  }finally{if(Test-Path $dir){Remove-Item -LiteralPath $dir -Recurse -Force}}
 }
+
+function Get-AnaCachedTokenAge([string]$Path,[datetimeoffset]$Now=[datetimeoffset]::UtcNow){
+ if(-not [IO.File]::Exists($Path)){return $null}
+ $clear=[Security.Cryptography.ProtectedData]::Unprotect([IO.File]::ReadAllBytes($Path),$null,[Security.Cryptography.DataProtectionScope]::CurrentUser)
+ try{
+  $v=[Text.Encoding]::UTF8.GetString($clear)|ConvertFrom-Json
+  return [math]::Max(0,($Now-([datetimeoffset]::Parse([string]$v.expires_at).AddMinutes(-55))).TotalSeconds)
+ }finally{[Array]::Clear($clear,0,$clear.Length);Remove-Variable v -ErrorAction SilentlyContinue}
+}
