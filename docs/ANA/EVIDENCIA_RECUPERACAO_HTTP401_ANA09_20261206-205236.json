@@ -1,0 +1,107 @@
+{
+  "at": "2026-12-06T20:52:36.122861-03:00",
+  "rule": "HTTP401_ONE_REAUTH_TWO_CONTROL_PROBES",
+  "job": "5fcb677462a4b0196242655535cc3214a1c0b778733456bcacabdf0bdb43625e",
+  "prior_state_sha256": "742588edfef32f8963d443eec379a734aa713020cd8178b09dee8a39b169e9b0",
+  "prior_outage": {
+    "arm": 40,
+    "attempts": [
+      {
+        "end": 1796600610.6895566,
+        "kind": "DATA:/EstacoesTelemetricas/HidroSerieQA/v1",
+        "start": 1796600609.884285,
+        "status": 401
+      }
+    ],
+    "confirmed": null,
+    "failed_start": 1796600609.884285,
+    "first_failure": 1796600610.6895566,
+    "first_valid": null,
+    "last_good": 1796600571.5283968,
+    "status": 401
+  },
+  "prior_event": {
+    "arm": 40,
+    "bytes": 144,
+    "end": 1796600610.6895566,
+    "interval": 40.00138807296753,
+    "job": "5fcb677462a4b0196242655535cc3214a1c0b778733456bcacabdf0bdb43625e",
+    "kind": "DATA:/EstacoesTelemetricas/HidroSerieQA/v1",
+    "latency": 0.5142207999999999,
+    "prior_calls": {
+      "1800": 41,
+      "300": 7,
+      "3600": 82,
+      "900": 20
+    },
+    "retry_after": "",
+    "start": 1796600609.884285,
+    "status": 401,
+    "token_age": 222.0,
+    "valid": false
+  },
+  "prior_phase": "REVIEW",
+  "active_seconds": 3001.849774837494,
+  "committed_rows": 128757,
+  "manifest": {
+    "activity": "ANA-09",
+    "ana_response_ms": 514,
+    "application_status": 401,
+    "attempt": 1,
+    "captured_at": "2026-12-06T20:43:34.8232188-03:00",
+    "classification": "HTTP_401",
+    "coverage": "NOT_VERIFIED",
+    "coverage_status": "NOT_VERIFIED",
+    "end": "2010-02-25",
+    "filter": "DATA_LEITURA",
+    "http": 401,
+    "job_id": "5fcb677462a4b0196242655535cc3214a1c0b778733456bcacabdf0bdb43625e",
+    "kind": "PARAMETERIZED_HOMOLOGATION_RHYTHM_CANDIDATE",
+    "local_index_test": "PASS_LINEAGE_ONLY",
+    "namespace": "HIDRO",
+    "native_dates": [],
+    "native_items": 0,
+    "observed_calendar_dates": [],
+    "parameters": {
+      "C\u00f3digo da Esta\u00e7\u00e3o": "56850000",
+      "Data Final (yyyy-MM-dd)": "2010-02-25",
+      "Data Inicial (yyyy-MM-dd)": "2009-02-25",
+      "Hor\u00e1rio Final (23:59:59)": "23:59:59",
+      "Hor\u00e1rio Inicial (00:00:00)": "00:00:00",
+      "Tipo Filtro Data": "DATA_LEITURA"
+    },
+    "partitions": [],
+    "product": "HidroSerieQA",
+    "quota": {
+      "available_at_observation": 712332169384,
+      "available_conservative_bytes": 710520461285,
+      "checked_at": "2026-12-06T23:43:34.797Z",
+      "committed_bytes": 1835630832,
+      "committed_bytes_at_observation": 23922733,
+      "observed_at": "2026-12-06T11:42:26.545Z",
+      "remaining_project_budget_bytes": 98164369168,
+      "reused_observation": true,
+      "source": "Google Drive API about.get storageQuota"
+    },
+    "range_check": "NOT_APPLICABLE",
+    "raw": {
+      "bytes": 146,
+      "bytes_uncompressed": 144,
+      "path": "raw/498538150e415128a3a5578bb495fc62aa22507157a92b16ee9fc05f434eff33.json.gz",
+      "sha256": "be49eb9af6d588d43aa32402efca5e5169bf43085b17010833b4f65b858eee86",
+      "sha256_uncompressed": "498538150e415128a3a5578bb495fc62aa22507157a92b16ee9fc05f434eff33"
+    },
+    "readback": true,
+    "restoration": true,
+    "retry_after": null,
+    "route": "/EstacoesTelemetricas/HidroSerieQA/v1",
+    "start": "2009-02-25",
+    "station": "56850000",
+    "study_arm_seconds": 40,
+    "study_id": "AVAIL01_R01",
+    "time_end": "23:59:59",
+    "time_start": "00:00:00"
+  },
+  "local_pause_seconds": 545.4333050251007,
+  "token_cache_absent": true
+}

@@ -17,6 +17,10 @@ def wait(s,t,kind):
     if s['phase'] in ('REVIEW','COMPLETE'):raise RuntimeError(s['phase'])
     if kind.startswith('DATA:') and s['phase']=='RECOVERY':raise RuntimeError('CONTROL_PROBE_REQUIRED')
     if kind.startswith('PROBE:') and s['phase']!='RECOVERY':raise RuntimeError('NO_OPEN_OUTAGE')
+    if s['phase']=='RECOVERY' and s.get('outage',{}).get('status')==401:
+        attempts=[e for e in s['events'] if e['kind']=='AUTH' and e['start']>=s['outage']['first_failure']]
+        if kind=='AUTH' and attempts:raise RuntimeError('AUTH_RENEWAL_ALREADY_ATTEMPTED')
+        if kind.startswith('PROBE:') and not any(e['status']==200 and e['valid'] for e in attempts):raise RuntimeError('FRESH_AUTH_REQUIRED')
     gap=PROBE_GAP if s['phase']=='RECOVERY' else s['arm']
     return max(0,s['not_before']-t,(s['last_start']+gap-t) if s['last_start'] is not None else 0)
 def begin(s,kind,t,job='',token_age=None):
@@ -39,6 +43,8 @@ def finish(s,kind,status,latency,t,retry='',valid=False,received=0):
     is_auth=kind=='AUTH'; is_probe=kind.startswith('PROBE:')
     success=status==200 and valid
     if success:
+        if is_auth and s['phase']=='RECOVERY' and s.get('outage',{}).get('status')==401:
+            s['not_before']=max(s['not_before'],t+PROBE_GAP)
         if not is_auth:s['last_good']=t
         if is_probe:
             o=s['outage']
@@ -46,7 +52,8 @@ def finish(s,kind,status,latency,t,retry='',valid=False,received=0):
             if s['confirmations']==0:o['stable_return']=t
             s['confirmations']+=1
             if s['confirmations']>=2:
-                o['confirmed']=t;o['observed_wait']=t-o['first_failure'];o['first_return_wait']=o['first_valid']-o['first_failure']
+                clock=o.get('recovery_clock_start',o['first_failure'])
+                o['confirmed']=t;o['observed_wait']=t-clock;o['first_return_wait']=o['first_valid']-clock
                 o['last_failed_observation']=o['attempts'][-1]['end'];o['recovery_window_seconds']=o['stable_return']-o['last_failed_observation']
                 s['waiting']+=o['observed_wait'];s['episodes'].append(o);s['outage']=None
                 s['phase']='COMPLETE' if s['active']>=ACTIVE_TARGET else 'COLLECT'
@@ -59,6 +66,8 @@ def finish(s,kind,status,latency,t,retry='',valid=False,received=0):
         e['disposition']='DEFER_QUERY_CONTINUE'
         s['not_before']=max(s['not_before'],t+retry_after_seconds(retry,t))
         return
+    original_phase=s['phase']
+    original_outage=s['outage']
     if s['outage'] is None:
         if s['segment_start'] is not None:s['active']+=max(0,e['start']-s['segment_start'])
         s['segment_start']=None
@@ -70,6 +79,13 @@ def finish(s,kind,status,latency,t,retry='',valid=False,received=0):
     delay=max(PROBE_GAP,retry_after_seconds(retry,t))
     if status==200 or status in (401,403,429) or (400<=status<500 and status!=408):
         s['phase']='REVIEW'
+    if status==401 and kind.startswith('DATA:') and original_phase=='COLLECT' and original_outage is None:
+        # At most one re-authentication per incident; repeated rejection in 15 min requires review.
+        recent_401=[x for x in s['events'][:-1] if x['status']==401 and t-x['end']<900]
+        if not recent_401:
+            s['phase']='RECOVERY';e['disposition']='AUTH_RENEWAL_REQUIRED'
+    elif original_outage and original_outage['status']==401 and is_auth:
+        s['phase']='REVIEW'  # No repeated authentication after any failed renewal.
     s['not_before']=max(s['not_before'],t+delay)
 def commit(s,job,rows):
     if rows<0:raise ValueError('ROWS')
@@ -77,7 +93,7 @@ def commit(s,job,rows):
     s['committed'][job]=rows
 def report(s,t):
     active=s['active']+(max(0,(s['last_end'] or s['segment_start'])-s['segment_start']) if s['segment_start'] is not None else 0)
-    waiting=s['waiting']+(max(0,t-s['outage']['first_failure']) if s['outage'] else 0)
+    waiting=s['waiting']+(max(0,t-s['outage'].get('recovery_clock_start',s['outage']['first_failure'])) if s['outage'] and s['phase']=='RECOVERY' else 0)
     rows=sum(s['committed'].values())
     wall=max(0,t-s['events'][0]['start']) if s['events'] else 0
     return dict(arm=s['arm'],phase=s['phase'],active_seconds=active,waiting_seconds=waiting,
@@ -118,6 +134,20 @@ def selftest():
     begin(d,'DATA:other',1040,'other');finish(d,'DATA:other',200,1,1041,valid=True);assert d['phase']=='COLLECT'
     e=initial();begin(e,'AUTH',1000);finish(e,'AUTH',417,1,1001);assert e['phase']=='REVIEW'
     print('PASS_HTTP417_DATA_CONTINUATION_AND_AUTH_GATE')
+    f=initial();begin(f,'DATA:x',1000);finish(f,'DATA:x',401,1,1001)
+    assert f['phase']=='RECOVERY' and wait(f,1001,'AUTH')==60
+    begin(f,'AUTH',1061);finish(f,'AUTH',200,1,1062,valid=True)
+    assert wait(f,1062,'PROBE:x')==60
+    try:wait(f,1062,'AUTH');raise AssertionError('duplicate auth allowed')
+    except RuntimeError as exc:assert str(exc)=='AUTH_RENEWAL_ALREADY_ATTEMPTED'
+    begin(f,'PROBE:x',1122);finish(f,'PROBE:x',200,1,1123,valid=True)
+    begin(f,'PROBE:x',1182);finish(f,'PROBE:x',200,1,1183,valid=True)
+    assert f['phase']=='COLLECT' and f['episodes'][-1]['status']==401
+    begin(f,'DATA:x',1222);finish(f,'DATA:x',401,1,1223);assert f['phase']=='REVIEW'
+    g=initial();begin(g,'DATA:x',1000);finish(g,'DATA:x',401,1,1001,'120');assert wait(g,1001,'AUTH')==120
+    begin(g,'AUTH',1121);finish(g,'AUTH',503,1,1122);assert g['phase']=='REVIEW'
+    h=initial();begin(h,'DATA:x',1000);finish(h,'DATA:x',401,1,1001);begin(h,'AUTH',1061);finish(h,'AUTH',200,1,1062,valid=True);begin(h,'PROBE:x',1122);finish(h,'PROBE:x',401,1,1123);assert h['phase']=='REVIEW'
+    print('PASS_HTTP401_BOUNDED_REAUTH_TWO_PROBES_RETRY_AFTER_REPEATED_REJECTION')
     print(json.dumps({'result':'PASS_OFFLINE','tests':['start_to_start','fixed_arm','active_clock','failure_clock','two_probes','first_return','committed_rows','rate_limit_gate','atomic_restart','90min_gate','local_idle_excluded','invalid_envelope_review'],'network_requests':0}))
 def main():
     p=argparse.ArgumentParser();p.add_argument('action',choices=['before','after','commit','report','selftest'])
