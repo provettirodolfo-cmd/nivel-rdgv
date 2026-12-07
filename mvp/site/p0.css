@@ -96,8 +96,3 @@
 @media(min-width:691px){.history-content{height:auto;min-height:293px;align-items:start}.chart{height:293px;min-height:0}}
 
 #sgb-reference{font-weight:700;color:#fff;border-left:3px solid #ffffffb0;padding-left:7px}
-
-/* Source identity when current risk thresholds are not authenticated. */
-#current-level,.main-level .level-caps{color:#9ed9ff}
-#reference-saae-level,.other-level span,.other-level small{color:#a8edb2}
-.history-reference .chart-cprm{color:#0878bc}.history-reference .chart-saae{color:#216b35}
