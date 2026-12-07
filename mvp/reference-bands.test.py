@@ -1,4 +1,4 @@
-"""Browser acceptance: simulated reference bands, exact crossings, stale/invalid, real runtime."""
+"""Browser acceptance: no unauthenticated risk classification, source identity, stale/invalid, gap preservation."""
 import sys, re, datetime as dt
 from pathlib import Path
 from playwright.sync_api import sync_playwright
@@ -39,17 +39,14 @@ def validate(page,width,cm=None,band=None):
  }""")
  assert r['scroll']==width and r['fit'] and r['noOverlap'] and r['size1']==r['size2'],r
  assert r['aligned'] and all(x==123 for x in r['axes']),r
- assert r['thresholds']==[308,338,378] and len(r['bands'])==4 and {x[1] for x in r['bands']}=={'0.13'},r
+ assert not r['thresholds'] and not r['bands'] and r.get('band') is None and r['c1']!=r['c2'],r
  assert r['legendBelow'],r
  for i,b in enumerate(r['labels']):
   assert b[0]>=r['bounds'][0]-1 and b[1]<=r['bounds'][1]+1 and b[2]<=r['bounds'][2]+1 and (i==0 or b[0]>=r['labels'][i-1][1]+3),r
  if band:
-  assert r['band']==band and r['c1']==r['c2'] and 'gradient' in r['background'],r
-  assert r['points']==4 and len(r['paths'])==4,r
-  # Two rise/fall segments split across four zones, no line connecting gap.
-  assert all(p[1].count('M ')==2 for p in r['paths']),r
-  for y in r['ys']:
-   assert any(abs(float(v)-y)<.01 for _,path in r['paths'] for v in re.findall(r'[ML] [\d.]+ ([\d.]+)',path)),r
+  assert r['points']==4 and len(r['paths'])==1,r
+  assert r['paths'][0][0]=='measurement' and r['paths'][0][1].count('M ')==2,r
+  assert 'não verificada' in r['official'],r
  print(width,r['band'],r['last'],r['estimate'],r['official'],flush=True)
  return r
 with sync_playwright() as pw:
@@ -77,19 +74,22 @@ with sync_playwright() as pw:
    elif name=='api/stations':r.fulfill(json=dict(schema='nivel-rdgv.stations.v1',source='SGB/SACE',source_url=SRC,stations=[]))
    else:r.abort()
   page.route(BASE+'/**',route)
-  for cm,band in [(187,'normal'),(307,'normal'),(308,'attention'),(312,'attention'),(337,'attention'),(338,'alert'),(346,'alert'),(377,'alert'),(378,'flood'),(386,'flood')]:
+  page.goto(BASE+'/',wait_until='domcontentloaded')
+  page.wait_for_function("document.querySelector('#current-level').textContent.includes(' m')")
+  for cm in (187,307,308,338,360,378,386):
    state.update(cm=cm)
-   page.goto(BASE+'/',wait_until='domcontentloaded')
-   page.wait_for_function("(b)=>document.querySelector('.hero').dataset.band===b",arg=band)
-   for w in (320,390,1440):validate(page,w,cm,band)
+   with page.expect_response(lambda r:r.url.endswith('/api/snapshot')):
+    page.locator('#refresh').click()
+   page.wait_for_function("(value)=>document.querySelector('#current-level').textContent===value",arg=f'{cm/100:.2f}'.replace('.',',')+' m')
+   for w in (320,375,390,430,768,1440):validate(page,w,cm,'fixture')
   state.update(cm=360,stale=True)
-  page.reload(wait_until='domcontentloaded')
-  page.wait_for_function("document.querySelector('#status-pill').textContent==='Leitura publicada'")
-  assert 'antiga' not in page.locator('.hero').inner_text().lower()
-  assert 'publicada em' in page.locator('#current-message').inner_text()
-  r=validate(page,390,360,'alert');assert 'inundação' in r['official']
+  with page.expect_response(lambda r:r.url.endswith('/api/snapshot')):
+   page.locator('#refresh').click()
+  page.wait_for_function("document.querySelector('#status-pill').textContent==='Leitura antiga'")
+  validate(page,390,360,'fixture')
   state.update(invalid=True)
-  page.reload(wait_until='domcontentloaded')
+  with page.expect_response(lambda r:r.url.endswith('/api/snapshot')):
+   page.locator('#refresh').click()
   page.wait_for_function("document.querySelector('#status-pill').textContent==='Sem leitura'")
   assert page.locator('.hero').get_attribute('data-band') is None
   assert 'indisponível' in page.locator('#reference-band').inner_text()
