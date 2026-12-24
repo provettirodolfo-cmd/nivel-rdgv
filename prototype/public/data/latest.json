@@ -46,7 +46,7 @@
   },
   "reference_conversion": {
     "status": "A CALIBRAR",
-    "residential_height_m": 5.3,
+    "residential_height_m": null,
     "residential_reference": null,
     "distance_cm": null
   },

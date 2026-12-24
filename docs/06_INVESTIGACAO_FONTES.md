@@ -61,4 +61,4 @@ A Tabela 1 do relatório SGB (p. 28) traz coordenadas decimais: GV (-18.8831, -4
 2. Não houve cadastro, prova de cron, ingestão D1, hospedagem Pages nem envio de e-mail. **G3/G4/G7 pendentes.**
 3. Dados anteriores a 2026 não garantem topologia ou modelos vigentes; avaliar relatórios anuais e avisos mais novos.
 4. Quotas gratuitas são limites, não SLA. Produto deve degradar com honestidade e apontar os canais oficiais.
-5. Referenciais SAAE/Defesa Civil e cota da residência 5,30 m: datum desconhecido; manter A CALIBRAR.
+5. Referenciais SAAE/Defesa Civil e cota local privada: datum desconhecido; manter A CALIBRAR.

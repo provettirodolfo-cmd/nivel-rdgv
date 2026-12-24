@@ -21,7 +21,7 @@ Data 18/11/2026. Cada atividade tem dono lógico e critério observável. Sem co
 | G02 | Calibrar probabilidades, intervalos e alertas | CHAT normal | G01 | Relatório independente de qualidade | PENDENTE |
 | H01 | Publicar previsão homologada no snapshot e nos 2 canais | CHAT normal | C03+D03+G02 | Comparação coerente site/e-mail | PENDENTE |
 | I01 | Monitorar uptime, quota, qualidade e documentação | CHAT normal | C03 | Observabilidade e plano de falhas | PENDENTE |
-| R01 | Confrontar cotas SGB/SAAE/Defesa Civil e referência 5,30 m | CHAT normal; inspeção especializada se necessária | Documentos oficiais | Matriz de referenciais homologada | HOLD: datum desconhecido |
+| R01 | Confrontar cotas SGB/SAAE/Defesa Civil e referência local privada | CHAT normal; inspeção especializada se necessária | Documentos oficiais | Matriz de referenciais homologada | HOLD: datum desconhecido |
 
 ## Frentes independentes para execução imediata
 

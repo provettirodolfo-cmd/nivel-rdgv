@@ -11,3 +11,19 @@ config/private/
 *.db
 .venv/
 privado/
+# Local credentials and private evidence
+*.pem
+*.key
+*.pfx
+*.p12
+*.sqlite
+*.sqlite3-wal
+*.sqlite3-shm
+*.db-wal
+*.db-shm
+credentials.json
+service-account*.json
+secrets.json
+*.env.local
+logs/private/
+evidence/private/

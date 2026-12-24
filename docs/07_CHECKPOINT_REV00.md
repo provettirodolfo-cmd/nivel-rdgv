@@ -15,7 +15,7 @@
 - `HOLD-SMTP-01`: transporte, remetente, opt-in e recibo de envio não configurados; não houve envio.
 - `HOLD-PRED-01`: nenhum modelo/risco probabilístico homologado.
 - `HOLD-MODELO-02`: relatório SGB 2021–2022 diverge entre seção 6.7 (Porto Estrela) e Tabela 4 (Salto Grande) sobre a alternativa de previsão 24h; reconciliar na P-A02.
-- `HOLD-DATUM-01`: conversão SGB/SAAE/Defesa Civil e cota da rua em 5,30 m sem referência comum confirmada.
+- `HOLD-DATUM-01`: conversão SGB/SAAE/Defesa Civil e cota local privada sem referência comum confirmada.
 
 ## Execução econômica
 

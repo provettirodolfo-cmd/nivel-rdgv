@@ -97,7 +97,7 @@ def snapshot(history: list[dict], *, generation_time: str) -> dict:
         "thresholds": {"verified": False, "attention_cm": 300, "alert_cm": 320,
                        "flood_cm": 360, "reference": "SGB 2021–2022, vigência a confirmar"},
         "forecast": {"status": "not_validated", "horizons": {}, "probabilities": None},
-        "reference_conversion": {"status": "A CALIBRAR", "residential_height_m": 5.30,
+        "reference_conversion": {"status": "A CALIBRAR", "residential_height_m": None,
                                  "residential_reference": None, "distance_cm": None},
         "upstream": {"status": "not_integrated", "stations": []},
         "rainfall": {"status": "not_integrated", "basins": []},

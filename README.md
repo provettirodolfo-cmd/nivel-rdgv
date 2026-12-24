@@ -1,55 +1,47 @@
-# NIVEL RDGV | REV00 | 18/11/2026
+# NÍVEL RDGV — Monitor comunitário do Rio Doce
 
-Projeto comunitário gratuito de monitoramento e previsibilidade do Rio Doce em Governador Valadares, MG.
+Projeto comunitário de software livre para acompanhamento hidrológico do Rio Doce em Governador Valadares, Minas Gerais, Brasil.
 
-## Estado comprovado
+**English:** Community-oriented open-source software for river-level monitoring, data provenance, visualization and responsible hydrological forecasting in Governador Valadares, Brazil.
 
-- Investigação documental de fontes oficiais: realizada, com referências no inventário.
-- Topologia hidrológica mínima: confirmada no relatório SAH Doce 2021–2022, não revalidada para operação em 2026.
-- Protótipo do dashboard com dado histórico verdadeiro identificado: implementado e testado localmente, **não publicado**.
-- Simulação de boletim sem SMTP: implementada para pré-visualização, **não enviada**.
-- Extração estruturada automática SACE/ANA: **não homologada**; rede externa indisponível no ambiente local desta sessão.
-- Cota residencial de 5,30 m e conversão SAAE/CPRM: **NÃO CALIBRADAS**.
-- Modelos probabilísticos: **NÃO VALIDADOS**.
-- Site e coletor em produção: **NÃO IMPLANTADOS**.
+## Propósito
 
-## Documentos principais
+- Reunir observações de fontes oficiais, com procedência, unidade, horário e validade.
+- Facilitar a compreensão pública do nível do rio e das estações a montante.
+- Separar rigorosamente medidas observadas, dados históricos e previsões ainda não validadas.
+- Desenvolver uma infraestrutura reprodutível e auditável para contribuir com o monitoramento comunitário.
 
-1. `docs/01_ARQUITETURA.md`
-2. `docs/02_PLANO_DIRETOR.md`
-3. `docs/03_PLANO_REVISAO_E_ACEITE.md`
-4. `docs/04_PLANO_ATIVIDADES.md`
-5. `docs/05_PLANO_DE_PROMPTS.md`
+## Estado e limites
 
-Complementos: `06_INVESTIGACAO_FONTES.md` e `07_CHECKPOINT_REV00.md`.
+A branch `main` contém a demonstração inicial offline (REV00). As demais branches e pull requests contêm evoluções e candidatos experimentais que exigem sua própria validação. A existência desses artefatos não comprova implantação, previsão homologada ou uso operacional.
 
-## Demonstração totalmente offline
+A amostra histórica incluída na demonstração **não é uma leitura atual**. Não use este software como fonte exclusiva de decisões de segurança. Para avisos oficiais, consulte o [SGB/SACE](https://sace.sgb.gov.br/doce/) e a Defesa Civil.
+
+## Executar localmente
+
+Requisitos: Python 3.11 ou compatível. Na raiz do repositório:
 
 ```bash
 cd prototype
+python -m pip install -r requirements.txt
 python scripts/build_demo.py
 python -m unittest discover -s tests -v
 python -m http.server 8000 --directory public
-# abra http://localhost:8000
 ```
 
-A demonstração sinaliza expressamente que a única leitura de 270 cm, às 13h15 de 18/11/2026, é **histórica**, não atual. Não são exibidas curvas de tendência, probabilidade, cotas convertidas ou riscos residenciais sem dados validados.
+Abra http://localhost:8000. A demonstração funciona sem envio de boletins ou autorização a serviços de terceiros.
 
-## Governança
+## Arquitetura
 
-- Código público sem destinatários, tokens SMTP ou senhas.
-- Dados pessoais de envio ficam apenas em configuração privada fora do repositório.
-- Git / GitHub / Visual Studio e revisão por mudanças controladas. Não criar outro serviço ou controlador só para cumprir documentação.
-- A maioria das atividades é executável no CHAT normal. Work só para operação realmente indisponível no CHAT.
+- `prototype/src/`: validação, identificação temporal, transformação e geração de snapshots.
+- `prototype/public/`: dashboard estático e dados demonstrativos.
+- `prototype/tests/`: testes offline.
+- `docs/`: arquitetura, fontes e decisões técnicas.
 
-Fontes e data de consulta estão nos documentos. Este pacote não constitui alerta oficial.
+## Contribuir
 
-## RepositÃ³rios oficiais | NIVEL RDGV
+Leia [CONTRIBUTING.md](CONTRIBUTING.md). Melhorias em qualidade de dados, acessibilidade, testes, documentação e transparência da previsão são bem-vindas. Reporte vulnerabilidades conforme [SECURITY.md](SECURITY.md).
 
-- DocumentaÃ§Ã£o e cÃ³pia sincronizada: Meu Drive / GPT / NIVEL RDGV.
-- Git local de desenvolvimento: `C:\Users\prove\source\repos\nivel-rdgv`.
-- GitHub (remoto privado): https://github.com/provettirodolfo-cmd/nivel-rdgv
-- HistÃ³rico e revisÃ£o de cÃ³digo: Git/GitHub. Pasta `.git` fica apenas no diretÃ³rio local, nunca sincronizada pelo Drive.
-- ConfiguraÃ§Ã£o de e-mail: somente em `privado/` no Drive, fora do controle Git e fora do site pÃºblico.
-- Status: protÃ³tipo offline, sem coleta SACE operacional e sem distribuiÃ§Ã£o de e-mails habilitada.
-Nota Windows: instalar as dependencias de prototype/requirements.txt em ambiente virtual antes de testar. Workflow GitHub de validacao configurado para acionamento manual, evitando consumo automatico de minutos.
+## Licença e fontes
+
+O código original e sua documentação estão sob [licença MIT](LICENSE). Dados e outros materiais de terceiros conservam seus respectivos direitos e condições de uso; não são relicenciados por este projeto. Cite as fontes originais, respeite suas condições e não publique informações privadas.

@@ -52,6 +52,7 @@ class TestMonitorOffline(unittest.TestCase):
     def test_reference_not_comparable(self):
         result = snapshot(read_verified_csv(self.fixture), generation_time="2026-11-18T16:00:00-03:00")
         self.assertIsNone(result["reference_conversion"]["distance_cm"])
+        self.assertIsNone(result["reference_conversion"]["residential_height_m"])
 
     def test_preview_not_sent_and_no_probabilities(self):
         result = snapshot(read_verified_csv(self.fixture), generation_time="2026-11-18T16:00:00-03:00")

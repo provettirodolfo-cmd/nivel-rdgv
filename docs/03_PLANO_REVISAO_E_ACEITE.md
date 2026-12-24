@@ -18,7 +18,7 @@ Data: 18/11/2026. Homologação por evidências e testes reexecutáveis.
 | G5 | Montante/chuva | Códigos e coordenadas oficiais, topologia/defasagem, provas de leitura; precipitação por sub-bacia, não só GV | Confundir tributário a jusante com montante |
 | G6 | Predição | Backtest por janelas temporais, MAE/RMSE, intervalos com cobertura observada, calibração e falsos alarmes | Probabilidade não calibrada ou extrapolação apresentada como modelo |
 | G7 | Operação gratuita | Logs de períodos de execução, cotas 0 custo, falhas/recuperação, consentimento e retirada | Custos ocultos, plano trial, cron suspenso |
-| G8 | Cotas/referenciais | Documento atual da régua, cota do SAAE/Defesa Civil, marcos verticais, evidência da cota residencial | Comparação 5,30 m com SGB sem datum comum |
+| G8 | Cotas/referenciais | Documento atual da régua, cota do SAAE/Defesa Civil, marcos verticais, evidência da cota residencial | Comparação de cota privada com SGB sem datum comum |
 
 ## Cenários de regressão obrigatórios
 

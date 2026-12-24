@@ -51,7 +51,7 @@ Um único JSON público `snapshot.v1` gerado a partir do histórico validado:
 }
 ```
 
-`current` só pode ser preenchido por coleta operacional real, com carimbo de leitura do **sensor** e de coleta, fonte, fuso, validade e status de qualidade. Datas antigas nunca são promovidas a nível atual. Limiares oficiais são versionados com evidência de vigência. Sem `thresholds.verified=true`, classificação operacional e distância a cotas bloqueadas. Cota residencial 5,30 m sem referencial não é comparável com a régua SGB.
+`current` só pode ser preenchido por coleta operacional real, com carimbo de leitura do **sensor** e de coleta, fonte, fuso, validade e status de qualidade. Datas antigas nunca são promovidas a nível atual. Limiares oficiais são versionados com evidência de vigência. Sem `thresholds.verified=true`, classificação operacional e distância a cotas bloqueadas. Uma cota local informada privadamente, sem referencial vertical homologado, não é comparável com a régua SGB.
 
 ## Modelo de persistência mínimo
 
