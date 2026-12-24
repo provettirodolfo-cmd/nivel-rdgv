@@ -12,7 +12,7 @@ import worker,{publicStations,publicSnapshot} from './worker.mjs';
 const NOW=Date.parse('2026-11-19T12:40:00Z');
 async function d1(){
  const db=new DatabaseSync(':memory:');
- for(const file of ['0001_mvp.sql','0002_sace_official.sql'])
+ for(const file of ['0001_mvp.sql','0002_sace_official.sql','0003_sace_evolution.sql'])
   db.exec(await readFile(new URL('./migrations/'+file,import.meta.url),'utf8'));
  return {db,prepare(sql){
   const stmt=db.prepare(sql);
